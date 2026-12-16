@@ -1,5 +1,5 @@
 # Time: O(m * 3^n * log(m * 2^n))
-# Space: O(m * 2^n)
+# Space: O(m * 2^n + 3^n)
 # Topic: Shortest Path, Bitmask DP
 
 
@@ -9,41 +9,52 @@ from math import floor
 
 class Solution:
     def minTime(self, n: int, k: int, m: int, time: list[int], mul: list[float]) -> float:
-        full = (1 << n) - 1
-        slowest = [0] * (1 << n)
-        for mask in range(1, 1 << n):
+        size = 1 << n
+        full = size - 1
+        slowest = [0] * size
+        popcount = [0] * size
+        for mask in range(1, size):
             low = mask & -mask
             slowest[mask] = max(slowest[mask ^ low], time[low.bit_length() - 1])
-        groups = [[] for _ in range(1 << n)]
-        for mask in range(1, 1 << n):
+            popcount[mask] = popcount[mask ^ low] + 1
+        groups = [[] for _ in range(size)]
+        for mask in range(1, size):
             sub = mask
             while sub:
-                if bin(sub).count("1") <= k:
+                if popcount[sub] <= k:
                     groups[mask].append(sub)
                 sub = (sub - 1) & mask
-        people = [[i for i in range(n) if mask >> i & 1] for mask in range(1 << n)]
 
-        # State: (people still at camp, stage, boat at camp?).
-        dist = {}
-        heap = [(0.0, full, 0, True)]
+        # State id = (camp * m + stage) * 2 + side, where side 0 means the boat is at camp.
+        inf = float("inf")
+        dist = [inf] * (size * m * 2)
+        start = full * m * 2
+        dist[start] = 0.0
+        heap = [(0.0, start)]
         while heap:
-            d, camp, stage, boat_at_camp = heapq.heappop(heap)
-            key = (camp, stage, boat_at_camp)
-            if key in dist:
+            d, state = heapq.heappop(heap)
+            if d > dist[state]:
                 continue
-            dist[key] = d
+            side = state & 1
+            camp, stage = divmod(state >> 1, m)
             if camp == 0:
                 return d
-            if boat_at_camp:
+            factor = mul[stage]
+            if side == 0:
                 for group in groups[camp]:
-                    cost = slowest[group] * mul[stage]
-                    nxt = (camp ^ group, (stage + floor(cost)) % m, False)
-                    if nxt not in dist:
-                        heapq.heappush(heap, (d + cost, *nxt))
+                    cost = slowest[group] * factor
+                    nxt = (((camp ^ group) * m + (stage + floor(cost)) % m) << 1) | 1
+                    if d + cost < dist[nxt]:
+                        dist[nxt] = d + cost
+                        heapq.heappush(heap, (d + cost, nxt))
             else:
-                for r in people[full ^ camp]:
-                    cost = time[r] * mul[stage]
-                    nxt = (camp | 1 << r, (stage + floor(cost)) % m, True)
-                    if nxt not in dist:
-                        heapq.heappush(heap, (d + cost, *nxt))
+                away = full ^ camp
+                while away:
+                    low = away & -away
+                    away ^= low
+                    cost = time[low.bit_length() - 1] * factor
+                    nxt = ((camp | low) * m + (stage + floor(cost)) % m) << 1
+                    if d + cost < dist[nxt]:
+                        dist[nxt] = d + cost
+                        heapq.heappush(heap, (d + cost, nxt))
         return -1.0

@@ -301,7 +301,7 @@
         "topic": "Shortest Path, Bitmask DP",
         "file": "Python/3594-minimum-time-to-transport-all-individuals.py",
         "date": "2026-12-16",
-        "verified_at": "2026-12-16T09:10:05-06:00"
+        "verified_at": "2026-12-16T09:18:12-06:00"
       }
     }
   },
@@ -611,8 +611,8 @@
         },
         "python:3594": {
           "status": "passed",
-          "at": "2026-12-16T09:10:05-06:00",
-          "summary": "PASS  Python/3594-minimum-time-to-transport-all-individuals.py       6.29s  Ran 4 tests in 6.116s OK"
+          "at": "2026-12-16T09:18:12-06:00",
+          "summary": "PASS  Python/3594-minimum-time-to-transport-all-individuals.py       2.26s  Ran 4 tests in 2.133s OK"
         },
         "cpp:204": {
           "status": "passed",
