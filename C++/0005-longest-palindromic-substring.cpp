@@ -1,8 +1,8 @@
-// Time:  O(n)
+// Time: O(n)
 // Space: O(n)
 // Topic: Advanced String Algorithms
 
-// Manacher's algorithm on the separator-interleaved string "^#a#b#...#$".
+// '#' separators unify odd and even centers; '^' and '$' stop expansion without bounds checks.
 class Solution {
 public:
     string longestPalindrome(string s) {

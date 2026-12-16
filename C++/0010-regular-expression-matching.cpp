@@ -1,8 +1,8 @@
-// Time:  O(m * n)
+// Time: O(m * n)
 // Space: O(n)
 // Topic: Dynamic Programming
 
-// dp[i][j]: s[i:] matches p[j:]; rows are rolled from i = m down to 0.
+// dp[i][j] (s[i:] matches p[j:]) depends only on rows i and i + 1.
 class Solution {
 public:
     bool isMatch(string s, string p) {

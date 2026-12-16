@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import ast
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import tokenize
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -31,17 +34,23 @@ SANITIZE_FLAGS = [
 TEST_TIMEOUT = 300
 
 CATEGORIES = [
-    "Dynamic Programming", "Graph Algorithms", "Trees and Binary Search Trees", "Greedy",
-    "Backtracking", "Binary Search", "Heap and Priority Queue", "Union Find", "Monotonic Stack",
-    "Segment Tree", "Fenwick Tree", "Trie", "Bit Manipulation", "Shortest Path",
-    "Advanced String Algorithms",
+    "Dynamic Programming", "Bitmask DP", "Graph Algorithms", "Shortest Path", "Network Flow",
+    "Minimum Spanning Tree", "Union Find", "Topological Sort", "Segment Tree", "Fenwick Tree",
+    "Advanced String Algorithms", "Computational Geometry", "Line Sweep", "Greedy",
+    "Mathematical Algorithms", "Number Theory", "Combinatorics", "Game Theory",
+    "Advanced Data Structures", "Ordered Set", "Trie", "Heap and Priority Queue", "Monotonic Stack",
+    "Trees and Binary Search Trees", "Backtracking", "Binary Search", "Bit Manipulation",
     "Array", "Hash Table", "Two Pointers", "Sliding Window", "Linked List", "Stack", "Queue",
     "Math", "Sorting", "Divide and Conquer", "Design", "Prefix Sum", "Matrix", "Simulation",
     "Geometry", "Topological Sort", "Breadth-First Search", "Depth-First Search",
 ]
 
 NAME_RE = re.compile(r"^(\d{4})-([a-z0-9]+(?:-[a-z0-9]+)*)\.(cpp|py)$")
-COMPLEXITY_RE = re.compile(r"^O\(.+\)")
+HEADER_KEYS = ("Time", "Space", "Topic")
+MAX_COMMENT_LINE = 100
+MAX_COMMENT_RUN = 2
+SEPARATOR_RE = re.compile(r"([-=*#/_~+])\1{3,}")
+CPP_LITERAL_RE = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
 
 
 @dataclass
@@ -74,13 +83,64 @@ def run(cmd: list[str], timeout: int = TEST_TIMEOUT, env: dict | None = None) ->
     return proc.returncode, (proc.stdout + proc.stderr).strip()
 
 
-def parse_header(path: Path, marker: str) -> dict[str, str]:
+def check_header(path: Path, marker: str, result: Result) -> dict[str, str]:
+    """Lines 1-3 must be exactly '<marker> Time: O(...)', '<marker> Space: O(...)', '<marker> Topic: ...'."""
+    lines = path.read_text().splitlines()
     header = {}
-    for line in path.read_text().splitlines()[:3]:
-        match = re.match(rf"^{re.escape(marker)} (Time|Space|Topic):\s+(.+?)\s*$", line)
-        if match:
-            header[match.group(1)] = match.group(2)
+    for index, key in enumerate(HEADER_KEYS):
+        line = lines[index] if index < len(lines) else ""
+        value = r"O\(.+?\).*" if key != "Topic" else r"\S.*"
+        match = re.fullmatch(rf"{re.escape(marker)} {key}: ({value})", line)
+        if match is None or match.group(1) != match.group(1).strip():
+            result.fail(f"line {index + 1} must be '{marker} {key}: ...' (single spaces): {line!r}")
+        else:
+            header[key] = match.group(1)
+    if len(lines) > 3 and lines[3].strip():
+        result.fail("line 4 must be blank after the complexity header")
     return header
+
+
+def comment_lines(path: Path) -> list[tuple[int, str, bool]]:
+    """(line number, comment text, whether the line holds only the comment), header excluded."""
+    source = path.read_text()
+    found = []
+    if path.suffix == ".py":
+        for token in tokenize.generate_tokens(io.StringIO(source).readline):
+            if token.type == tokenize.COMMENT:
+                line = token.line.rstrip("\n")
+                found.append((token.start[0], token.string[1:].strip(), line.strip().startswith("#")))
+    else:
+        for number, line in enumerate(source.splitlines(), 1):
+            code = CPP_LITERAL_RE.sub('""', line)
+            if "//" in code:
+                found.append((number, code.split("//", 1)[1].strip(), code.strip().startswith("//")))
+    return [entry for entry in found if entry[0] > 3]
+
+
+def lint_comments(path: Path, result: Result) -> None:
+    source = path.read_text()
+    lines = source.splitlines()
+    if path.suffix == ".py":
+        tree = ast.parse(source)
+        for node in [tree, *ast.walk(tree)]:
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                if ast.get_docstring(node, clean=False) is not None:
+                    result.fail(f"docstring at line {node.body[0].lineno}; use a short '#' comment if needed")
+    elif "/*" in CPP_LITERAL_RE.sub('""', source):
+        result.fail("block comment found; use short '//' comments")
+
+    run_length, previous = 0, -1
+    for number, text, whole_line in comment_lines(path):
+        if len(lines[number - 1]) > MAX_COMMENT_LINE:
+            result.fail(f"line {number}: comment line longer than {MAX_COMMENT_LINE} characters")
+        if SEPARATOR_RE.search(text):
+            result.fail(f"line {number}: decorative separator in comment")
+        if not text:
+            result.fail(f"line {number}: empty comment")
+        run_length = run_length + 1 if whole_line and number == previous + 1 else int(whole_line)
+        previous = number if whole_line else -1
+        if run_length == MAX_COMMENT_RUN + 1:
+            result.fail(f"line {number}: more than {MAX_COMMENT_RUN} consecutive comment lines")
 
 
 def check_static(path: Path, lang: str, marker: str, problems: dict, result: Result) -> str | None:
@@ -101,13 +161,8 @@ def check_static(path: Path, lang: str, marker: str, problems: dict, result: Res
         if meta.get("paid_only"):
             result.fail("premium problem")
 
-    header = parse_header(path, marker)
-    for key in ("Time", "Space", "Topic"):
-        if key not in header:
-            result.fail(f"missing '{marker} {key}:' header line")
-    for key in ("Time", "Space"):
-        if key in header and not COMPLEXITY_RE.match(header[key]):
-            result.fail(f"{key} header must start with O(...): {header[key]}")
+    header = check_header(path, marker, result)
+    lint_comments(path, result)
     if "Topic" in header:
         unknown = [t for t in (s.strip() for s in header["Topic"].split(",")) if t not in CATEGORIES]
         if unknown:
@@ -184,6 +239,12 @@ def validate_python(path: Path, problems: dict) -> Result:
 
 def validate_practice(sanitize: bool) -> list[Result]:
     results = []
+    for source in sorted(ROOT.glob("practice/**/*")):
+        if source.suffix in (".cpp", ".py"):
+            result = Result("practice", None, rel(source))
+            check_header(source, "//" if source.suffix == ".cpp" else "#", result)
+            lint_comments(source, result)
+            results.append(result)
     for test in sorted(CPP_TESTS.glob("test_practice_*.cpp")):
         result = Result("practice", None, rel(test))
         start = time.perf_counter()

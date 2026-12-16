@@ -1,4 +1,4 @@
-# Time:  O(n + e)
+# Time: O(n + e)
 # Space: O(n + e)
 # Topic: Graph Algorithms
 

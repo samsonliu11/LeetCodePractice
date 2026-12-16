@@ -1,19 +1,8 @@
-// Time:  O(n)
+// Time: O(n)
 // Space: O(h)
 // Topic: Trees and Binary Search Trees
 
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
-// Iterative in-order traversal: values must be strictly increasing.
+// In-order values must strictly increase; comparing neighbors needs no INT_MIN/INT_MAX sentinels.
 class Solution {
 public:
     bool isValidBST(TreeNode* root) {

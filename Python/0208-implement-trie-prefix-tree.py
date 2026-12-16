@@ -1,4 +1,4 @@
-# Time:  O(L) per operation, L = word length
+# Time: O(L) per operation, L = word length
 # Space: O(T), T = total characters inserted
 # Topic: Trie
 

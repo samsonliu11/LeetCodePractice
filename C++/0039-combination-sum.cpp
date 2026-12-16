@@ -1,4 +1,4 @@
-// Time:  O(n^(t/m + 1)), t = target, m = min(candidates)
+// Time: O(n^(t/m + 1)), t = target, m = min(candidates)
 // Space: O(t/m)
 // Topic: Backtracking
 

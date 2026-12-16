@@ -1,13 +1,13 @@
-# Time:  O(n) init, O(log(n)) per update and query
+# Time: O(n) init, O(log(n)) per update and query
 # Space: O(n)
 # Topic: Segment Tree
 
 
 class NumArray:
-    """Iterative bottom-up segment tree: leaves at tree[n:], node i covers 2i and 2i + 1."""
 
     def __init__(self, nums: list[int]):
         self.n = len(nums)
+        # Leaves at tree[n:], node i = tree[2i] + tree[2i + 1]; any n works without padding.
         self.tree = [0] * self.n + nums
         for i in range(self.n - 1, 0, -1):
             self.tree[i] = self.tree[2 * i] + self.tree[2 * i + 1]

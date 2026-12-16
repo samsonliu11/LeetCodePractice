@@ -1,4 +1,4 @@
-# Time:  O(n * log(n))
+# Time: O(n * log(n))
 # Space: O(n)
 # Topic: Fenwick Tree
 
@@ -9,6 +9,7 @@ class Solution:
         size = len(rank)
         tree = [0] * (size + 1)
         result = [0] * len(nums)
+        # Scanning right to left keeps exactly nums[i + 1:] in the tree.
         for i in range(len(nums) - 1, -1, -1):
             r = rank[nums[i]]
             count, j = 0, r - 1
