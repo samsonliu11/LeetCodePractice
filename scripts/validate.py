@@ -254,6 +254,18 @@ def validate_practice(sanitize: bool) -> list[Result]:
     return results
 
 
+def validate_scripts() -> list[Result]:
+    result = Result("scripts", None, "tests/scripts")
+    start = time.perf_counter()
+    code, out = run([sys.executable, "-m", "unittest", "discover", "-s", "tests/scripts", "-t", "tests/scripts"],
+                    env={"PYTHONDONTWRITEBYTECODE": "1"})
+    result.summary = " ".join(line for line in out.splitlines() if line.startswith("Ran ") or line in ("OK", "FAILED"))
+    if code != 0:
+        result.fail(f"script tests failed:\n{out}")
+    result.seconds = time.perf_counter() - start
+    return [result]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", choices=["cpp", "python", "all"], default="all")
@@ -280,6 +292,7 @@ def main() -> int:
                      for p in sorted(PY_DIR.glob("*.py")) if selected(p)]
         if wanted is None and args.lang == "all":
             jobs.append(pool.submit(validate_practice, not args.no_sanitize))
+            jobs.append(pool.submit(validate_scripts))
         results: list[Result] = []
         for job in jobs:
             value = job.result()

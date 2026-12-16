@@ -3,12 +3,12 @@
   "timezone": "America/Edmonton",
   "quota": {
     "cpp": {
-      "Medium": 5,
-      "Hard": 2
+      "Medium": 3,
+      "Hard": 4
     },
     "python": {
-      "Medium": 3,
-      "Hard": 2
+      "Medium": 2,
+      "Hard": 3
     }
   },
   "completed": {
@@ -255,7 +255,18 @@
       "blockers": [],
       "runs": [
         "2026-12-15T21:48:33-06:00"
-      ]
+      ],
+      "quota": {
+        "cpp": {
+          "Medium": 5,
+          "Hard": 2
+        },
+        "python": {
+          "Medium": 3,
+          "Hard": 2
+        }
+      },
+      "min_hard_share": null
     }
   },
   "git": {
@@ -278,5 +289,36 @@
     "cron": "7 8,13,19 * * *",
     "chosen_at": "2026-12-15T21:56:23-06:00",
     "for_day": "2026-12-16"
-  }
+  },
+  "min_hard_share": 0.5833333333333334,
+  "quota_schedule": [
+    {
+      "from": "2026-12-15",
+      "quota": {
+        "cpp": {
+          "Medium": 5,
+          "Hard": 2
+        },
+        "python": {
+          "Medium": 3,
+          "Hard": 2
+        }
+      },
+      "min_hard_share": null
+    },
+    {
+      "from": "2026-12-16",
+      "quota": {
+        "cpp": {
+          "Medium": 3,
+          "Hard": 4
+        },
+        "python": {
+          "Medium": 2,
+          "Hard": 3
+        }
+      },
+      "min_hard_share": 0.5833333333333334
+    }
+  ]
 }

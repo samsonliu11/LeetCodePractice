@@ -2,8 +2,9 @@
 """Daily workflow: locking, git sync, problem selection, checkpoints, and reports.
 
 Typical run:
-    daily_runner.py start                       # lock, sync, open today's record
-    daily_runner.py candidates --lang cpp --difficulty Medium
+    daily_runner.py start                       # lock, identity check, sync, open today's record
+    daily_runner.py propose                     # full-day plan meeting the remaining quota
+    daily_runner.py candidates --lang cpp --difficulty Hard
     daily_runner.py fetch 5 33                  # official metadata, interface, constraints
     daily_runner.py plan --lang cpp 5 33
     daily_runner.py record --lang cpp 5         # validate and checkpoint one solution
@@ -39,7 +40,14 @@ PROBLEMS = ROOT / "metadata" / "problems.json"
 LOCK = ROOT / ".runner.lock"
 CACHE = ROOT / ".cache" / "problem_list.json"
 TZ = ZoneInfo("America/Edmonton")
-QUOTA = {"cpp": {"Medium": 5, "Hard": 2}, "python": {"Medium": 3, "Hard": 2}}
+# Each entry applies from its start date; a day keeps the quota it was opened with.
+QUOTA_SCHEDULE = [
+    ("2026-12-15", {"cpp": {"Medium": 5, "Hard": 2}, "python": {"Medium": 3, "Hard": 2}}, None),
+    ("2026-12-16", {"cpp": {"Medium": 3, "Hard": 4}, "python": {"Medium": 2, "Hard": 3}}, 7 / 12),
+]
+QUOTA = QUOTA_SCHEDULE[-1][1]
+MIN_HARD_SHARE = QUOTA_SCHEDULE[-1][2]
+DIFFICULTIES = ("Medium", "Hard")
 DIRS = {"cpp": ("C++", "cpp"), "python": ("Python", "py")}
 LOCK_STALE_MINUTES = 90
 NEWEST_EXCLUDED = 8
@@ -51,25 +59,30 @@ EXPECTED_IDENTITY = {"name": "Samson Liu", "email": "242548413+samsonliu11@users
                      "github": "samsonliu11"}
 IDENTITY_ENV = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL")
 
-# Priority categories and the LeetCode tags that map to them.
-CATEGORY_TAGS = {
-    "Dynamic Programming": {"dynamic-programming", "memoization"},
-    "Graph Algorithms": {"graph", "topological-sort", "eulerian-circuit", "strongly-connected-component",
-                         "biconnected-component", "minimum-spanning-tree"},
-    "Trees and Binary Search Trees": {"tree", "binary-tree", "binary-search-tree"},
-    "Greedy": {"greedy"},
-    "Backtracking": {"backtracking"},
-    "Binary Search": {"binary-search"},
-    "Heap and Priority Queue": {"heap-priority-queue"},
-    "Union Find": {"union-find"},
-    "Monotonic Stack": {"monotonic-stack", "monotonic-queue"},
-    "Segment Tree": {"segment-tree"},
-    "Fenwick Tree": {"binary-indexed-tree"},
-    "Trie": {"trie"},
-    "Bit Manipulation": {"bit-manipulation", "bitmask"},
-    "Shortest Path": {"shortest-path"},
+# Selection groups (in priority order) and the LeetCode tag slugs that map to them.
+PRIORITY_GROUPS = {
+    "Advanced Dynamic Programming": {"dynamic-programming", "memoization"},
+    "Graph Algorithms": {"graph", "topological-sort", "strongly-connected-component", "biconnected-component",
+                         "eulerian-circuit", "minimum-spanning-tree", "union-find", "bipartite-graph"},
+    "Segment Trees and Fenwick Trees": {"segment-tree", "binary-indexed-tree"},
     "Advanced String Algorithms": {"string-matching", "rolling-hash", "suffix-array", "hash-function", "manacher"},
+    "Bitmask DP": {"bitmask"},
+    "Computational Geometry": {"geometry", "line-sweep"},
+    "Advanced Greedy Algorithms": {"greedy"},
+    "Shortest Paths and Network Flow": {"shortest-path", "maximum-flow", "minimum-cost-flow", "flow-network",
+                                        "matching-graph", "maximum-matching"},
+    "Mathematical Algorithms": {"number-theory", "combinatorics", "game-theory", "probability-and-statistics"},
+    "Advanced Data Structures": {"ordered-set", "trie", "monotonic-queue", "monotonic-stack", "heap-priority-queue",
+                                 "doubly-linked-list"},
 }
+# Design problems in these groups are algorithmic; other design/simulation work is mostly implementation length.
+ALGORITHMIC_DESIGN_GROUPS = {"Segment Trees and Fenwick Trees", "Advanced String Algorithms", "Graph Algorithms",
+                             "Advanced Dynamic Programming", "Advanced Data Structures"}
+IMPLEMENTATION_HEAVY_TAGS = {"simulation"}
+# Acceptance rate (percent) at or below which a problem counts as algorithmically challenging.
+CHALLENGE_AC_RATE = {"Medium": 50.0, "Hard": 45.0}
+# Tag-set Jaccard similarity at or above which a candidate duplicates a problem already planned that day.
+SAME_DAY_SIMILARITY = 0.75
 UNSUPPORTED_TAGS = {"interactive", "concurrency", "database", "shell"}
 
 
@@ -137,7 +150,10 @@ def progress() -> dict:
     data = load(PROGRESS, {})
     data.setdefault("schema_version", 1)
     data.setdefault("timezone", str(TZ))
-    data.setdefault("quota", QUOTA)
+    data["quota"] = QUOTA
+    data["min_hard_share"] = MIN_HARD_SHARE
+    data["quota_schedule"] = [{"from": start, "quota": quota, "min_hard_share": share}
+                              for start, quota, share in QUOTA_SCHEDULE]
     data.setdefault("completed", {"cpp": {}, "python": {}})
     data.setdefault("migrated", {})
     data.setdefault("days", {})
@@ -155,8 +171,19 @@ def active_day() -> str:
     return lock["day"] if lock else today()
 
 
+def quota_for(day: str) -> tuple[dict, float | None]:
+    quota, share = QUOTA_SCHEDULE[0][1], QUOTA_SCHEDULE[0][2]
+    for start, scheduled, scheduled_share in QUOTA_SCHEDULE:
+        if day >= start:
+            quota, share = scheduled, scheduled_share
+    return json.loads(json.dumps(quota)), share
+
+
 def day_record(data: dict, day: str) -> dict:
     record = data["days"].setdefault(day, {})
+    quota, share = quota_for(day)
+    record.setdefault("quota", quota)
+    record.setdefault("min_hard_share", share)
     record.setdefault("status", "in_progress")
     record.setdefault("started_at", None)
     record.setdefault("finished_at", None)
@@ -171,11 +198,26 @@ def day_record(data: dict, day: str) -> dict:
 
 def remaining(record: dict) -> dict:
     return {lang: {d: max(0, need - len(record["done"][lang][d])) for d, need in quota.items()}
-            for lang, quota in QUOTA.items()}
+            for lang, quota in record["quota"].items()}
+
+
+def hard_share(counts: dict) -> tuple[int, int]:
+    """(hard, total) over a {lang: {difficulty: count or list}} mapping."""
+    size = lambda v: v if isinstance(v, int) else len(v)
+    hard = sum(size(by_difficulty.get("Hard", 0)) for by_difficulty in counts.values())
+    total = sum(size(v) for by_difficulty in counts.values() for v in by_difficulty.values())
+    return hard, total
+
+
+def share_ok(record: dict, counts: dict | None = None) -> bool:
+    share = record.get("min_hard_share")
+    hard, total = hard_share(counts if counts is not None else record["done"])
+    return share is None or total == 0 or hard >= share * total - 1e-9
 
 
 def quota_met(record: dict) -> bool:
-    return all(v == 0 for lang in remaining(record).values() for v in lang.values())
+    met = all(v == 0 for lang in remaining(record).values() for v in lang.values())
+    return met and share_ok(record)
 
 
 def heartbeat() -> None:
@@ -284,7 +326,7 @@ def carry_over(data: dict, day: str) -> dict:
             continue
         if old.get("status") == "in_progress":
             old["status"] = "incomplete"
-        for lang in QUOTA:
+        for lang in record["plan"]:
             for pid in old.get("plan", {}).get(lang, []):
                 if str(pid) not in data["completed"][lang] and pid not in record["plan"][lang]:
                     record["plan"][lang].append(pid)
@@ -296,11 +338,14 @@ def print_status(data: dict, day: str) -> None:
     record = day_record(data, day)
     need = remaining(record)
     print(f"Day {day}: status={record['status']}")
-    for lang, quota in QUOTA.items():
+    for lang, quota in record["quota"].items():
         parts = [f"{d} {len(record['done'][lang][d])}/{n}" for d, n in quota.items()]
         pending = [pid for pid in record["plan"][lang] if str(pid) not in data["completed"][lang]]
         print(f"  {lang:<6} {', '.join(parts)}  pending plan: {pending or '-'}")
     print(f"  remaining: {json.dumps(need)}")
+    hard, total = hard_share(record["done"])
+    if record.get("min_hard_share") is not None:
+        print(f"  hard share: {hard}/{total} done (minimum {record['min_hard_share']:.1%})")
     if record["blockers"]:
         print("  blockers:\n    " + "\n    ".join(record["blockers"]))
 
@@ -328,14 +373,15 @@ LIST_QUERY = """
 query l($skip: Int, $limit: Int) {
   questionList(categorySlug: "algorithms", skip: $skip, limit: $limit, filters: {}) {
     totalNum
-    data { questionFrontendId title titleSlug difficulty isPaidOnly topicTags { name slug } }
+    data { questionFrontendId title titleSlug difficulty isPaidOnly acRate topicTags { name slug } }
   }
 }"""
 
 
 def problem_list(refresh: bool = False) -> list[dict]:
     cache = load(CACHE, None)
-    if cache and not refresh and cache.get("date") == today():
+    fresh = cache and cache.get("date") == today() and all("acRate" in q for q in cache["questions"][:1])
+    if fresh and not refresh:
         return cache["questions"]
     questions, skip = [], 0
     while True:
@@ -400,13 +446,105 @@ def cmd_fetch(args) -> int:
     return 0
 
 
-def categories_for(tags: list[dict]) -> list[str]:
-    slugs = {t["slug"] for t in tags}
-    return [c for c, mapped in CATEGORY_TAGS.items() if slugs & mapped]
+def groups_for(slugs: set[str]) -> list[str]:
+    return [group for group, mapped in PRIORITY_GROUPS.items() if slugs & mapped]
 
 
 def base_title(title: str) -> str:
     return re.sub(r"\s+(I{1,3}|IV|V|VI{0,3})$", "", title).lower()
+
+
+def question_index(questions: list[dict]) -> dict[int, dict]:
+    return {int(q["questionFrontendId"]): q for q in questions if q["questionFrontendId"].isdigit()}
+
+
+def newest_cutoff(index: dict[int, dict]) -> int:
+    ids = sorted(index)
+    return ids[-NEWEST_EXCLUDED] if len(ids) >= NEWEST_EXCLUDED else 10**9
+
+
+def tag_slugs(pid: int, store: dict, index: dict[int, dict]) -> set[str]:
+    meta = store.get(str(pid))
+    if meta and "tag_slugs" in meta:
+        return set(meta["tag_slugs"])
+    question = index.get(pid)
+    return {t["slug"] for t in question["topicTags"]} if question else set()
+
+
+def rank_candidates(index: dict[int, dict], difficulty: str, completed: set[int], planned: list[int],
+                    store: dict, cutoff: int) -> list[dict]:
+    """Rank unsolved problems: no sequels, algorithmic over implementation-heavy, under-covered group,
+    challenging (low acceptance) first, then lower ID."""
+    taken = set(completed) | set(planned)
+    coverage = dict.fromkeys(PRIORITY_GROUPS, 0)
+    titles = set()
+    for pid in taken:
+        for group in groups_for(tag_slugs(pid, store, index)):
+            coverage[group] += 1
+        title = (store.get(str(pid)) or index.get(pid) or {}).get("title")
+        if title:
+            titles.add(base_title(title))
+
+    planned_tags = [tag_slugs(pid, store, index) for pid in planned]
+    order = list(PRIORITY_GROUPS)
+    ranked = []
+    for pid, q in index.items():
+        if q["difficulty"] != difficulty or q["isPaidOnly"] or pid in taken or pid >= cutoff:
+            continue
+        slugs = {t["slug"] for t in q["topicTags"]}
+        groups = groups_for(slugs)
+        if not groups or slugs & UNSUPPORTED_TAGS:
+            continue
+        primary = min(groups, key=lambda g: (coverage[g], order.index(g)))
+        heavy = bool(slugs & IMPLEMENTATION_HEAVY_TAGS) or ("design" in slugs
+                                                          and not set(groups) & ALGORITHMIC_DESIGN_GROUPS)
+        challenging = q.get("acRate", 100.0) <= CHALLENGE_AC_RATE[difficulty]
+        similar = base_title(q["title"]) in titles or any(
+            len(slugs & other) >= SAME_DAY_SIMILARITY * len(slugs | other) for other in planned_tags if other)
+        ranked.append({"key": (similar, heavy, coverage[primary], not challenging, pid), "id": pid,
+                       "slug": q["titleSlug"], "difficulty": difficulty, "primary": primary, "groups": groups,
+                       "ac_rate": q.get("acRate"), "challenging": challenging, "heavy": heavy})
+    ranked.sort(key=lambda c: c["key"])
+    return ranked
+
+
+def select(index: dict[int, dict], difficulty: str, count: int, completed: set[int], planned: list[int],
+           store: dict, cutoff: int) -> list[dict]:
+    """Pick one at a time so each pick updates group coverage for the next."""
+    chosen = []
+    for _ in range(count):
+        ranked = rank_candidates(index, difficulty, completed, planned + [c["id"] for c in chosen], store, cutoff)
+        if not ranked:
+            break
+        chosen.append(ranked[0])
+    return chosen
+
+
+def build_proposal(data: dict, record: dict, index: dict[int, dict], store: dict) -> tuple[dict, list[str]]:
+    cutoff = newest_cutoff(index)
+    proposal, issues = {}, []
+    totals = {lang: dict.fromkeys(DIFFICULTIES, 0) for lang in record["quota"]}
+    for lang, quota in record["quota"].items():
+        done_today = {pid for ids in record["done"][lang].values() for pid in ids}
+        completed = {int(pid) for pid in data["completed"][lang]} | done_today
+        planned = [pid for pid in record["plan"][lang] if pid not in completed]
+        proposal[lang] = []
+        for difficulty in ("Hard", "Medium"):
+            done = len(record["done"][lang][difficulty])
+            pending = [pid for pid in planned if (store.get(str(pid)) or index.get(pid) or {}).get("difficulty")
+                       == difficulty]
+            need = max(0, quota[difficulty] - done - len(pending))
+            picks = select(index, difficulty, need, completed, planned + [c["id"] for c in proposal[lang]],
+                           store, cutoff)
+            proposal[lang] += [{"id": pid, "difficulty": difficulty, "source": "pending plan"} for pid in pending]
+            proposal[lang] += [{**c, "source": "new"} for c in picks]
+            totals[lang][difficulty] = done + len(pending) + len(picks)
+            if totals[lang][difficulty] < quota[difficulty]:
+                issues.append(f"{lang} {difficulty}: only {totals[lang][difficulty]}/{quota[difficulty]} available")
+    if not share_ok(record, totals):
+        hard, total = hard_share(totals)
+        issues.append(f"hard share {hard}/{total} below minimum {record['min_hard_share']:.1%}")
+    return proposal, issues
 
 
 def cmd_candidates(args) -> int:
@@ -414,60 +552,41 @@ def cmd_candidates(args) -> int:
     data = progress()
     record = day_record(data, active_day())
     store = problems()["problems"]
-    questions = problem_list(args.refresh)
-    newest = sorted(int(q["questionFrontendId"]) for q in questions if q["questionFrontendId"].isdigit())
-    cutoff = newest[-NEWEST_EXCLUDED] if len(newest) >= NEWEST_EXCLUDED else 10**9
-
-    done = data["completed"][args.lang]
-    taken = set(done) | {str(p) for p in record["plan"][args.lang]}
-    coverage = {c: 0 for c in CATEGORY_TAGS}
-    titles = set()
-    for pid in taken:
-        meta = store.get(pid)
-        if not meta:
-            continue
-        titles.add(base_title(meta["title"]))
-        topic = done.get(pid, {}).get("topic")
-        for category in ([topic] if topic in coverage else []):
-            coverage[category] += 1
-    for pid in record["plan"][args.lang]:
-        meta = store.get(str(pid))
-        if meta and str(pid) not in done:
-            for category in categories_for([{"slug": t} for t in meta.get("tag_slugs", [])]):
-                coverage[category] += 1
-
-    scored = []
-    for q in questions:
-        if not q["questionFrontendId"].isdigit():
-            continue
-        pid = int(q["questionFrontendId"])
-        if (q["difficulty"] != args.difficulty or q["isPaidOnly"] or str(pid) in taken or pid >= cutoff
-                or {t["slug"] for t in q["topicTags"]} & UNSUPPORTED_TAGS):
-            continue
-        cats = categories_for(q["topicTags"])
-        if not cats:
-            continue
-        primary = min(cats, key=lambda c: coverage[c])
-        similar = base_title(q["title"]) in titles
-        scored.append(((similar, coverage[primary], pid), pid, q, primary, cats))
-
-    scored.sort(key=lambda item: item[0])
+    index = question_index(problem_list(args.refresh))
+    completed = {int(pid) for pid in data["completed"][args.lang]}
+    ranked = rank_candidates(index, args.difficulty, completed, record["plan"][args.lang], store,
+                             newest_cutoff(index))
     picked, seen = [], set()
-    for item in scored:
-        if item[3] not in seen:
-            picked.append(item)
-            seen.add(item[3])
-        if len(picked) == args.count:
-            break
-    for item in scored:
-        if len(picked) >= args.count:
-            break
-        if item not in picked:
-            picked.append(item)
+    for candidate in ranked:
+        if len(picked) < args.count and candidate["primary"] not in seen:
+            picked.append(candidate)
+            seen.add(candidate["primary"])
+    picked += [c for c in ranked if c not in picked][: args.count - len(picked)]
 
-    print(f"{args.lang} {args.difficulty} candidates (coverage-balanced, lower IDs first):")
-    for _, pid, q, primary, cats in picked:
-        print(f"  {pid:>5}  {q['titleSlug']:<55} primary={primary}  all={', '.join(cats)}")
+    print(f"{args.lang} {args.difficulty} candidates (sequel/implementation penalties, coverage, challenge, ID):")
+    for c in picked:
+        flags = ("challenging " if c["challenging"] else "") + ("implementation-heavy" if c["heavy"] else "")
+        print(f"  {c['id']:>5}  {c['slug']:<55} ac={c['ac_rate']:.1f}%  primary={c['primary']}  {flags}")
+    return 0
+
+
+def cmd_propose(args) -> int:
+    heartbeat()
+    data = progress()
+    day = args.day or active_day()
+    record = day_record(data, day)
+    store = problems()["problems"]
+    proposal, issues = build_proposal(data, record, question_index(problem_list(args.refresh)), store)
+    print(f"Proposal for {day} (quota {json.dumps(record['quota'])}, "
+          f"min hard share {record.get('min_hard_share') or 0:.1%}):")
+    for lang, items in proposal.items():
+        for item in items:
+            detail = f"primary={item['primary']} ac={item['ac_rate']:.1f}%" if item["source"] == "new" else item["source"]
+            print(f"  {lang:<6} {item['difficulty']:<6} {item['id']:>5}  {item.get('slug', ''):<50} {detail}")
+    if issues:
+        print("PROPOSAL_INCOMPLETE: " + "; ".join(issues))
+        return 2
+    print("PROPOSAL_OK: verify each with 'fetch --full <id>' before 'plan'")
     return 0
 
 
@@ -487,6 +606,11 @@ def cmd_plan(args) -> int:
         if str(pid) in data["completed"][args.lang]:
             print(f"{pid}: already completed in {args.lang}")
             return 1
+        planned_same = [p for p in record["plan"][args.lang] if str(p) not in data["completed"][args.lang]
+                        and store.get(str(p), {}).get("difficulty") == meta["difficulty"]]
+        need = remaining(record)[args.lang][meta["difficulty"]]
+        if pid not in record["plan"][args.lang] and len(planned_same) >= need:
+            print(f"warning: {args.lang} {meta['difficulty']} plan already covers the remaining quota ({need})")
         if pid not in record["plan"][args.lang]:
             record["plan"][args.lang].append(pid)
     save(PROGRESS, data)
@@ -563,7 +687,8 @@ def cmd_finish(args) -> int:
         print(f"DAILY_COMPLETE: {day}")
     else:
         record["status"] = "incomplete" if args.give_up else "in_progress"
-        print(f"QUOTA_NOT_MET: remaining {json.dumps(remaining(record))}")
+        hard, total = hard_share(record["done"])
+        print(f"QUOTA_NOT_MET: remaining {json.dumps(remaining(record))}, hard share {hard}/{total}")
     save(PROGRESS, data)
     if record["status"] != "in_progress" or args.give_up:
         LOCK.unlink(missing_ok=True)
@@ -577,8 +702,12 @@ def cmd_report(args) -> int:
     state = git_state()
     print(f"Daily report {day}")
     for lang, label in (("cpp", "C++"), ("python", "Python")):
-        for difficulty, need in QUOTA[lang].items():
+        for difficulty, need in record["quota"][lang].items():
             print(f"- {label} {difficulty}: {len(record['done'][lang][difficulty])} / {need}")
+    hard, total = hard_share(record["done"])
+    minimum = record.get("min_hard_share")
+    print(f"- Hard share: {hard}/{total}" + (f" = {hard / total:.1%}" if total else "")
+          + (f" (minimum {minimum:.1%})" if minimum is not None else " (no minimum for this day)"))
     passed = sum(1 for v in record["validation"].values() if v["status"] == "passed")
     failed = [k for k, v in record["validation"].items() if v["status"] != "passed"]
     total = sum(len(ids) for lang in record["done"].values() for ids in lang.values())
@@ -650,7 +779,12 @@ def main() -> int:
     p.add_argument("--day")
     p.set_defaults(func=cmd_status)
 
-    p = sub.add_parser("candidates", help="suggest unsolved problems with balanced topic coverage")
+    p = sub.add_parser("propose", help="propose a full plan that meets the remaining quota and hard share")
+    p.add_argument("--day", help="preview another day's quota (nothing is saved)")
+    p.add_argument("--refresh", action="store_true")
+    p.set_defaults(func=cmd_propose)
+
+    p = sub.add_parser("candidates", help="rank unsolved problems for one language and difficulty")
     p.add_argument("--lang", choices=QUOTA, required=True)
     p.add_argument("--difficulty", choices=["Medium", "Hard"], required=True)
     p.add_argument("--count", type=int, default=10)

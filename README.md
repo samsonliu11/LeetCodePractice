@@ -11,11 +11,13 @@ and randomized differential tests against a brute-force reference.
 
 ## Statistics
 
-| | Medium | Hard | Total |
-|---|---:|---:|---:|
-| Unique problems | 8 | 4 | 12 |
-| C++ solutions | 5 | 2 | 7 |
-| Python solutions | 3 | 2 | 5 |
+| | Medium | Hard | Total | Hard share |
+|---|---:|---:|---:|---:|
+| Unique problems | 8 | 4 | 12 | 33.3% |
+| C++ solutions | 5 | 2 | 7 | 28.6% |
+| Python solutions | 3 | 2 | 5 | 40.0% |
+
+Daily target: C++ 3 Medium + 4 Hard, Python 2 Medium + 3 Hard (12 solutions, at least 58.3% Hard).
 
 ## Categories
 

@@ -10,6 +10,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from daily_runner import MIN_HARD_SHARE, QUOTA  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 PROBLEMS = ROOT / "metadata" / "problems.json"
@@ -64,7 +67,11 @@ def render(entries: dict[int, dict]) -> str:
 
     def row(label: str, key: str) -> str:
         medium, hard = counts[(key, "Medium")], counts[(key, "Hard")]
-        return f"| {label} | {medium} | {hard} | {medium + hard} |"
+        share = f"{hard / (medium + hard):.1%}" if medium + hard else "-"
+        return f"| {label} | {medium} | {hard} | {medium + hard} | {share} |"
+
+    target = ", ".join(f"{LANGS[lang][2]} {q['Medium']} Medium + {q['Hard']} Hard" for lang, q in QUOTA.items())
+    daily_total = sum(sum(q.values()) for q in QUOTA.values())
 
     lines = [
         "# LeetCodePractice",
@@ -81,11 +88,13 @@ def render(entries: dict[int, dict]) -> str:
         "",
         "## Statistics",
         "",
-        "| | Medium | Hard | Total |",
-        "|---|---:|---:|---:|",
+        "| | Medium | Hard | Total | Hard share |",
+        "|---|---:|---:|---:|---:|",
         row("Unique problems", "unique"),
         row("C++ solutions", "cpp"),
         row("Python solutions", "python"),
+        "",
+        f"Daily target: {target} ({daily_total} solutions, at least {MIN_HARD_SHARE:.1%} Hard).",
         "",
         "## Categories",
         "",
