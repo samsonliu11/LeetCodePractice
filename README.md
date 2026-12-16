@@ -3,7 +3,7 @@
 [![CI](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
 ![Python 3](https://img.shields.io/badge/Python-3-blue.svg)
-![Problems](https://img.shields.io/badge/problems-12-orange.svg)
+![Problems](https://img.shields.io/badge/problems-17-orange.svg)
 
 C++17 and Python 3 solutions to LeetCode Medium and Hard problems. Every solution states its
 time and space complexity and is checked locally against the official examples, edge cases,
@@ -13,8 +13,8 @@ and randomized differential tests against a brute-force reference.
 
 | | Medium | Hard | Total | Hard share |
 |---|---:|---:|---:|---:|
-| Unique problems | 8 | 4 | 12 | 33.3% |
-| C++ solutions | 5 | 2 | 7 | 28.6% |
+| Unique problems | 8 | 9 | 17 | 52.9% |
+| C++ solutions | 5 | 8 | 13 | 61.5% |
 | Python solutions | 3 | 2 | 5 | 40.0% |
 
 Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at least 58.3% Hard).
@@ -23,18 +23,24 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 
 | Category | Problems | IDs |
 |---|---:|---|
+| Dynamic Programming | 2 | [10](https://leetcode.com/problems/regular-expression-matching/), [805](https://leetcode.com/problems/split-array-with-same-average/) |
 | Advanced String Algorithms | 1 | [5](https://leetcode.com/problems/longest-palindromic-substring/) |
 | Backtracking | 1 | [39](https://leetcode.com/problems/combination-sum/) |
 | Binary Search | 1 | [33](https://leetcode.com/problems/search-in-rotated-sorted-array/) |
-| Dynamic Programming | 1 | [10](https://leetcode.com/problems/regular-expression-matching/) |
+| Bit Manipulation | 1 | [805](https://leetcode.com/problems/split-array-with-same-average/) |
+| Computational Geometry | 1 | [149](https://leetcode.com/problems/max-points-on-a-line/) |
 | Fenwick Tree | 1 | [315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) |
+| Game Theory | 1 | [913](https://leetcode.com/problems/cat-and-mouse/) |
 | Graph Algorithms | 1 | [207](https://leetcode.com/problems/course-schedule/) |
 | Greedy | 1 | [55](https://leetcode.com/problems/jump-game/) |
 | Heap and Priority Queue | 1 | [23](https://leetcode.com/problems/merge-k-sorted-lists/) |
 | Monotonic Stack | 1 | [84](https://leetcode.com/problems/largest-rectangle-in-histogram/) |
 | Segment Tree | 1 | [307](https://leetcode.com/problems/range-sum-query-mutable/) |
+| Shortest Path | 1 | [2203](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) |
+| Topological Sort | 1 | [913](https://leetcode.com/problems/cat-and-mouse/) |
 | Trees and Binary Search Trees | 1 | [98](https://leetcode.com/problems/validate-binary-search-tree/) |
 | Trie | 1 | [208](https://leetcode.com/problems/implement-trie-prefix-tree/) |
+| Union Find | 1 | [685](https://leetcode.com/problems/redundant-connection-ii/) |
 
 ## Solutions
 
@@ -48,10 +54,15 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | 0055 | [Jump Game](https://leetcode.com/problems/jump-game/) | [C++](./C++/0055-jump-game.cpp) |  | _O(n)_ | _O(1)_ | Medium |
 | 0084 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) |  | [Python](./Python/0084-largest-rectangle-in-histogram.py) | _O(n)_ | _O(n)_ | Hard |
 | 0098 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | [C++](./C++/0098-validate-binary-search-tree.cpp) |  | _O(n)_ | _O(h)_ | Medium |
+| 0149 | [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | [C++](./C++/0149-max-points-on-a-line.cpp) |  | _O(n^2)_ | _O(n)_ | Hard |
 | 0207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) |  | [Python](./Python/0207-course-schedule.py) | _O(n + e)_ | _O(n + e)_ | Medium |
 | 0208 | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) |  | [Python](./Python/0208-implement-trie-prefix-tree.py) | _O(L) per operation, L = word length_ | _O(T), T = total characters inserted_ | Medium |
 | 0307 | [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) |  | [Python](./Python/0307-range-sum-query-mutable.py) | _O(n) init, O(log(n)) per update and query_ | _O(n)_ | Medium |
-| 0315 | [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) |  | [Python](./Python/0315-count-of-smaller-numbers-after-self.py) | _O(n * log(n))_ | _O(n)_ | Hard |
+| 0315 | [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | [C++](./C++/0315-count-of-smaller-numbers-after-self.cpp) | [Python](./Python/0315-count-of-smaller-numbers-after-self.py) | C++: _O(n log V)_<br>Python: _O(n * log(n))_ | C++: _O(V)_<br>Python: _O(n)_ | Hard |
+| 0685 | [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) | [C++](./C++/0685-redundant-connection-ii.cpp) |  | _O(n * alpha(n))_ | _O(n)_ | Hard |
+| 0805 | [Split Array With Same Average](https://leetcode.com/problems/split-array-with-same-average/) | [C++](./C++/0805-split-array-with-same-average.cpp) |  | _O(n^2 * S / w)_ | _O(n * S / w)_ | Hard |
+| 0913 | [Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | [C++](./C++/0913-cat-and-mouse.cpp) |  | _O(n^3)_ | _O(n^2)_ | Hard |
+| 2203 | [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) | [C++](./C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp) |  | _O((n + m) log n)_ | _O(n + m)_ | Hard |
 
 ## Layout
 

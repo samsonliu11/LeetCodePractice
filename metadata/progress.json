@@ -68,9 +68,65 @@
         "file": "C++/0098-validate-binary-search-tree.cpp",
         "date": "2026-12-15",
         "verified_at": "2026-12-15T21:52:18-06:00"
+      },
+      "149": {
+        "slug": "max-points-on-a-line",
+        "difficulty": "Hard",
+        "topic": "Computational Geometry",
+        "file": "C++/0149-max-points-on-a-line.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:01:18-06:00"
+      },
+      "315": {
+        "slug": "count-of-smaller-numbers-after-self",
+        "difficulty": "Hard",
+        "topic": "Fenwick Tree",
+        "file": "C++/0315-count-of-smaller-numbers-after-self.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:01:48-06:00"
+      },
+      "685": {
+        "slug": "redundant-connection-ii",
+        "difficulty": "Hard",
+        "topic": "Union Find",
+        "file": "C++/0685-redundant-connection-ii.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:02:56-06:00"
+      },
+      "805": {
+        "slug": "split-array-with-same-average",
+        "difficulty": "Hard",
+        "topic": "Dynamic Programming, Bit Manipulation",
+        "file": "C++/0805-split-array-with-same-average.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:03:37-06:00"
+      },
+      "913": {
+        "slug": "cat-and-mouse",
+        "difficulty": "Hard",
+        "topic": "Game Theory, Topological Sort",
+        "file": "C++/0913-cat-and-mouse.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:05:51-06:00"
+      },
+      "2203": {
+        "slug": "minimum-weighted-subgraph-with-the-required-paths",
+        "difficulty": "Hard",
+        "topic": "Shortest Path",
+        "file": "C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:08:30-06:00"
       }
     },
     "python": {
+      "10": {
+        "slug": "regular-expression-matching",
+        "difficulty": "Hard",
+        "topic": "Dynamic Programming",
+        "file": "Python/0010-regular-expression-matching.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:01:19-06:00"
+      },
       "84": {
         "slug": "largest-rectangle-in-histogram",
         "difficulty": "Hard",
@@ -95,6 +151,14 @@
         "date": "2026-12-15",
         "verified_at": "2026-12-15T21:54:07-06:00"
       },
+      "214": {
+        "slug": "shortest-palindrome",
+        "difficulty": "Hard",
+        "topic": "Advanced String Algorithms",
+        "file": "Python/0214-shortest-palindrome.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:01:49-06:00"
+      },
       "307": {
         "slug": "range-sum-query-mutable",
         "difficulty": "Medium",
@@ -110,6 +174,38 @@
         "file": "Python/0315-count-of-smaller-numbers-after-self.py",
         "date": "2026-12-15",
         "verified_at": "2026-12-15T21:54:11-06:00"
+      },
+      "321": {
+        "slug": "create-maximum-number",
+        "difficulty": "Hard",
+        "topic": "Greedy, Monotonic Stack",
+        "file": "Python/0321-create-maximum-number.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:02:38-06:00"
+      },
+      "335": {
+        "slug": "self-crossing",
+        "difficulty": "Hard",
+        "topic": "Computational Geometry",
+        "file": "Python/0335-self-crossing.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:03:38-06:00"
+      },
+      "952": {
+        "slug": "largest-component-size-by-common-factor",
+        "difficulty": "Hard",
+        "topic": "Union Find, Number Theory",
+        "file": "Python/0952-largest-component-size-by-common-factor.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:05:41-06:00"
+      },
+      "1494": {
+        "slug": "parallel-courses-ii",
+        "difficulty": "Hard",
+        "topic": "Bitmask DP",
+        "file": "Python/1494-parallel-courses-ii.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:08:02-06:00"
       }
     }
   },
@@ -267,18 +363,153 @@
         }
       },
       "min_hard_share": null
+    },
+    "2026-12-16": {
+      "quota": {
+        "cpp": {
+          "Medium": 5,
+          "Hard": 7
+        },
+        "python": {
+          "Medium": 5,
+          "Hard": 7
+        }
+      },
+      "min_hard_share": 0.5833333333333334,
+      "status": "in_progress",
+      "started_at": "2026-12-16T08:59:10-06:00",
+      "finished_at": null,
+      "plan": {
+        "cpp": [
+          149,
+          315,
+          685,
+          805,
+          913,
+          2203,
+          44,
+          204,
+          307,
+          464,
+          593,
+          686
+        ],
+        "python": [
+          10,
+          214,
+          321,
+          335,
+          952,
+          1494,
+          3594,
+          5,
+          45,
+          787,
+          866,
+          2280
+        ]
+      },
+      "done": {
+        "cpp": {
+          "Medium": [],
+          "Hard": [
+            149,
+            315,
+            685,
+            805,
+            913,
+            2203
+          ]
+        },
+        "python": {
+          "Medium": [],
+          "Hard": [
+            10,
+            214,
+            321,
+            335,
+            952,
+            1494
+          ]
+        }
+      },
+      "validation": {
+        "cpp:149": {
+          "status": "passed",
+          "at": "2026-12-16T09:01:18-06:00",
+          "summary": "PASS  C++/0149-max-points-on-a-line.cpp                              8.59s  0149: 2009 checks, 0 failures"
+        },
+        "python:10": {
+          "status": "passed",
+          "at": "2026-12-16T09:01:19-06:00",
+          "summary": "PASS  Python/0010-regular-expression-matching.py                     0.82s  Ran 4 tests in 0.704s OK"
+        },
+        "cpp:315": {
+          "status": "passed",
+          "at": "2026-12-16T09:01:48-06:00",
+          "summary": "PASS  C++/0315-count-of-smaller-numbers-after-self.cpp               9.17s  0315: 3008 checks, 0 failures"
+        },
+        "python:214": {
+          "status": "passed",
+          "at": "2026-12-16T09:01:49-06:00",
+          "summary": "PASS  Python/0214-shortest-palindrome.py                             0.63s  Ran 4 tests in 0.288s OK"
+        },
+        "cpp:685": {
+          "status": "passed",
+          "at": "2026-12-16T09:02:56-06:00",
+          "summary": "PASS  C++/0685-redundant-connection-ii.cpp                          12.98s  0685: 3007 checks, 0 failures"
+        },
+        "python:321": {
+          "status": "passed",
+          "at": "2026-12-16T09:02:38-06:00",
+          "summary": "PASS  Python/0321-create-maximum-number.py                           1.05s  Ran 4 tests in 0.780s OK"
+        },
+        "cpp:805": {
+          "status": "passed",
+          "at": "2026-12-16T09:03:37-06:00",
+          "summary": "PASS  C++/0805-split-array-with-same-average.cpp                    11.15s  0805: 3027 checks, 0 failures"
+        },
+        "python:335": {
+          "status": "passed",
+          "at": "2026-12-16T09:03:38-06:00",
+          "summary": "PASS  Python/0335-self-crossing.py                                   0.92s  Ran 4 tests in 0.747s OK"
+        },
+        "cpp:913": {
+          "status": "passed",
+          "at": "2026-12-16T09:05:51-06:00",
+          "summary": "PASS  C++/0913-cat-and-mouse.cpp                                     9.62s  0913: 1507 checks, 0 failures"
+        },
+        "python:952": {
+          "status": "passed",
+          "at": "2026-12-16T09:05:41-06:00",
+          "summary": "PASS  Python/0952-largest-component-size-by-common-factor.py         0.58s  Ran 4 tests in 0.435s OK"
+        },
+        "cpp:2203": {
+          "status": "passed",
+          "at": "2026-12-16T09:08:30-06:00",
+          "summary": "PASS  C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp  22.32s  2203: 807 checks, 0 failures"
+        },
+        "python:1494": {
+          "status": "passed",
+          "at": "2026-12-16T09:08:02-06:00",
+          "summary": "PASS  Python/1494-parallel-courses-ii.py                             2.38s  Ran 4 tests in 2.137s OK"
+        }
+      },
+      "commits": [],
+      "push": "pending",
+      "blockers": [],
+      "runs": [
+        "2026-12-16T08:59:10-06:00"
+      ]
     }
   },
   "git": {
     "branch": "main",
-    "head": "d00ac1f",
-    "ahead": 4,
+    "head": "284cf1a",
+    "ahead": 0,
     "behind": 0,
-    "dirty_files": [
-      "README.md",
-      "metadata/progress.json"
-    ],
-    "checked_at": "2026-12-15T21:55:19-06:00"
+    "dirty_files": [],
+    "checked_at": "2026-12-16T08:59:11-06:00"
   },
   "schedule": {
     "start": "08:07",
