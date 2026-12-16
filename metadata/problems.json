@@ -1,4 +1,142 @@
 {
   "source": "https://leetcode.com/graphql",
-  "problems": {}
+  "problems": {
+    "5": {
+      "id": 5,
+      "title": "Longest Palindromic Substring",
+      "slug": "longest-palindromic-substring",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Two Pointers",
+        "String",
+        "Dynamic Programming",
+        "Manacher"
+      ],
+      "tag_slugs": [
+        "two-pointers",
+        "string",
+        "dynamic-programming",
+        "manacher"
+      ],
+      "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+      "verified_at": "2026-12-15T21:49:16-06:00"
+    },
+    "10": {
+      "id": 10,
+      "title": "Regular Expression Matching",
+      "slug": "regular-expression-matching",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Recursion"
+      ],
+      "tag_slugs": [
+        "string",
+        "dynamic-programming",
+        "recursion"
+      ],
+      "url": "https://leetcode.com/problems/regular-expression-matching/",
+      "verified_at": "2026-12-15T21:49:16-06:00"
+    },
+    "23": {
+      "id": 23,
+      "title": "Merge k Sorted Lists",
+      "slug": "merge-k-sorted-lists",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Linked List",
+        "Divide and Conquer",
+        "Heap (Priority Queue)",
+        "Merge Sort",
+        "Tournament Sort"
+      ],
+      "tag_slugs": [
+        "linked-list",
+        "divide-and-conquer",
+        "heap-priority-queue",
+        "merge-sort",
+        "tournament-sort"
+      ],
+      "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+      "verified_at": "2026-12-15T21:49:16-06:00"
+    },
+    "33": {
+      "id": 33,
+      "title": "Search in Rotated Sorted Array",
+      "slug": "search-in-rotated-sorted-array",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "tag_slugs": [
+        "array",
+        "binary-search"
+      ],
+      "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+      "verified_at": "2026-12-15T21:49:16-06:00"
+    },
+    "39": {
+      "id": 39,
+      "title": "Combination Sum",
+      "slug": "combination-sum",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "tag_slugs": [
+        "array",
+        "backtracking"
+      ],
+      "url": "https://leetcode.com/problems/combination-sum/",
+      "verified_at": "2026-12-15T21:49:16-06:00"
+    },
+    "55": {
+      "id": 55,
+      "title": "Jump Game",
+      "slug": "jump-game",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "tag_slugs": [
+        "array",
+        "dynamic-programming",
+        "greedy"
+      ],
+      "url": "https://leetcode.com/problems/jump-game/",
+      "verified_at": "2026-12-15T21:49:17-06:00"
+    },
+    "98": {
+      "id": 98,
+      "title": "Validate Binary Search Tree",
+      "slug": "validate-binary-search-tree",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "tag_slugs": [
+        "tree",
+        "depth-first-search",
+        "binary-search-tree",
+        "binary-tree"
+      ],
+      "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+      "verified_at": "2026-12-15T21:49:17-06:00"
+    }
+  }
 }
