@@ -17,7 +17,7 @@ and randomized differential tests against a brute-force reference.
 | C++ solutions | 5 | 2 | 7 | 28.6% |
 | Python solutions | 3 | 2 | 5 | 40.0% |
 
-Daily target: C++ 3 Medium + 4 Hard, Python 2 Medium + 3 Hard (12 solutions, at least 58.3% Hard).
+Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at least 58.3% Hard).
 
 ## Categories
 

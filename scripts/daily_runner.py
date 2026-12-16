@@ -43,15 +43,16 @@ TZ = ZoneInfo("America/Edmonton")
 # Each entry applies from its start date; a day keeps the quota it was opened with.
 QUOTA_SCHEDULE = [
     ("2026-12-15", {"cpp": {"Medium": 5, "Hard": 2}, "python": {"Medium": 3, "Hard": 2}}, None),
-    ("2026-12-16", {"cpp": {"Medium": 3, "Hard": 4}, "python": {"Medium": 2, "Hard": 3}}, 7 / 12),
+    ("2026-12-16", {"cpp": {"Medium": 5, "Hard": 7}, "python": {"Medium": 5, "Hard": 7}}, 7 / 12),
 ]
 QUOTA = QUOTA_SCHEDULE[-1][1]
 MIN_HARD_SHARE = QUOTA_SCHEDULE[-1][2]
 DIFFICULTIES = ("Medium", "Hard")
 DIRS = {"cpp": ("C++", "cpp"), "python": ("Python", "py")}
-LOCK_STALE_MINUTES = 90
+# Longer than one hard problem without runner calls, shorter than the gap between fires.
+LOCK_STALE_MINUTES = 120
 NEWEST_EXCLUDED = 8
-RECOVERY_HOURS = (13, 19)
+RECOVERY_HOURS = (11, 13, 16, 19)
 API = "https://leetcode.com/graphql"
 USER_AGENT = "Mozilla/5.0 (compatible; leetcode-practice-runner/1.0)"
 REPO = "samsonliu11/LeetCodePractice"
@@ -83,7 +84,9 @@ IMPLEMENTATION_HEAVY_TAGS = {"simulation"}
 CHALLENGE_AC_RATE = {"Medium": 50.0, "Hard": 45.0}
 # Tag-set Jaccard similarity at or above which a candidate duplicates a problem already planned that day.
 SAME_DAY_SIMILARITY = 0.75
-UNSUPPORTED_TAGS = {"interactive", "concurrency", "database", "shell"}
+# Randomized and sampling problems have no fixed expected output, so examples cannot verify them.
+UNSUPPORTED_TAGS = {"interactive", "concurrency", "database", "shell", "randomized", "rejection-sampling",
+                    "reservoir-sampling"}
 
 
 # ---------------------------------------------------------------- utilities
@@ -472,9 +475,9 @@ def tag_slugs(pid: int, store: dict, index: dict[int, dict]) -> set[str]:
 
 
 def rank_candidates(index: dict[int, dict], difficulty: str, completed: set[int], planned: list[int],
-                    store: dict, cutoff: int) -> list[dict]:
-    """Rank unsolved problems: no sequels, algorithmic over implementation-heavy, under-covered group,
-    challenging (low acceptance) first, then lower ID."""
+                    store: dict, cutoff: int, avoid: set[int] = frozenset()) -> list[dict]:
+    """Rank unsolved problems: no sequels or same-day near-duplicates, algorithmic over implementation-heavy,
+    not already planned today in the other language, under-covered group, challenging first, then lower ID."""
     taken = set(completed) | set(planned)
     coverage = dict.fromkeys(PRIORITY_GROUPS, 0)
     titles = set()
@@ -501,7 +504,7 @@ def rank_candidates(index: dict[int, dict], difficulty: str, completed: set[int]
         challenging = q.get("acRate", 100.0) <= CHALLENGE_AC_RATE[difficulty]
         similar = base_title(q["title"]) in titles or any(
             len(slugs & other) >= SAME_DAY_SIMILARITY * len(slugs | other) for other in planned_tags if other)
-        ranked.append({"key": (similar, heavy, coverage[primary], not challenging, pid), "id": pid,
+        ranked.append({"key": (similar, heavy, pid in avoid, coverage[primary], not challenging, pid), "id": pid,
                        "slug": q["titleSlug"], "difficulty": difficulty, "primary": primary, "groups": groups,
                        "ac_rate": q.get("acRate"), "challenging": challenging, "heavy": heavy})
     ranked.sort(key=lambda c: c["key"])
@@ -509,11 +512,12 @@ def rank_candidates(index: dict[int, dict], difficulty: str, completed: set[int]
 
 
 def select(index: dict[int, dict], difficulty: str, count: int, completed: set[int], planned: list[int],
-           store: dict, cutoff: int) -> list[dict]:
+           store: dict, cutoff: int, avoid: set[int] = frozenset()) -> list[dict]:
     """Pick one at a time so each pick updates group coverage for the next."""
     chosen = []
     for _ in range(count):
-        ranked = rank_candidates(index, difficulty, completed, planned + [c["id"] for c in chosen], store, cutoff)
+        ranked = rank_candidates(index, difficulty, completed, planned + [c["id"] for c in chosen], store, cutoff,
+                                 avoid)
         if not ranked:
             break
         chosen.append(ranked[0])
@@ -534,8 +538,11 @@ def build_proposal(data: dict, record: dict, index: dict[int, dict], store: dict
             pending = [pid for pid in planned if (store.get(str(pid)) or index.get(pid) or {}).get("difficulty")
                        == difficulty]
             need = max(0, quota[difficulty] - done - len(pending))
+            # Soft preference for different problems across languages on the same day.
+            other_today = {pid for other, ids in record["plan"].items() if other != lang for pid in ids}
+            other_today |= {item["id"] for other, items in proposal.items() if other != lang for item in items}
             picks = select(index, difficulty, need, completed, planned + [c["id"] for c in proposal[lang]],
-                           store, cutoff)
+                           store, cutoff, other_today)
             proposal[lang] += [{"id": pid, "difficulty": difficulty, "source": "pending plan"} for pid in pending]
             proposal[lang] += [{**c, "source": "new"} for c in picks]
             totals[lang][difficulty] = done + len(pending) + len(picks)
@@ -554,8 +561,9 @@ def cmd_candidates(args) -> int:
     store = problems()["problems"]
     index = question_index(problem_list(args.refresh))
     completed = {int(pid) for pid in data["completed"][args.lang]}
+    other_today = {pid for lang, ids in record["plan"].items() if lang != args.lang for pid in ids}
     ranked = rank_candidates(index, args.difficulty, completed, record["plan"][args.lang], store,
-                             newest_cutoff(index))
+                             newest_cutoff(index), other_today)
     picked, seen = [], set()
     for candidate in ranked:
         if len(picked) < args.count and candidate["primary"] not in seen:
@@ -570,23 +578,70 @@ def cmd_candidates(args) -> int:
     return 0
 
 
+def official_issues(question: dict | None, difficulty: str) -> list[str]:
+    """Problems with an official question record that make it unusable for both languages."""
+    if question is None:
+        return ["not found"]
+    found = []
+    if question["difficulty"] != difficulty:
+        found.append(f"official difficulty is {question['difficulty']}")
+    if question["isPaidOnly"] or not question.get("content"):
+        found.append("premium or no statement")
+    snippets = {s["langSlug"] for s in question.get("codeSnippets") or []}
+    found += [f"no official {lang} interface" for lang in ("cpp", "python3") if lang not in snippets]
+    if "Constraints" not in (question.get("content") or ""):
+        found.append("no constraints section")
+    return found
+
+
+def pool_runway(data: dict, record: dict, index: dict[int, dict], store: dict) -> dict:
+    cutoff = newest_cutoff(index)
+    runway = {}
+    for lang, quota in record["quota"].items():
+        completed = {int(pid) for pid in data["completed"][lang]}
+        for difficulty, need in quota.items():
+            eligible = len(rank_candidates(index, difficulty, completed, [], store, cutoff))
+            runway[(lang, difficulty)] = (eligible, eligible // need if need else None)
+    return runway
+
+
 def cmd_propose(args) -> int:
     heartbeat()
     data = progress()
     day = args.day or active_day()
     record = day_record(data, day)
     store = problems()["problems"]
-    proposal, issues = build_proposal(data, record, question_index(problem_list(args.refresh)), store)
-    print(f"Proposal for {day} (quota {json.dumps(record['quota'])}, "
-          f"min hard share {record.get('min_hard_share') or 0:.1%}):")
+    index = question_index(problem_list(args.refresh))
+    proposal, issues = build_proposal(data, record, index, store)
+
+    verified = {}
+    if args.verify:
+        for pid in sorted({item["id"] for items in proposal.values() for item in items}):
+            question = graphql(QUESTION_QUERY, {"slug": index[pid]["titleSlug"]})["question"]
+            verified[pid] = question
+            time.sleep(0.5)
+
+    hard, total = hard_share({lang: {d: sum(1 for i in items if i["difficulty"] == d) for d in DIFFICULTIES}
+                              for lang, items in proposal.items()})
+    print(f"Proposal for {day}: quota {json.dumps(record['quota'])}, planned Hard {hard}/{total}, "
+          f"min hard share {record.get('min_hard_share') or 0:.1%}")
     for lang, items in proposal.items():
         for item in items:
             detail = f"primary={item['primary']} ac={item['ac_rate']:.1f}%" if item["source"] == "new" else item["source"]
-            print(f"  {lang:<6} {item['difficulty']:<6} {item['id']:>5}  {item.get('slug', ''):<50} {detail}")
+            if args.verify:
+                problems_found = official_issues(verified[item["id"]], item["difficulty"])
+                detail += "  official: " + ("; ".join(problems_found) if problems_found else "ok")
+                issues += [f"{lang} {item['id']}: {p}" for p in problems_found]
+            print(f"  {lang:<6} {item['difficulty']:<6} {item['id']:>5}  {item.get('slug', ''):<45} {detail}")
+
+    print("Eligible pool after completed work (days of runway at this quota):")
+    for (lang, difficulty), (eligible, days) in pool_runway(data, record, index, store).items():
+        print(f"  {lang:<6} {difficulty:<6} {eligible:>5} eligible, ~{days} days")
     if issues:
         print("PROPOSAL_INCOMPLETE: " + "; ".join(issues))
         return 2
-    print("PROPOSAL_OK: verify each with 'fetch --full <id>' before 'plan'")
+    verified_note = "official metadata verified" if args.verify else "verify each with 'fetch --full <id>'"
+    print(f"PROPOSAL_OK: {verified_note} before 'plan'")
     return 0
 
 
@@ -782,6 +837,7 @@ def main() -> int:
     p = sub.add_parser("propose", help="propose a full plan that meets the remaining quota and hard share")
     p.add_argument("--day", help="preview another day's quota (nothing is saved)")
     p.add_argument("--refresh", action="store_true")
+    p.add_argument("--verify", action="store_true", help="check each pick against its official problem page")
     p.set_defaults(func=cmd_propose)
 
     p = sub.add_parser("candidates", help="rank unsolved problems for one language and difficulty")

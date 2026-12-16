@@ -8,7 +8,7 @@ runner = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(runner)
 
 LEGACY = {"cpp": {"Medium": 5, "Hard": 2}, "python": {"Medium": 3, "Hard": 2}}
-CURRENT = {"cpp": {"Medium": 3, "Hard": 4}, "python": {"Medium": 2, "Hard": 3}}
+CURRENT = {"cpp": {"Medium": 5, "Hard": 7}, "python": {"Medium": 5, "Hard": 7}}
 
 
 def question(pid, difficulty, tags, ac=40.0, paid=False, title=None):
@@ -37,8 +37,10 @@ class TestQuota(unittest.TestCase):
             self.assertAlmostEqual(share, 7 / 12)
         self.assertEqual(runner.QUOTA, CURRENT)
         hard, total = runner.hard_share(CURRENT)
-        self.assertEqual((hard, total), (7, 12))
+        self.assertEqual((hard, total), (14, 24))
         self.assertGreaterEqual(hard / total, runner.MIN_HARD_SHARE)
+        self.assertTrue({13, 19} <= set(runner.RECOVERY_HOURS), "afternoon and evening recovery kept")
+        self.assertTrue(all(10 < h < 24 for h in runner.RECOVERY_HOURS), "recovery fires follow the morning start")
 
     def test_completed_legacy_day_stays_complete(self):
         data = {"days": {"2026-12-15": {"status": "complete", "done": done(LEGACY)}}}
@@ -53,13 +55,16 @@ class TestQuota(unittest.TestCase):
         record["done"] = done(CURRENT)
         self.assertTrue(runner.quota_met(record))
 
-        record["done"] = done({"cpp": {"Medium": 3, "Hard": 3}, "python": {"Medium": 2, "Hard": 3}})
-        self.assertFalse(runner.quota_met(record))
+        record["done"] = done({"cpp": {"Medium": 5, "Hard": 7}, "python": {"Medium": 5, "Hard": 6}})
+        self.assertFalse(runner.quota_met(record), "one Python Hard short")
 
-        record["done"] = done({"cpp": {"Medium": 5, "Hard": 4}, "python": {"Medium": 2, "Hard": 3}})
+        record["done"] = done({"cpp": {"Medium": 5, "Hard": 14}, "python": {"Medium": 5, "Hard": 0}})
+        self.assertFalse(runner.quota_met(record), "one language cannot cover the other")
+
+        record["done"] = done({"cpp": {"Medium": 7, "Hard": 7}, "python": {"Medium": 5, "Hard": 7}})
         self.assertFalse(runner.quota_met(record), "extra Medium solutions drop the hard share below 58.3%")
 
-        record["done"] = done({"cpp": {"Medium": 3, "Hard": 6}, "python": {"Medium": 2, "Hard": 3}})
+        record["done"] = done({"cpp": {"Medium": 5, "Hard": 9}, "python": {"Medium": 5, "Hard": 7}})
         self.assertTrue(runner.quota_met(record))
 
 
@@ -73,6 +78,7 @@ class TestSelection(unittest.TestCase):
             question(1, "Easy", ["dynamic-programming"]),
             question(2, "Hard", ["dynamic-programming"], paid=True),
             question(3, "Hard", ["graph", "interactive"]),
+            question(7, "Hard", ["geometry", "randomized"]),
             question(4, "Hard", ["array", "sorting"]),
             question(5, "Hard", ["dynamic-programming"]),
             question(6, "Hard", ["segment-tree"]),
@@ -132,6 +138,24 @@ class TestSelection(unittest.TestCase):
         self.assertEqual(len({p["primary"] for p in picks}), 4)
 
 
+class TestOfficialCheck(unittest.TestCase):
+    def official(self, **overrides):
+        base = {"difficulty": "Hard", "isPaidOnly": False, "content": "<p>Constraints:</p>",
+                "codeSnippets": [{"langSlug": "cpp"}, {"langSlug": "python3"}]}
+        return {**base, **overrides}
+
+    def test_accepts_complete_record(self):
+        self.assertEqual(runner.official_issues(self.official(), "Hard"), [])
+
+    def test_rejects_problems(self):
+        self.assertEqual(runner.official_issues(None, "Hard"), ["not found"])
+        self.assertIn("official difficulty is Medium", runner.official_issues(self.official(difficulty="Medium"), "Hard"))
+        self.assertIn("premium or no statement", runner.official_issues(self.official(isPaidOnly=True), "Hard"))
+        self.assertIn("no official python3 interface",
+                      runner.official_issues(self.official(codeSnippets=[{"langSlug": "cpp"}]), "Hard"))
+        self.assertIn("no constraints section", runner.official_issues(self.official(content="<p>x</p>"), "Hard"))
+
+
 class TestProposal(unittest.TestCase):
     def pool(self, hard=12, medium=12):
         groups = list(runner.PRIORITY_GROUPS.values())
@@ -160,14 +184,38 @@ class TestProposal(unittest.TestCase):
         proposal, issues = runner.build_proposal(data, record, index, {})
         self.assertEqual(issues, [])
         hard = [p for p in proposal["cpp"] if p["difficulty"] == "Hard"]
-        self.assertEqual(len(hard), 2)
+        self.assertEqual(len(hard), CURRENT["cpp"]["Hard"] - len(record["done"]["cpp"]["Hard"]))
         self.assertEqual(hard[0], {"id": 1003, "difficulty": "Hard", "source": "pending plan"})
+
+    def test_runway(self):
+        data = {"days": {}, "completed": {"cpp": {"1000": {}, "1001": {}}, "python": {}}}
+        record = runner.day_record(data, "2026-12-16")
+        runway = runner.pool_runway(data, record, self.pool(hard=21, medium=10), {})
+        self.assertEqual(runway[("cpp", "Hard")], (19, 2))
+        self.assertEqual(runway[("python", "Hard")], (21, 3))
+        self.assertEqual(runway[("python", "Medium")], (10, 2))
+
+    def test_languages_prefer_different_problems_same_day(self):
+        data = {"days": {}, "completed": {"cpp": {}, "python": {}}}
+        record = runner.day_record(data, "2026-12-16")
+        proposal, issues = runner.build_proposal(data, record, self.pool(hard=14, medium=10), {})
+        self.assertEqual(issues, [])
+        self.assertFalse({p["id"] for p in proposal["cpp"]} & {p["id"] for p in proposal["python"]})
+
+    def test_small_pool_shares_problems_across_languages(self):
+        data = {"days": {}, "completed": {"cpp": {}, "python": {}}}
+        record = runner.day_record(data, "2026-12-16")
+        proposal, issues = runner.build_proposal(data, record, self.pool(hard=7, medium=5), {})
+        self.assertEqual(issues, [])
+        self.assertEqual({p["id"] for p in proposal["cpp"]}, {p["id"] for p in proposal["python"]})
 
     def test_reports_shortage(self):
         data = {"days": {}, "completed": {"cpp": {}, "python": {}}}
         record = runner.day_record(data, "2026-12-16")
         _, issues = runner.build_proposal(data, record, self.pool(hard=2), {})
-        self.assertTrue(any("Hard" in issue for issue in issues))
+        self.assertIn("cpp Hard: only 2/7 available", issues)
+        self.assertIn("python Hard: only 2/7 available", issues)
+        self.assertTrue(any(issue.startswith("hard share") for issue in issues))
 
 
 if __name__ == "__main__":

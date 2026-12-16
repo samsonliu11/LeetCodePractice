@@ -3,12 +3,12 @@
   "timezone": "America/Edmonton",
   "quota": {
     "cpp": {
-      "Medium": 3,
-      "Hard": 4
+      "Medium": 5,
+      "Hard": 7
     },
     "python": {
-      "Medium": 2,
-      "Hard": 3
+      "Medium": 5,
+      "Hard": 7
     }
   },
   "completed": {
@@ -283,10 +283,12 @@
   "schedule": {
     "start": "08:07",
     "recovery_hours": [
+      11,
       13,
+      16,
       19
     ],
-    "cron": "7 8,13,19 * * *",
+    "cron": "7 8,11,13,16,19 * * *",
     "chosen_at": "2026-12-15T21:56:23-06:00",
     "for_day": "2026-12-16"
   },
@@ -310,12 +312,12 @@
       "from": "2026-12-16",
       "quota": {
         "cpp": {
-          "Medium": 3,
-          "Hard": 4
+          "Medium": 5,
+          "Hard": 7
         },
         "python": {
-          "Medium": 2,
-          "Hard": 3
+          "Medium": 5,
+          "Hard": 7
         }
       },
       "min_hard_share": 0.5833333333333334
