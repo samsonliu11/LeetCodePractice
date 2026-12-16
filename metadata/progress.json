@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "timezone": "America/Edmonton",
+  "quota": {
+    "cpp": {
+      "Medium": 5,
+      "Hard": 2
+    },
+    "python": {
+      "Medium": 3,
+      "Hard": 2
+    }
+  },
+  "completed": {
+    "cpp": {
+      "5": {
+        "slug": "longest-palindromic-substring",
+        "difficulty": "Medium",
+        "topic": "Advanced String Algorithms",
+        "file": "C++/0005-longest-palindromic-substring.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:00-06:00"
+      },
+      "10": {
+        "slug": "regular-expression-matching",
+        "difficulty": "Hard",
+        "topic": "Dynamic Programming",
+        "file": "C++/0010-regular-expression-matching.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:22-06:00"
+      },
+      "23": {
+        "slug": "merge-k-sorted-lists",
+        "difficulty": "Hard",
+        "topic": "Heap and Priority Queue",
+        "file": "C++/0023-merge-k-sorted-lists.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:27-06:00"
+      },
+      "33": {
+        "slug": "search-in-rotated-sorted-array",
+        "difficulty": "Medium",
+        "topic": "Binary Search",
+        "file": "C++/0033-search-in-rotated-sorted-array.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:04-06:00"
+      },
+      "39": {
+        "slug": "combination-sum",
+        "difficulty": "Medium",
+        "topic": "Backtracking",
+        "file": "C++/0039-combination-sum.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:10-06:00"
+      },
+      "55": {
+        "slug": "jump-game",
+        "difficulty": "Medium",
+        "topic": "Greedy",
+        "file": "C++/0055-jump-game.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:14-06:00"
+      },
+      "98": {
+        "slug": "validate-binary-search-tree",
+        "difficulty": "Medium",
+        "topic": "Trees and Binary Search Trees",
+        "file": "C++/0098-validate-binary-search-tree.cpp",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:52:18-06:00"
+      }
+    },
+    "python": {
+      "84": {
+        "slug": "largest-rectangle-in-histogram",
+        "difficulty": "Hard",
+        "topic": "Monotonic Stack",
+        "file": "Python/0084-largest-rectangle-in-histogram.py",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:54:09-06:00"
+      },
+      "207": {
+        "slug": "course-schedule",
+        "difficulty": "Medium",
+        "topic": "Graph Algorithms",
+        "file": "Python/0207-course-schedule.py",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:54:07-06:00"
+      },
+      "208": {
+        "slug": "implement-trie-prefix-tree",
+        "difficulty": "Medium",
+        "topic": "Trie",
+        "file": "Python/0208-implement-trie-prefix-tree.py",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:54:07-06:00"
+      },
+      "307": {
+        "slug": "range-sum-query-mutable",
+        "difficulty": "Medium",
+        "topic": "Segment Tree",
+        "file": "Python/0307-range-sum-query-mutable.py",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:54:08-06:00"
+      },
+      "315": {
+        "slug": "count-of-smaller-numbers-after-self",
+        "difficulty": "Hard",
+        "topic": "Fenwick Tree",
+        "file": "Python/0315-count-of-smaller-numbers-after-self.py",
+        "date": "2026-12-15",
+        "verified_at": "2026-12-15T21:54:11-06:00"
+      }
+    }
+  },
+  "migrated": {
+    "migrated_at": "2026-12-15",
+    "source_commit": "f7b5a03",
+    "practice": [
+      {
+        "from": "Q1MyString.cpp",
+        "to": "practice/cpp/coding-interviews-01-assignment-operator.cpp",
+        "reason": "Coding Interviews exercise; no matching LeetCode problem"
+      },
+      {
+        "from": "README.md",
+        "to": "practice/README.md",
+        "reason": "problem statement for the exercise above"
+      }
+    ],
+    "leetcode_solutions": [],
+    "excluded_from_daily_targets": true,
+    "fixes": [
+      "explicit <utility> include for std::swap; removed unreachable null checks after new"
+    ]
+  },
+  "days": {
+    "2026-12-15": {
+      "status": "complete",
+      "started_at": "2026-12-15T21:48:33-06:00",
+      "finished_at": "2026-12-15T21:55:19-06:00",
+      "plan": {
+        "cpp": [
+          5,
+          33,
+          39,
+          55,
+          98,
+          10,
+          23
+        ],
+        "python": [
+          207,
+          208,
+          307,
+          84,
+          315
+        ]
+      },
+      "done": {
+        "cpp": {
+          "Medium": [
+            5,
+            33,
+            39,
+            55,
+            98
+          ],
+          "Hard": [
+            10,
+            23
+          ]
+        },
+        "python": {
+          "Medium": [
+            207,
+            208,
+            307
+          ],
+          "Hard": [
+            84,
+            315
+          ]
+        }
+      },
+      "validation": {
+        "cpp:5": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:00-06:00",
+          "summary": "PASS  C++/0005-longest-palindromic-substring.cpp                     3.85s  0005: 9036 checks, 0 failures"
+        },
+        "cpp:33": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:04-06:00",
+          "summary": "PASS  C++/0033-search-in-rotated-sorted-array.cpp                    4.06s  0033: 3712 checks, 0 failures"
+        },
+        "cpp:39": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:10-06:00",
+          "summary": "PASS  C++/0039-combination-sum.cpp                                   5.45s  0039: 1213 checks, 0 failures"
+        },
+        "cpp:55": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:14-06:00",
+          "summary": "PASS  C++/0055-jump-game.cpp                                         3.82s  0055: 5011 checks, 0 failures"
+        },
+        "cpp:98": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:18-06:00",
+          "summary": "PASS  C++/0098-validate-binary-search-tree.cpp                       4.30s  0098: 4024 checks, 0 failures"
+        },
+        "cpp:10": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:22-06:00",
+          "summary": "PASS  C++/0010-regular-expression-matching.cpp                       3.85s  0010: 20015 checks, 0 failures"
+        },
+        "cpp:23": {
+          "status": "passed",
+          "at": "2026-12-15T21:52:27-06:00",
+          "summary": "PASS  C++/0023-merge-k-sorted-lists.cpp                              4.56s  0023: 2011 checks, 0 failures"
+        },
+        "python:207": {
+          "status": "passed",
+          "at": "2026-12-15T21:54:07-06:00",
+          "summary": "PASS  Python/0207-course-schedule.py                                 1.02s  Ran 4 tests in 0.955s OK"
+        },
+        "python:208": {
+          "status": "passed",
+          "at": "2026-12-15T21:54:07-06:00",
+          "summary": "PASS  Python/0208-implement-trie-prefix-tree.py                      0.53s  Ran 4 tests in 0.458s OK"
+        },
+        "python:307": {
+          "status": "passed",
+          "at": "2026-12-15T21:54:08-06:00",
+          "summary": "PASS  Python/0307-range-sum-query-mutable.py                         0.26s  Ran 5 tests in 0.195s OK"
+        },
+        "python:84": {
+          "status": "passed",
+          "at": "2026-12-15T21:54:09-06:00",
+          "summary": "PASS  Python/0084-largest-rectangle-in-histogram.py                  1.19s  Ran 5 tests in 1.121s OK"
+        },
+        "python:315": {
+          "status": "passed",
+          "at": "2026-12-15T21:54:11-06:00",
+          "summary": "PASS  Python/0315-count-of-smaller-numbers-after-self.py             1.33s  Ran 4 tests in 1.261s OK"
+        }
+      },
+      "commits": [
+        "9fc9869 refactor: reorganize existing solutions",
+        "618e506 build: add validation, README generation, daily runner, and CI",
+        "6386c9c feat(cpp): add 5 medium and 2 hard solutions",
+        "eac0688 feat(python): add 3 medium and 2 hard solutions"
+      ],
+      "push": "pending",
+      "blockers": [],
+      "runs": [
+        "2026-12-15T21:48:33-06:00"
+      ]
+    }
+  },
+  "git": {
+    "branch": "main",
+    "head": "eac0688",
+    "ahead": 4,
+    "behind": 0,
+    "dirty_files": [
+      "README.md",
+      "metadata/progress.json"
+    ],
+    "checked_at": "2026-12-15T21:55:19-06:00"
+  },
+  "schedule": {}
+}

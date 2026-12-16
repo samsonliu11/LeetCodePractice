@@ -1,0 +1,74 @@
+# LeetCodePractice
+
+[![CI](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
+![Python 3](https://img.shields.io/badge/Python-3-blue.svg)
+![Problems](https://img.shields.io/badge/problems-12-orange.svg)
+
+C++17 and Python 3 solutions to LeetCode Medium and Hard problems. Every solution states its
+time and space complexity and is checked locally against the official examples, edge cases,
+and randomized differential tests against a brute-force reference.
+
+## Statistics
+
+| | Medium | Hard | Total |
+|---|---:|---:|---:|
+| Unique problems | 8 | 4 | 12 |
+| C++ solutions | 5 | 2 | 7 |
+| Python solutions | 3 | 2 | 5 |
+
+## Categories
+
+| Category | Problems | IDs |
+|---|---:|---|
+| Advanced String Algorithms | 1 | [5](https://leetcode.com/problems/longest-palindromic-substring/) |
+| Backtracking | 1 | [39](https://leetcode.com/problems/combination-sum/) |
+| Binary Search | 1 | [33](https://leetcode.com/problems/search-in-rotated-sorted-array/) |
+| Dynamic Programming | 1 | [10](https://leetcode.com/problems/regular-expression-matching/) |
+| Fenwick Tree | 1 | [315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) |
+| Graph Algorithms | 1 | [207](https://leetcode.com/problems/course-schedule/) |
+| Greedy | 1 | [55](https://leetcode.com/problems/jump-game/) |
+| Heap and Priority Queue | 1 | [23](https://leetcode.com/problems/merge-k-sorted-lists/) |
+| Monotonic Stack | 1 | [84](https://leetcode.com/problems/largest-rectangle-in-histogram/) |
+| Segment Tree | 1 | [307](https://leetcode.com/problems/range-sum-query-mutable/) |
+| Trees and Binary Search Trees | 1 | [98](https://leetcode.com/problems/validate-binary-search-tree/) |
+| Trie | 1 | [208](https://leetcode.com/problems/implement-trie-prefix-tree/) |
+
+## Solutions
+
+| # | Title | C++ | Python | Time | Space | Difficulty |
+|---|---|---|---|---|---|---|
+| 0005 | [Longest Palindromic Substring](https://leetcode.com/problems/longest-palindromic-substring/) | [C++](./C++/0005-longest-palindromic-substring.cpp) |  | _O(n)_ | _O(n)_ | Medium |
+| 0010 | [Regular Expression Matching](https://leetcode.com/problems/regular-expression-matching/) | [C++](./C++/0010-regular-expression-matching.cpp) |  | _O(m * n)_ | _O(n)_ | Hard |
+| 0023 | [Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/) | [C++](./C++/0023-merge-k-sorted-lists.cpp) |  | _O(N * log(k))_ | _O(k)_ | Hard |
+| 0033 | [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | [C++](./C++/0033-search-in-rotated-sorted-array.cpp) |  | _O(log(n))_ | _O(1)_ | Medium |
+| 0039 | [Combination Sum](https://leetcode.com/problems/combination-sum/) | [C++](./C++/0039-combination-sum.cpp) |  | _O(n^(t/m + 1)), t = target, m = min(candidates)_ | _O(t/m)_ | Medium |
+| 0055 | [Jump Game](https://leetcode.com/problems/jump-game/) | [C++](./C++/0055-jump-game.cpp) |  | _O(n)_ | _O(1)_ | Medium |
+| 0084 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) |  | [Python](./Python/0084-largest-rectangle-in-histogram.py) | _O(n)_ | _O(n)_ | Hard |
+| 0098 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | [C++](./C++/0098-validate-binary-search-tree.cpp) |  | _O(n)_ | _O(h)_ | Medium |
+| 0207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) |  | [Python](./Python/0207-course-schedule.py) | _O(n + e)_ | _O(n + e)_ | Medium |
+| 0208 | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) |  | [Python](./Python/0208-implement-trie-prefix-tree.py) | _O(L) per operation, L = word length_ | _O(T), T = total characters inserted_ | Medium |
+| 0307 | [Range Sum Query - Mutable](https://leetcode.com/problems/range-sum-query-mutable/) |  | [Python](./Python/0307-range-sum-query-mutable.py) | _O(n) init, O(log(n)) per update and query_ | _O(n)_ | Medium |
+| 0315 | [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) |  | [Python](./Python/0315-count-of-smaller-numbers-after-self.py) | _O(n * log(n))_ | _O(n)_ | Hard |
+
+## Layout
+
+```
+C++/        XXXX-problem-slug.cpp   submission-ready C++17 solutions
+Python/     XXXX-problem-slug.py    submission-ready Python 3 solutions
+tests/      per-solution tests (examples, edge cases, randomized differential checks)
+practice/   exercises that are not LeetCode problems
+metadata/   official problem metadata and progress checkpoints
+scripts/    validation, README generation, daily workflow
+```
+
+## Validation
+
+```bash
+python3 scripts/validate.py              # all solutions, including ASan/UBSan builds
+python3 scripts/validate.py --ids 5,23   # selected problems
+python3 scripts/update_readme.py         # regenerate this file
+```
+
+C++ is compiled with `-std=c++17 -O2 -Wall -Wextra`; any warning fails validation.
+Passing local validation does not imply an official LeetCode verdict.
