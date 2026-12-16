@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -30,13 +31,15 @@ def parse_header(path: Path, marker: str) -> dict[str, str]:
     return header
 
 
-def collect() -> dict[int, dict]:
+def collect(tracked_only: bool = False) -> dict[int, dict]:
     problems = json.loads(PROBLEMS.read_text())["problems"]
+    tracked = set(subprocess.run(["git", "ls-files", "C++", "Python"], cwd=ROOT, capture_output=True, text=True,
+                                 check=True).stdout.split()) if tracked_only else None
     entries: dict[int, dict] = {}
     for lang, (directory, marker, _) in LANGS.items():
         for path in sorted((ROOT / directory).glob("*")):
             match = NAME_RE.match(path.name)
-            if not match:
+            if not match or (tracked is not None and path.relative_to(ROOT).as_posix() not in tracked):
                 continue
             problem_id = int(match.group(1))
             meta = problems[str(problem_id)]
@@ -158,8 +161,10 @@ def render(entries: dict[int, dict]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if README.md is out of date")
+    parser.add_argument("--tracked", action="store_true",
+                        help="index only solutions staged or committed in git (for batch commits)")
     args = parser.parse_args()
-    content = render(collect())
+    content = render(collect(args.tracked))
     if args.check:
         if not README.exists() or README.read_text() != content:
             print("README.md is out of date; run scripts/update_readme.py", file=sys.stderr)
@@ -167,7 +172,7 @@ def main() -> int:
         print("README.md is up to date")
         return 0
     README.write_text(content)
-    print(f"README.md updated ({len(collect())} problems)")
+    print(f"README.md updated ({len(collect(args.tracked))} problems)")
     return 0
 
 
