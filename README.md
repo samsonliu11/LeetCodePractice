@@ -81,7 +81,7 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | 1494 | [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/) |  | [Python](./Python/1494-parallel-courses-ii.py) | _O(2^n * C(n, k))_ | _O(2^n)_ | Hard |
 | 2203 | [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) | [C++](./C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp) |  | _O((n + m) log n)_ | _O(n + m)_ | Hard |
 | 2280 | [Minimum Lines to Represent a Line Chart](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) |  | [Python](./Python/2280-minimum-lines-to-represent-a-line-chart.py) | _O(n log n)_ | _O(n)_ | Medium |
-| 3594 | [Minimum Time to Transport All Individuals](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) |  | [Python](./Python/3594-minimum-time-to-transport-all-individuals.py) | _O(m * 3^n * log(m * 2^n))_ | _O(m * 2^n)_ | Hard |
+| 3594 | [Minimum Time to Transport All Individuals](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) |  | [Python](./Python/3594-minimum-time-to-transport-all-individuals.py) | _O(m * 3^n * log(m * 2^n))_ | _O(m * 2^n + 3^n)_ | Hard |
 
 ## Layout
 
