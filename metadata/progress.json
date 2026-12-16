@@ -53,6 +53,14 @@
         "date": "2026-12-15",
         "verified_at": "2026-12-15T21:52:10-06:00"
       },
+      "44": {
+        "slug": "wildcard-matching",
+        "difficulty": "Hard",
+        "topic": "Greedy, Two Pointers",
+        "file": "C++/0044-wildcard-matching.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:10:15-06:00"
+      },
       "55": {
         "slug": "jump-game",
         "difficulty": "Medium",
@@ -77,6 +85,22 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:01:18-06:00"
       },
+      "204": {
+        "slug": "count-primes",
+        "difficulty": "Medium",
+        "topic": "Number Theory",
+        "file": "C++/0204-count-primes.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:22-06:00"
+      },
+      "307": {
+        "slug": "range-sum-query-mutable",
+        "difficulty": "Medium",
+        "topic": "Fenwick Tree",
+        "file": "C++/0307-range-sum-query-mutable.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:28-06:00"
+      },
       "315": {
         "slug": "count-of-smaller-numbers-after-self",
         "difficulty": "Hard",
@@ -85,6 +109,22 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:01:48-06:00"
       },
+      "464": {
+        "slug": "can-i-win",
+        "difficulty": "Medium",
+        "topic": "Bitmask DP, Game Theory",
+        "file": "C++/0464-can-i-win.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:43-06:00"
+      },
+      "593": {
+        "slug": "valid-square",
+        "difficulty": "Medium",
+        "topic": "Computational Geometry",
+        "file": "C++/0593-valid-square.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:12:46-06:00"
+      },
       "685": {
         "slug": "redundant-connection-ii",
         "difficulty": "Hard",
@@ -92,6 +132,14 @@
         "file": "C++/0685-redundant-connection-ii.cpp",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:02:56-06:00"
+      },
+      "686": {
+        "slug": "repeated-string-match",
+        "difficulty": "Medium",
+        "topic": "Advanced String Algorithms",
+        "file": "C++/0686-repeated-string-match.cpp",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:12:55-06:00"
       },
       "805": {
         "slug": "split-array-with-same-average",
@@ -119,6 +167,14 @@
       }
     },
     "python": {
+      "5": {
+        "slug": "longest-palindromic-substring",
+        "difficulty": "Medium",
+        "topic": "Advanced String Algorithms",
+        "file": "Python/0005-longest-palindromic-substring.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:44-06:00"
+      },
       "10": {
         "slug": "regular-expression-matching",
         "difficulty": "Hard",
@@ -126,6 +182,14 @@
         "file": "Python/0010-regular-expression-matching.py",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:01:19-06:00"
+      },
+      "45": {
+        "slug": "jump-game-ii",
+        "difficulty": "Medium",
+        "topic": "Greedy",
+        "file": "Python/0045-jump-game-ii.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:30-06:00"
       },
       "84": {
         "slug": "largest-rectangle-in-histogram",
@@ -191,6 +255,22 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:03:38-06:00"
       },
+      "787": {
+        "slug": "cheapest-flights-within-k-stops",
+        "difficulty": "Medium",
+        "topic": "Shortest Path, Dynamic Programming",
+        "file": "Python/0787-cheapest-flights-within-k-stops.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:11:30-06:00"
+      },
+      "866": {
+        "slug": "prime-palindrome",
+        "difficulty": "Medium",
+        "topic": "Number Theory",
+        "file": "Python/0866-prime-palindrome.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:13:09-06:00"
+      },
       "952": {
         "slug": "largest-component-size-by-common-factor",
         "difficulty": "Hard",
@@ -206,6 +286,22 @@
         "file": "Python/1494-parallel-courses-ii.py",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:08:02-06:00"
+      },
+      "2280": {
+        "slug": "minimum-lines-to-represent-a-line-chart",
+        "difficulty": "Medium",
+        "topic": "Computational Geometry, Sorting",
+        "file": "Python/2280-minimum-lines-to-represent-a-line-chart.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:12:57-06:00"
+      },
+      "3594": {
+        "slug": "minimum-time-to-transport-all-individuals",
+        "difficulty": "Hard",
+        "topic": "Shortest Path, Bitmask DP",
+        "file": "Python/3594-minimum-time-to-transport-all-individuals.py",
+        "date": "2026-12-16",
+        "verified_at": "2026-12-16T09:10:05-06:00"
       }
     }
   },
@@ -411,25 +507,39 @@
       },
       "done": {
         "cpp": {
-          "Medium": [],
+          "Medium": [
+            204,
+            307,
+            464,
+            593,
+            686
+          ],
           "Hard": [
             149,
             315,
             685,
             805,
             913,
-            2203
+            2203,
+            44
           ]
         },
         "python": {
-          "Medium": [],
+          "Medium": [
+            45,
+            787,
+            5,
+            2280,
+            866
+          ],
           "Hard": [
             10,
             214,
             321,
             335,
             952,
-            1494
+            1494,
+            3594
           ]
         }
       },
@@ -493,6 +603,66 @@
           "status": "passed",
           "at": "2026-12-16T09:08:02-06:00",
           "summary": "PASS  Python/1494-parallel-courses-ii.py                             2.38s  Ran 4 tests in 2.137s OK"
+        },
+        "cpp:44": {
+          "status": "passed",
+          "at": "2026-12-16T09:10:15-06:00",
+          "summary": "PASS  C++/0044-wildcard-matching.cpp                                 5.51s  0044: 20013 checks, 0 failures"
+        },
+        "python:3594": {
+          "status": "passed",
+          "at": "2026-12-16T09:10:05-06:00",
+          "summary": "PASS  Python/3594-minimum-time-to-transport-all-individuals.py       6.29s  Ran 4 tests in 6.116s OK"
+        },
+        "cpp:204": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:22-06:00",
+          "summary": "PASS  C++/0204-count-primes.cpp                                      4.97s  0204: 3060 checks, 0 failures"
+        },
+        "cpp:307": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:28-06:00",
+          "summary": "PASS  C++/0307-range-sum-query-mutable.cpp                           5.05s  0307: 18053 checks, 0 failures"
+        },
+        "cpp:464": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:43-06:00",
+          "summary": "PASS  C++/0464-can-i-win.cpp                                         5.43s  0464: 155 checks, 0 failures"
+        },
+        "python:5": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:44-06:00",
+          "summary": "PASS  Python/0005-longest-palindromic-substring.py                   0.46s  Ran 4 tests in 0.363s OK"
+        },
+        "python:45": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:30-06:00",
+          "summary": "PASS  Python/0045-jump-game-ii.py                                    0.26s  Ran 4 tests in 0.164s OK"
+        },
+        "python:787": {
+          "status": "passed",
+          "at": "2026-12-16T09:11:30-06:00",
+          "summary": "PASS  Python/0787-cheapest-flights-within-k-stops.py                 0.19s  Ran 4 tests in 0.091s OK"
+        },
+        "cpp:593": {
+          "status": "passed",
+          "at": "2026-12-16T09:12:46-06:00",
+          "summary": "PASS  C++/0593-valid-square.cpp                                     10.96s  0593: 20010 checks, 0 failures"
+        },
+        "cpp:686": {
+          "status": "passed",
+          "at": "2026-12-16T09:12:55-06:00",
+          "summary": "PASS  C++/0686-repeated-string-match.cpp                             9.43s  0686: 20010 checks, 0 failures"
+        },
+        "python:866": {
+          "status": "passed",
+          "at": "2026-12-16T09:13:09-06:00",
+          "summary": "PASS  Python/0866-prime-palindrome.py                                2.04s  Ran 4 tests in 1.858s OK"
+        },
+        "python:2280": {
+          "status": "passed",
+          "at": "2026-12-16T09:12:57-06:00",
+          "summary": "PASS  Python/2280-minimum-lines-to-represent-a-line-chart.py         0.83s  Ran 4 tests in 0.652s OK"
         }
       },
       "commits": [],
