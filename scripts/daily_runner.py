@@ -10,6 +10,7 @@ Typical run:
     daily_runner.py finish                      # mark the day complete if quotas are met
     daily_runner.py report
     daily_runner.py schedule                    # random start time for the next run
+    daily_runner.py identity [--commit SHA]     # verify git and GitHub identity
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import random
 import re
 import shutil
@@ -44,6 +46,10 @@ NEWEST_EXCLUDED = 8
 RECOVERY_HOURS = (13, 19)
 API = "https://leetcode.com/graphql"
 USER_AGENT = "Mozilla/5.0 (compatible; leetcode-practice-runner/1.0)"
+REPO = "samsonliu11/LeetCodePractice"
+EXPECTED_IDENTITY = {"name": "Samson Liu", "email": "242548413+samsonliu11@users.noreply.github.com",
+                     "github": "samsonliu11"}
+IDENTITY_ENV = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "EMAIL")
 
 # Priority categories and the LeetCode tags that map to them.
 CATEGORY_TAGS = {
@@ -189,6 +195,29 @@ def git_state() -> dict:
             "dirty_files": [line[3:] for line in dirty.splitlines()], "checked_at": now().isoformat()}
 
 
+def identity_problems() -> list[str]:
+    found = [f"environment variable {var} overrides the git identity" for var in IDENTITY_ENV if os.environ.get(var)]
+    expected = f"{EXPECTED_IDENTITY['name']} <{EXPECTED_IDENTITY['email']}>"
+    for role in ("AUTHOR", "COMMITTER"):
+        _, ident = git("var", f"GIT_{role}_IDENT")
+        actual = re.sub(r" \d+ [-+]\d{4}$", "", ident)
+        if actual != expected:
+            found.append(f"git {role.lower()} is '{actual}', expected '{expected}'")
+    for key in ("user.name", "user.email"):
+        if git("config", "--local", "--get", key)[0] != 0:
+            found.append(f"{key} is not set in this repository's local config")
+    _, username = git("config", "--get", "credential.https://github.com.username")
+    if username != EXPECTED_IDENTITY["github"]:
+        found.append(f"git credential username is '{username}', expected '{EXPECTED_IDENTITY['github']}'")
+    proc = subprocess.run(["gh", "api", "user", "--jq", ".login"], capture_output=True, text=True)
+    login = proc.stdout.strip()
+    if proc.returncode != 0:
+        found.append("could not verify the active GitHub CLI account (run 'gh auth status')")
+    elif login != EXPECTED_IDENTITY["github"]:
+        found.append(f"active GitHub CLI account is '{login}', expected '{EXPECTED_IDENTITY['github']}'")
+    return found
+
+
 def solution_path(lang: str, problem_id: int) -> Path | None:
     directory, suffix = DIRS[lang]
     matches = sorted((ROOT / directory).glob(f"{problem_id:04d}-*.{suffix}"))
@@ -214,6 +243,13 @@ def cmd_start(args) -> int:
         LOCK.unlink(missing_ok=True)
         print(f"DAILY_COMPLETE: {day} finished at {record['finished_at']}")
         return 0
+
+    problems_found = identity_problems()
+    if problems_found:
+        record["blockers"].append(f"{now().isoformat()} identity check failed: {'; '.join(problems_found)}")
+        save(PROGRESS, data)
+        print("IDENTITY_MISMATCH: " + "; ".join(problems_found))
+        return 4
 
     stamp = now().isoformat()
     save(LOCK, {"day": day, "started_at": stamp, "heartbeat": stamp, "host": socket.gethostname()})
@@ -576,6 +612,26 @@ def cmd_schedule(args) -> int:
     return 0
 
 
+def cmd_identity(args) -> int:
+    found = identity_problems()
+    if args.commit:
+        proc = subprocess.run(["gh", "api", f"repos/{REPO}/commits/{args.commit}", "--jq",
+                               '[.author.login // "none", .committer.login // "none"] | join(" ")'],
+                              capture_output=True, text=True)
+        logins = proc.stdout.split()
+        if proc.returncode != 0 or len(logins) != 2:
+            found.append(f"could not read GitHub attribution of {args.commit}")
+        elif set(logins) != {EXPECTED_IDENTITY["github"]}:
+            found.append(f"GitHub links {args.commit} to author={logins[0]}, committer={logins[1]}")
+    if found:
+        print("IDENTITY_MISMATCH: " + "; ".join(found))
+        return 4
+    suffix = f"; {args.commit} attributed to {EXPECTED_IDENTITY['github']}" if args.commit else ""
+    print(f"IDENTITY_OK: {EXPECTED_IDENTITY['name']} <{EXPECTED_IDENTITY['email']}>, "
+          f"GitHub {EXPECTED_IDENTITY['github']}{suffix}")
+    return 0
+
+
 def cmd_release(args) -> int:
     LOCK.unlink(missing_ok=True)
     print("lock released")
@@ -631,6 +687,9 @@ def main() -> int:
 
     sub.add_parser("schedule", help="choose a random 05:00-10:00 start for the next run").set_defaults(
         func=cmd_schedule)
+    p = sub.add_parser("identity", help="verify git author/committer and GitHub account")
+    p.add_argument("--commit", help="also verify GitHub attribution of a pushed commit")
+    p.set_defaults(func=cmd_identity)
     sub.add_parser("release").set_defaults(func=cmd_release)
 
     args = parser.parse_args()
