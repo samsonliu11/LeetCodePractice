@@ -117,6 +117,27 @@
       "url": "https://leetcode.com/problems/jump-game/",
       "verified_at": "2026-12-15T21:49:17-06:00"
     },
+    "84": {
+      "id": 84,
+      "title": "Largest Rectangle in Histogram",
+      "slug": "largest-rectangle-in-histogram",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack",
+        "Range Minimum/Maximum Query"
+      ],
+      "tag_slugs": [
+        "array",
+        "stack",
+        "monotonic-stack",
+        "range-minimum-maximum-query"
+      ],
+      "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+      "verified_at": "2026-12-15T21:49:17-06:00"
+    },
     "98": {
       "id": 98,
       "title": "Validate Binary Search Tree",
@@ -137,6 +158,104 @@
       ],
       "url": "https://leetcode.com/problems/validate-binary-search-tree/",
       "verified_at": "2026-12-15T21:49:17-06:00"
+    },
+    "207": {
+      "id": 207,
+      "title": "Course Schedule",
+      "slug": "course-schedule",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort",
+        "Directed Acyclic Graph"
+      ],
+      "tag_slugs": [
+        "depth-first-search",
+        "breadth-first-search",
+        "graph",
+        "topological-sort",
+        "directed-acyclic-graph"
+      ],
+      "url": "https://leetcode.com/problems/course-schedule/",
+      "verified_at": "2026-12-15T21:49:17-06:00"
+    },
+    "208": {
+      "id": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "slug": "implement-trie-prefix-tree",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Hash Table",
+        "String",
+        "Design",
+        "Trie"
+      ],
+      "tag_slugs": [
+        "hash-table",
+        "string",
+        "design",
+        "trie"
+      ],
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+      "verified_at": "2026-12-15T21:49:18-06:00"
+    },
+    "307": {
+      "id": 307,
+      "title": "Range Sum Query - Mutable",
+      "slug": "range-sum-query-mutable",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Design",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Sqrt Decomposition"
+      ],
+      "tag_slugs": [
+        "array",
+        "divide-and-conquer",
+        "design",
+        "binary-indexed-tree",
+        "segment-tree",
+        "sqrt-decomposition"
+      ],
+      "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+      "verified_at": "2026-12-15T21:49:18-06:00"
+    },
+    "315": {
+      "id": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "slug": "count-of-smaller-numbers-after-self",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set",
+        "Treap"
+      ],
+      "tag_slugs": [
+        "array",
+        "binary-search",
+        "divide-and-conquer",
+        "binary-indexed-tree",
+        "segment-tree",
+        "merge-sort",
+        "ordered-set",
+        "treap"
+      ],
+      "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+      "verified_at": "2026-12-15T21:49:18-06:00"
     }
   }
 }
