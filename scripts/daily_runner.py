@@ -562,7 +562,8 @@ def cmd_report(args) -> int:
 
 def cmd_schedule(args) -> int:
     rng = random.SystemRandom()
-    minute_of_day = rng.randrange(5 * 60, 10 * 60)
+    # The scheduler may add up to ~15 minutes of dispatch delay; keep the start before 10:00.
+    minute_of_day = rng.randrange(5 * 60, 9 * 60 + 45)
     hour, minute = divmod(minute_of_day, 60)
     hours = ",".join(str(h) for h in sorted({hour, *RECOVERY_HOURS}))
     cron = f"{minute} {hours} * * *"
