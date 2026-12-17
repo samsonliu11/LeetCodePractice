@@ -9,6 +9,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -266,13 +267,30 @@ def validate_scripts() -> list[Result]:
     return [result]
 
 
+MIN_PYTHON = (3, 10)
+
+
+def ensure_modern_python() -> None:
+    """Solutions use 3.10+ syntax such as `X | None`; re-run under a newer interpreter when PATH finds an older one."""
+    if sys.version_info >= MIN_PYTHON:
+        return
+    for name in ("python3.14", "python3.13", "python3.12", "python3.11", "python3.10", "/usr/local/bin/python3"):
+        path = shutil.which(name)
+        probe = f"import sys; sys.exit(sys.version_info < {MIN_PYTHON})"
+        if path and subprocess.run([path, "-c", probe]).returncode == 0:
+            os.execv(path, [path, *sys.argv])
+    sys.exit(f"validate.py needs Python {'.'.join(map(str, MIN_PYTHON))}+, found {sys.version.split()[0]}")
+
+
 def main() -> int:
+    ensure_modern_python()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", choices=["cpp", "python", "all"], default="all")
     parser.add_argument("--ids", help="comma-separated problem IDs to validate")
     parser.add_argument("--no-sanitize", action="store_true", help="skip ASan/UBSan runs")
     parser.add_argument("--json", type=Path, help="write machine-readable results here")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
+    parser.add_argument("--quiet", action="store_true", help="print only failures and the summary")
     args = parser.parse_args()
 
     problems = json.loads(PROBLEMS.read_text())["problems"] if PROBLEMS.exists() else {}
@@ -308,7 +326,7 @@ def main() -> int:
             results.append(orphan)
 
     failed = [r for r in results if not r.ok]
-    for r in results:
+    for r in failed if args.quiet else results:
         status = "PASS" if r.ok else "FAIL"
         print(f"{status}  {r.path:<60} {r.seconds:6.2f}s  {r.summary}")
         for error in r.errors:

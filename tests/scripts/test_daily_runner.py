@@ -1,6 +1,11 @@
+import argparse
+import contextlib
 import importlib.util
+import io
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SPEC = importlib.util.spec_from_file_location(
     "daily_runner", Path(__file__).resolve().parents[2] / "scripts" / "daily_runner.py")
@@ -39,8 +44,16 @@ class TestQuota(unittest.TestCase):
         hard, total = runner.hard_share(CURRENT)
         self.assertEqual((hard, total), (14, 24))
         self.assertGreaterEqual(hard / total, runner.MIN_HARD_SHARE)
-        self.assertTrue({13, 19} <= set(runner.RECOVERY_HOURS), "afternoon and evening recovery kept")
-        self.assertTrue(all(10 < h < 24 for h in runner.RECOVERY_HOURS), "recovery fires follow the morning start")
+
+    def test_single_daily_fire_in_morning_window(self):
+        low, high = runner.START_WINDOW
+        for minute_of_day in (low, (low + high) // 2, high - 1):
+            plan = runner.daily_cron(minute_of_day)
+            minute, hour, *rest = plan["cron"].split()
+            self.assertEqual(rest, ["*", "*", "*"])
+            self.assertNotIn(",", hour, "exactly one fire per day")
+            self.assertTrue(5 <= int(hour) and int(hour) * 60 + int(minute) + 15 < 10 * 60)
+        self.assertEqual(runner.daily_cron(5 * 60), {"start": "05:00", "cron": "0 5 * * *"})
 
     def test_completed_legacy_day_stays_complete(self):
         data = {"days": {"2026-12-15": {"status": "complete", "done": done(LEGACY)}}}
@@ -216,6 +229,37 @@ class TestProposal(unittest.TestCase):
         self.assertIn("cpp Hard: only 2/7 available", issues)
         self.assertIn("python Hard: only 2/7 available", issues)
         self.assertTrue(any(issue.startswith("hard share") for issue in issues))
+
+
+class TestScheduledStart(unittest.TestCase):
+    def start(self, scheduled):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = runner.cmd_start(argparse.Namespace(force=False, scheduled=scheduled))
+        return code, out.getvalue()
+
+    def test_scheduled_run_starts_once_per_day(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(runner, "PROGRESS", Path(tmp) / "progress.json"), \
+                mock.patch.object(runner, "LOCK", Path(tmp) / ".runner.lock"), \
+                mock.patch.object(runner, "today", return_value="2026-12-20"), \
+                mock.patch.object(runner, "identity_problems", return_value=[]), \
+                mock.patch.object(runner, "git", return_value=(0, "")), \
+                mock.patch.object(runner, "git_state", return_value={}), \
+                mock.patch.object(runner, "last_ci", return_value="CI: success on abc1234"):
+            code, out = self.start(scheduled=True)
+            self.assertEqual(code, 0)
+            self.assertIn("STARTED", out)
+
+            # The run was interrupted with its lock held; an automatic retry hours later must stop at once.
+            runner.LOCK.unlink()
+            code, out = self.start(scheduled=True)
+            self.assertEqual(code, 0)
+            self.assertTrue(out.startswith("ALREADY_RAN"), out)
+
+            code, out = self.start(scheduled=False)
+            self.assertIn("STARTED", out, "a manual resume still works")
+            self.assertEqual(len(runner.load(runner.PROGRESS, {})["days"]["2026-12-20"]["runs"]), 2)
 
 
 if __name__ == "__main__":

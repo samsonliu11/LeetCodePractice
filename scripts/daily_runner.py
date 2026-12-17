@@ -49,10 +49,11 @@ QUOTA = QUOTA_SCHEDULE[-1][1]
 MIN_HARD_SHARE = QUOTA_SCHEDULE[-1][2]
 DIFFICULTIES = ("Medium", "Hard")
 DIRS = {"cpp": ("C++", "cpp"), "python": ("Python", "py")}
-# Longer than one hard problem without runner calls, shorter than the gap between fires.
+# Longer than one hard problem without runner calls; a crashed run never blocks the next day.
 LOCK_STALE_MINUTES = 120
 NEWEST_EXCLUDED = 8
-RECOVERY_HOURS = (11, 13, 16, 19)
+# One scheduled run a day; the scheduler adds up to ~15 minutes of dispatch delay, so starts end at 09:44.
+START_WINDOW = (5 * 60, 9 * 60 + 45)
 API = "https://leetcode.com/graphql"
 USER_AGENT = "Mozilla/5.0 (compatible; leetcode-practice-runner/1.0)"
 REPO = "samsonliu11/LeetCodePractice"
@@ -288,6 +289,11 @@ def cmd_start(args) -> int:
         LOCK.unlink(missing_ok=True)
         print(f"DAILY_COMPLETE: {day} finished at {record['finished_at']}")
         return 0
+    if args.scheduled and record.get("scheduled_start"):
+        # An automatic retry of an interrupted run must not start a second session's worth of work.
+        print(f"ALREADY_RAN: scheduled run for {day} started at {record['scheduled_start']}; "
+              "unfinished work waits for the next daily run or a manual resume")
+        return 0
 
     problems_found = identity_problems()
     if problems_found:
@@ -300,6 +306,8 @@ def cmd_start(args) -> int:
     save(LOCK, {"day": day, "started_at": stamp, "heartbeat": stamp, "host": socket.gethostname()})
     record["started_at"] = record["started_at"] or stamp
     record.setdefault("runs", []).append(stamp)
+    if args.scheduled:
+        record["scheduled_start"] = stamp
 
     _, dirty = git("status", "--porcelain")
     git("fetch", "--quiet", "origin")
@@ -317,8 +325,19 @@ def cmd_start(args) -> int:
         print(dirty)
     if carried:
         print(f"Carried over unfinished plan items: {carried}")
+    print(last_ci())
     print_status(data, day)
     return 0
+
+
+def last_ci() -> str:
+    proc = subprocess.run(["gh", "run", "list", "--repo", REPO, "--branch", "main", "--limit", "1",
+                           "--json", "status,conclusion,headSha"], capture_output=True, text=True)
+    runs = json.loads(proc.stdout or "[]") if proc.returncode == 0 else None
+    if not runs:
+        return "CI: unknown (could not read the latest run)"
+    run = runs[0]
+    return f"CI: {run['conclusion'] or run['status']} on {run['headSha'][:7]}"
 
 
 def carry_over(data: dict, day: str) -> dict:
@@ -337,18 +356,20 @@ def carry_over(data: dict, day: str) -> dict:
     return carried
 
 
+def status_line(data: dict, day: str) -> str:
+    record = day_record(data, day)
+    parts = []
+    for lang, quota in record["quota"].items():
+        counts = ", ".join(f"{d[0]} {len(record['done'][lang][d])}/{n}" for d, n in quota.items())
+        pending = [pid for pid in record["plan"][lang] if str(pid) not in data["completed"][lang]]
+        parts.append(f"{lang} {counts}" + (f" pending {pending}" if pending else ""))
+    hard, total = hard_share(record["done"])
+    return f"{day} {record['status']}: " + "; ".join(parts) + f"; hard {hard}/{total}"
+
+
 def print_status(data: dict, day: str) -> None:
     record = day_record(data, day)
-    need = remaining(record)
-    print(f"Day {day}: status={record['status']}")
-    for lang, quota in record["quota"].items():
-        parts = [f"{d} {len(record['done'][lang][d])}/{n}" for d, n in quota.items()]
-        pending = [pid for pid in record["plan"][lang] if str(pid) not in data["completed"][lang]]
-        print(f"  {lang:<6} {', '.join(parts)}  pending plan: {pending or '-'}")
-    print(f"  remaining: {json.dumps(need)}")
-    hard, total = hard_share(record["done"])
-    if record.get("min_hard_share") is not None:
-        print(f"  hard share: {hard}/{total} done (minimum {record['min_hard_share']:.1%})")
+    print(status_line(data, day))
     if record["blockers"]:
         print("  blockers:\n    " + "\n    ".join(record["blockers"]))
 
@@ -690,7 +711,8 @@ def cmd_record(args) -> int:
 
     cmd = [sys.executable, str(ROOT / "scripts" / "validate.py"), "--lang", args.lang, "--ids", str(args.id)]
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        print(proc.stdout.strip())
     stamp = now().isoformat()
     key = f"{args.lang}:{args.id}"
     if proc.returncode != 0:
@@ -716,8 +738,8 @@ def cmd_record(args) -> int:
     if args.id not in record["plan"][args.lang]:
         record["plan"][args.lang].append(args.id)
     save(PROGRESS, data)
-    print(f"CHECKPOINT: {args.lang} {args.id} ({meta['difficulty']}) recorded for {day}")
-    print_status(data, day)
+    print(f"CHECKPOINT: {args.lang} {args.id} ({meta['difficulty']}) | {(summary.split(None, 3) or [''])[-1]}")
+    print(status_line(data, day))
     return 0
 
 
@@ -736,6 +758,10 @@ def cmd_finish(args) -> int:
     _, log = git("log", f"--since={since}", "--format=%h %s")
     record["commits"] = [line for line in reversed(log.splitlines()) if line]
     data["git"] = git_state()
+    failures = validate_day(record) if quota_met(record) else []
+    if failures:
+        print("VALIDATION_FAILED: fix these before finishing\n" + "\n".join(failures))
+        return 1
     if quota_met(record):
         record["status"] = "complete"
         record["finished_at"] = now().isoformat()
@@ -748,6 +774,20 @@ def cmd_finish(args) -> int:
     if record["status"] != "in_progress" or args.give_up:
         LOCK.unlink(missing_ok=True)
     return 0 if record["status"] == "complete" else 2
+
+
+def validate_day(record: dict) -> list[str]:
+    """Re-validate the day's solutions, which catches edits made after their checkpoint."""
+    failures = []
+    for lang, by_difficulty in record["done"].items():
+        ids = sorted({pid for bucket in by_difficulty.values() for pid in bucket})
+        if not ids:
+            continue
+        proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py"), "--quiet", "--lang", lang,
+                               "--ids", ",".join(map(str, ids))], cwd=ROOT, capture_output=True, text=True)
+        if proc.returncode != 0:
+            failures.append(proc.stdout.strip())
+    return failures
 
 
 def cmd_report(args) -> int:
@@ -780,16 +820,15 @@ def cmd_report(args) -> int:
     return 0
 
 
-def cmd_schedule(args) -> int:
-    rng = random.SystemRandom()
-    # The scheduler may add up to ~15 minutes of dispatch delay; keep the start before 10:00.
-    minute_of_day = rng.randrange(5 * 60, 9 * 60 + 45)
+def daily_cron(minute_of_day: int) -> dict:
     hour, minute = divmod(minute_of_day, 60)
-    hours = ",".join(str(h) for h in sorted({hour, *RECOVERY_HOURS}))
-    cron = f"{minute} {hours} * * *"
+    return {"start": f"{hour:02d}:{minute:02d}", "cron": f"{minute} {hour} * * *"}
+
+
+def cmd_schedule(args) -> int:
+    minute_of_day = random.SystemRandom().randrange(*START_WINDOW)
     data = progress()
-    data["schedule"] = {"start": f"{hour:02d}:{minute:02d}", "recovery_hours": list(RECOVERY_HOURS),
-                        "cron": cron, "chosen_at": now().isoformat(),
+    data["schedule"] = {**daily_cron(minute_of_day), "chosen_at": now().isoformat(),
                         "for_day": (now().date() + timedelta(days=1)).isoformat()}
     save(PROGRESS, data)
     print(json.dumps(data["schedule"]))
@@ -828,6 +867,7 @@ def main() -> int:
 
     p = sub.add_parser("start", help="acquire the lock, sync, and open the day's record")
     p.add_argument("--force", action="store_true", help="ignore an active lock")
+    p.add_argument("--scheduled", action="store_true", help="scheduled run: start at most once per day")
     p.set_defaults(func=cmd_start)
 
     p = sub.add_parser("status")
@@ -875,7 +915,7 @@ def main() -> int:
     p.add_argument("--day")
     p.set_defaults(func=cmd_report)
 
-    sub.add_parser("schedule", help="choose a random 05:00-10:00 start for the next run").set_defaults(
+    sub.add_parser("schedule", help="choose a random 05:00-10:00 start for the next daily run").set_defaults(
         func=cmd_schedule)
     p = sub.add_parser("identity", help="verify git author/committer and GitHub account")
     p.add_argument("--commit", help="also verify GitHub attribution of a pushed commit")
