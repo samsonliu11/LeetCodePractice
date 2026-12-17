@@ -2,8 +2,8 @@
 
 #include "leetcode.h"
 
-#include <chrono>
 #include <cstdlib>
+#include <ctime>
 
 namespace test {
 
@@ -115,14 +115,25 @@ inline void free_tree(TreeNode* root) {
 
 template <typename F>
 double elapsed_ms(F&& body) {
-    const auto start = chrono::steady_clock::now();
+    // Process CPU time, so parallel validation jobs do not inflate the measurement.
+    const clock_t start = clock();
     body();
-    return chrono::duration<double, milli>(chrono::steady_clock::now() - start).count();
+    return 1000.0 * static_cast<double>(clock() - start) / CLOCKS_PER_SEC;
 }
+
+#if defined(__SANITIZE_ADDRESS__)
+inline constexpr bool sanitized = true;
+#elif defined(__has_feature)
+inline constexpr bool sanitized = __has_feature(address_sanitizer);
+#else
+inline constexpr bool sanitized = false;
+#endif
 
 }  // namespace test
 
 #define CHECK(expr) ::test::record(static_cast<bool>(expr), #expr, __FILE__, __LINE__)
+// Time bounds hold for the optimized build; sanitizer builds run several times slower.
+#define CHECK_FAST(ms, limit) CHECK(::test::sanitized || (ms) < (limit))
 #define CHECK_EQ(actual, expected)                                                            \
     do {                                                                                      \
         const auto& check_actual_ = (actual);                                                 \

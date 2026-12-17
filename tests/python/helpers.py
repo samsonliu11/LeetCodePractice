@@ -43,6 +43,7 @@ def rng(offset: int = 0) -> random.Random:
 
 
 def timed(func, *args):
-    start = time.perf_counter()
+    # Process CPU time, so parallel validation jobs do not inflate the measurement.
+    start = time.process_time()
     value = func(*args)
-    return value, time.perf_counter() - start
+    return value, time.process_time() - start

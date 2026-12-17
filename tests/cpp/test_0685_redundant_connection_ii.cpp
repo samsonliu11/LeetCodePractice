@@ -94,7 +94,7 @@ int main() {
     auto big = random_case(1000);
     auto big_copy = big;
     CHECK_EQ(Solution().findRedundantDirectedConnection(big_copy), brute(big));
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0685");
 }

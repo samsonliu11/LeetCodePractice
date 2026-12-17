@@ -56,7 +56,7 @@ int main() {
         CHECK_EQ(obj.sumRange(0, n - 1), accumulate(values.begin(), values.end(), 0));
     });
     CHECK(checksum != LLONG_MIN);
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0307");
 }

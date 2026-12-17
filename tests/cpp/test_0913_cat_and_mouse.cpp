@@ -90,7 +90,7 @@ int main() {
     });
     CHECK_EQ(got, 1);
     CHECK_EQ(Solution().catMouseGame(dense_copy), brute(dense));
-    CHECK(ms < 4000);
+    CHECK_FAST(ms, 4000);
 
     return test::finish("0913");
 }

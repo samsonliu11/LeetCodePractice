@@ -65,7 +65,7 @@ int main() {
             for (int rep = 0; rep < 20; ++rep) got = Solution().maxPoints(big);
         });
         CHECK(got >= 150);
-        CHECK(ms < 3000);
+        CHECK_FAST(ms, 3000);
     }
 
     return test::finish("0149");

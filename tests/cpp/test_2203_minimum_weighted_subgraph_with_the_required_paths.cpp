@@ -70,7 +70,7 @@ int main() {
     long long got = 0;
     const double ms = test::elapsed_ms([&] { got = Solution().minimumWeight(n, big, 0, 1, n - 1); });
     CHECK_EQ(got, 100000LL * (n - 1));
-    CHECK(ms < 3000);
+    CHECK_FAST(ms, 3000);
 
     return test::finish("2203");
 }

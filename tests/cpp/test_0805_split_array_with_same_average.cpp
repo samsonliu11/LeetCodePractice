@@ -50,7 +50,7 @@ int main() {
             CHECK_EQ(Solution().splitArraySameAverage(powers), false);
         }
     });
-    CHECK(ms < 5000);
+    CHECK_FAST(ms, 5000);
 
     return test::finish("0805");
 }

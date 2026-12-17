@@ -37,7 +37,7 @@ int main() {
         for (int total = 150; total <= 210; total += 10) wins += Solution().canIWin(20, total);
     });
     CHECK(wins >= 0);
-    CHECK(ms < 10000);
+    CHECK_FAST(ms, 10000);
 
     return test::finish("0464");
 }

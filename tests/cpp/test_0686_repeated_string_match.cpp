@@ -54,7 +54,7 @@ int main() {
     });
     CHECK_EQ(miss, -1);
     CHECK_EQ(hit, 5001);
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0686");
 }

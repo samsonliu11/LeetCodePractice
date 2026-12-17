@@ -56,7 +56,7 @@ int main() {
         for (int i = 0; i < 200000; ++i) count += run({{0, 0}, {i % 10000, 1}, {i % 10000 - 1, 1 + i % 10000}, {-1, i % 10000}});
     });
     CHECK(count > 0);
-    CHECK(ms < 3000);
+    CHECK_FAST(ms, 3000);
 
     return test::finish("0593");
 }

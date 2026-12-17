@@ -43,7 +43,7 @@ int main() {
     });
     CHECK_EQ(slow, false);
     CHECK_EQ(fast, true);
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0044");
 }

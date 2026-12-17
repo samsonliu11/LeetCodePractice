@@ -34,7 +34,7 @@ int main() {
     int got = 0;
     const double ms = test::elapsed_ms([&] { got = Solution().countPrimes(5000000); });
     CHECK_EQ(got, 348513);
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0204");
 }

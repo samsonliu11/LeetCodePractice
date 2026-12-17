@@ -39,7 +39,7 @@ int main() {
     for (int x : got) total += x;
     CHECK(total > 0);
     CHECK_EQ(got[0], 99999 - 4);
-    CHECK(ms < 2000);
+    CHECK_FAST(ms, 2000);
 
     return test::finish("0315");
 }
