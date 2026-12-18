@@ -882,9 +882,9 @@
         }
       },
       "min_hard_share": 0.5833333333333334,
-      "status": "in_progress",
+      "status": "complete",
       "started_at": "2026-12-17T19:32:09-06:00",
-      "finished_at": null,
+      "finished_at": "2026-12-17T19:44:10-06:00",
       "plan": {
         "cpp": [
           3594,
@@ -1075,7 +1075,12 @@
           "summary": "PASS  Python/1786-number-of-restricted-paths-from-first-to-last-node.py   0.29s  Ran 4 tests in 0.210s OK"
         }
       },
-      "commits": [],
+      "commits": [
+        "52871e9 feat(cpp): add 0 medium and 6 hard solutions",
+        "70f6f0c feat(python): add 0 medium and 6 hard solutions",
+        "3031612 feat(cpp): add 5 medium and 1 hard solutions",
+        "7ed6a80 feat(python): add 5 medium and 1 hard solutions"
+      ],
       "push": "pending",
       "blockers": [],
       "runs": [
@@ -1086,17 +1091,17 @@
   },
   "git": {
     "branch": "main",
-    "head": "658467b",
+    "head": "7ed6a80",
     "ahead": 0,
     "behind": 0,
     "dirty_files": [],
-    "checked_at": "2026-12-17T19:32:10-06:00"
+    "checked_at": "2026-12-17T19:43:53-06:00"
   },
   "schedule": {
-    "start": "07:46",
-    "cron": "46 7 * * *",
-    "chosen_at": "2026-12-16T09:19:06-06:00",
-    "for_day": "2026-12-17"
+    "start": "05:52",
+    "cron": "52 5 * * *",
+    "chosen_at": "2026-12-17T19:44:10-06:00",
+    "for_day": "2026-12-18"
   },
   "min_hard_share": 0.5833333333333334,
   "quota_schedule": [
