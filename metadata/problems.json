@@ -117,7 +117,7 @@
         "recursion"
       ],
       "url": "https://leetcode.com/problems/wildcard-matching/",
-      "verified_at": "2026-12-16T09:00:18-06:00"
+      "verified_at": "2026-12-17T19:34:35-06:00"
     },
     "45": {
       "id": 45,
@@ -199,6 +199,23 @@
       "url": "https://leetcode.com/problems/validate-binary-search-tree/",
       "verified_at": "2026-12-15T21:49:17-06:00"
     },
+    "134": {
+      "id": 134,
+      "title": "Gas Station",
+      "slug": "gas-station",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "tag_slugs": [
+        "array",
+        "greedy"
+      ],
+      "url": "https://leetcode.com/problems/gas-station/",
+      "verified_at": "2026-12-17T19:34:34-06:00"
+    },
     "149": {
       "id": 149,
       "title": "Max Points on a Line",
@@ -222,7 +239,28 @@
         "greatest-common-divisor"
       ],
       "url": "https://leetcode.com/problems/max-points-on-a-line/",
-      "verified_at": "2026-12-16T09:00:14-06:00"
+      "verified_at": "2026-12-17T19:34:35-06:00"
+    },
+    "179": {
+      "id": 179,
+      "title": "Largest Number",
+      "slug": "largest-number",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "String",
+        "Greedy",
+        "Sorting"
+      ],
+      "tag_slugs": [
+        "array",
+        "string",
+        "greedy",
+        "sorting"
+      ],
+      "url": "https://leetcode.com/problems/largest-number/",
+      "verified_at": "2026-12-17T19:34:37-06:00"
     },
     "204": {
       "id": 204,
@@ -249,7 +287,7 @@
         "prime-number-sieve"
       ],
       "url": "https://leetcode.com/problems/count-primes/",
-      "verified_at": "2026-12-16T09:00:19-06:00"
+      "verified_at": "2026-12-17T19:34:38-06:00"
     },
     "207": {
       "id": 207,
@@ -320,7 +358,7 @@
         "knuth-morris-pratt-algorithm"
       ],
       "url": "https://leetcode.com/problems/shortest-palindrome/",
-      "verified_at": "2026-12-16T09:00:22-06:00"
+      "verified_at": "2026-12-17T19:34:32-06:00"
     },
     "307": {
       "id": 307,
@@ -397,7 +435,36 @@
         "monotonic-stack"
       ],
       "url": "https://leetcode.com/problems/create-maximum-number/",
-      "verified_at": "2026-12-16T09:00:22-06:00"
+      "verified_at": "2026-12-17T19:34:32-06:00"
+    },
+    "327": {
+      "id": 327,
+      "title": "Count of Range Sum",
+      "slug": "count-of-range-sum",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set",
+        "Treap"
+      ],
+      "tag_slugs": [
+        "array",
+        "binary-search",
+        "divide-and-conquer",
+        "binary-indexed-tree",
+        "segment-tree",
+        "merge-sort",
+        "ordered-set",
+        "treap"
+      ],
+      "url": "https://leetcode.com/problems/count-of-range-sum/",
+      "verified_at": "2026-12-17T19:34:32-06:00"
     },
     "335": {
       "id": 335,
@@ -416,7 +483,53 @@
         "geometry"
       ],
       "url": "https://leetcode.com/problems/self-crossing/",
-      "verified_at": "2026-12-16T09:00:23-06:00"
+      "verified_at": "2026-12-17T19:34:33-06:00"
+    },
+    "336": {
+      "id": 336,
+      "title": "Palindrome Pairs",
+      "slug": "palindrome-pairs",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Trie",
+        "Hash Function"
+      ],
+      "tag_slugs": [
+        "array",
+        "hash-table",
+        "string",
+        "trie",
+        "hash-function"
+      ],
+      "url": "https://leetcode.com/problems/palindrome-pairs/",
+      "verified_at": "2026-12-17T19:34:33-06:00"
+    },
+    "391": {
+      "id": 391,
+      "title": "Perfect Rectangle",
+      "slug": "perfect-rectangle",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Math",
+        "Geometry",
+        "Sweep Line"
+      ],
+      "tag_slugs": [
+        "array",
+        "hash-table",
+        "math",
+        "geometry",
+        "sweep-line"
+      ],
+      "url": "https://leetcode.com/problems/perfect-rectangle/",
+      "verified_at": "2026-12-17T19:34:37-06:00"
     },
     "464": {
       "id": 464,
@@ -441,7 +554,59 @@
         "bitmask"
       ],
       "url": "https://leetcode.com/problems/can-i-win/",
-      "verified_at": "2026-12-16T09:00:19-06:00"
+      "verified_at": "2026-12-17T19:34:38-06:00"
+    },
+    "473": {
+      "id": 473,
+      "title": "Matchsticks to Square",
+      "slug": "matchsticks-to-square",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking",
+        "Bit Manipulation",
+        "Bitmask"
+      ],
+      "tag_slugs": [
+        "array",
+        "dynamic-programming",
+        "backtracking",
+        "bit-manipulation",
+        "bitmask"
+      ],
+      "url": "https://leetcode.com/problems/matchsticks-to-square/",
+      "verified_at": "2026-12-17T19:34:34-06:00"
+    },
+    "493": {
+      "id": 493,
+      "title": "Reverse Pairs",
+      "slug": "reverse-pairs",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set",
+        "Treap"
+      ],
+      "tag_slugs": [
+        "array",
+        "binary-search",
+        "divide-and-conquer",
+        "binary-indexed-tree",
+        "segment-tree",
+        "merge-sort",
+        "ordered-set",
+        "treap"
+      ],
+      "url": "https://leetcode.com/problems/reverse-pairs/",
+      "verified_at": "2026-12-17T19:34:36-06:00"
     },
     "593": {
       "id": 593,
@@ -502,7 +667,7 @@
         "boyer-moore-string-search-algorithm"
       ],
       "url": "https://leetcode.com/problems/repeated-string-match/",
-      "verified_at": "2026-12-16T09:00:21-06:00"
+      "verified_at": "2026-12-17T19:34:38-06:00"
     },
     "787": {
       "id": 787,
@@ -527,7 +692,7 @@
         "shortest-path"
       ],
       "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
-      "verified_at": "2026-12-16T09:00:26-06:00"
+      "verified_at": "2026-12-17T19:34:34-06:00"
     },
     "805": {
       "id": 805,
@@ -554,7 +719,7 @@
         "bitmask"
       ],
       "url": "https://leetcode.com/problems/split-array-with-same-average/",
-      "verified_at": "2026-12-16T09:00:16-06:00"
+      "verified_at": "2026-12-17T19:34:36-06:00"
     },
     "866": {
       "id": 866,
@@ -573,7 +738,7 @@
         "primality-test"
       ],
       "url": "https://leetcode.com/problems/prime-palindrome/",
-      "verified_at": "2026-12-16T09:00:26-06:00"
+      "verified_at": "2026-12-17T19:34:34-06:00"
     },
     "913": {
       "id": 913,
@@ -629,6 +794,39 @@
       "url": "https://leetcode.com/problems/largest-component-size-by-common-factor/",
       "verified_at": "2026-12-16T09:00:23-06:00"
     },
+    "1044": {
+      "id": 1044,
+      "title": "Longest Duplicate Substring",
+      "slug": "longest-duplicate-substring",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "String",
+        "Binary Search",
+        "Sliding Window",
+        "Rolling Hash",
+        "Suffix Array",
+        "Hash Function",
+        "Suffix Automaton",
+        "Suffix Tree",
+        "Z Algorithm",
+        "Boyer\u2013Moore String-Search Algorithm"
+      ],
+      "tag_slugs": [
+        "string",
+        "binary-search",
+        "sliding-window",
+        "rolling-hash",
+        "suffix-array",
+        "hash-function",
+        "suffix-automaton",
+        "suffix-tree",
+        "z-algorithm",
+        "boyer-moore-string-search-algorithm"
+      ],
+      "url": "https://leetcode.com/problems/longest-duplicate-substring/",
+      "verified_at": "2026-12-17T19:34:36-06:00"
+    },
     "1494": {
       "id": 1494,
       "title": "Parallel Courses II",
@@ -652,6 +850,54 @@
       "url": "https://leetcode.com/problems/parallel-courses-ii/",
       "verified_at": "2026-12-16T09:00:24-06:00"
     },
+    "1786": {
+      "id": 1786,
+      "title": "Number of Restricted Paths From First to Last Node",
+      "slug": "number-of-restricted-paths-from-first-to-last-node",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Dynamic Programming",
+        "Graph Theory",
+        "Topological Sort",
+        "Heap (Priority Queue)",
+        "Shortest Path",
+        "Dijkstra's Algorithm"
+      ],
+      "tag_slugs": [
+        "dynamic-programming",
+        "graph",
+        "topological-sort",
+        "heap-priority-queue",
+        "shortest-path",
+        "dijkstra"
+      ],
+      "url": "https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/",
+      "verified_at": "2026-12-17T19:34:38-06:00"
+    },
+    "2080": {
+      "id": 2080,
+      "title": "Range Frequency Queries",
+      "slug": "range-frequency-queries",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Binary Search",
+        "Design",
+        "Segment Tree"
+      ],
+      "tag_slugs": [
+        "array",
+        "hash-table",
+        "binary-search",
+        "design",
+        "segment-tree"
+      ],
+      "url": "https://leetcode.com/problems/range-frequency-queries/",
+      "verified_at": "2026-12-17T19:34:35-06:00"
+    },
     "2203": {
       "id": 2203,
       "title": "Minimum Weighted Subgraph With the Required Paths",
@@ -669,7 +915,7 @@
         "shortest-path"
       ],
       "url": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
-      "verified_at": "2026-12-16T09:00:17-06:00"
+      "verified_at": "2026-12-17T19:34:36-06:00"
     },
     "2280": {
       "id": 2280,
@@ -717,7 +963,28 @@
         "bitmask"
       ],
       "url": "https://leetcode.com/problems/minimum-time-to-transport-all-individuals/",
-      "verified_at": "2026-12-16T09:00:25-06:00"
+      "verified_at": "2026-12-17T19:34:32-06:00"
+    },
+    "3928": {
+      "id": 3928,
+      "title": "Minimum Cost to Buy Apples II",
+      "slug": "minimum-cost-to-buy-apples-ii",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Graph Theory",
+        "Heap (Priority Queue)",
+        "Shortest Path"
+      ],
+      "tag_slugs": [
+        "array",
+        "graph",
+        "heap-priority-queue",
+        "shortest-path"
+      ],
+      "url": "https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/",
+      "verified_at": "2026-12-17T19:34:33-06:00"
     }
   }
 }
