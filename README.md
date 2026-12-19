@@ -3,7 +3,7 @@
 [![CI](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/samsonliu11/LeetCodePractice/actions/workflows/ci.yml)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
 ![Python 3](https://img.shields.io/badge/Python-3-blue.svg)
-![Problems](https://img.shields.io/badge/problems-49-orange.svg)
+![Problems](https://img.shields.io/badge/problems-52-orange.svg)
 
 C++17 and Python 3 solutions to LeetCode Medium and Hard problems. Every solution states its
 time and space complexity and is checked locally against the official examples, edge cases,
@@ -13,8 +13,8 @@ and randomized differential tests against a brute-force reference.
 
 | | Medium | Hard | Total | Hard share |
 |---|---:|---:|---:|---:|
-| Unique problems | 21 | 28 | 49 | 57.1% |
-| C++ solutions | 15 | 22 | 37 | 59.5% |
+| Unique problems | 24 | 28 | 52 | 53.8% |
+| C++ solutions | 20 | 23 | 43 | 53.5% |
 | Python solutions | 13 | 22 | 35 | 62.9% |
 
 Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at least 58.3% Hard).
@@ -25,13 +25,14 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 |---|---:|---|
 | Greedy | 8 | [44](https://leetcode.com/problems/wildcard-matching/), [45](https://leetcode.com/problems/jump-game-ii/), [55](https://leetcode.com/problems/jump-game/), [134](https://leetcode.com/problems/gas-station/), [179](https://leetcode.com/problems/largest-number/), [321](https://leetcode.com/problems/create-maximum-number/), [420](https://leetcode.com/problems/strong-password-checker/), [871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) |
 | Computational Geometry | 7 | [149](https://leetcode.com/problems/max-points-on-a-line/), [335](https://leetcode.com/problems/self-crossing/), [391](https://leetcode.com/problems/perfect-rectangle/), [593](https://leetcode.com/problems/valid-square/), [1453](https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/), [1610](https://leetcode.com/problems/maximum-number-of-visible-points/), [2280](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) |
+| Bitmask DP | 6 | [464](https://leetcode.com/problems/can-i-win/), [473](https://leetcode.com/problems/matchsticks-to-square/), [698](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/), [1494](https://leetcode.com/problems/parallel-courses-ii/), [1655](https://leetcode.com/problems/distribute-repeating-integers/), [3594](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) |
 | Advanced String Algorithms | 5 | [5](https://leetcode.com/problems/longest-palindromic-substring/), [214](https://leetcode.com/problems/shortest-palindrome/), [336](https://leetcode.com/problems/palindrome-pairs/), [686](https://leetcode.com/problems/repeated-string-match/), [1044](https://leetcode.com/problems/longest-duplicate-substring/) |
-| Bitmask DP | 5 | [464](https://leetcode.com/problems/can-i-win/), [473](https://leetcode.com/problems/matchsticks-to-square/), [1494](https://leetcode.com/problems/parallel-courses-ii/), [1655](https://leetcode.com/problems/distribute-repeating-integers/), [3594](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) |
 | Shortest Path | 5 | [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/), [1786](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/), [2203](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/), [3594](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/), [3928](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) |
+| Binary Search | 4 | [33](https://leetcode.com/problems/search-in-rotated-sorted-array/), [1157](https://leetcode.com/problems/online-majority-element-in-subarray/), [2080](https://leetcode.com/problems/range-frequency-queries/), [2250](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) |
+| Dynamic Programming | 4 | [10](https://leetcode.com/problems/regular-expression-matching/), [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/), [805](https://leetcode.com/problems/split-array-with-same-average/), [1786](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) |
 | Fenwick Tree | 4 | [307](https://leetcode.com/problems/range-sum-query-mutable/), [315](https://leetcode.com/problems/count-of-smaller-numbers-after-self/), [327](https://leetcode.com/problems/count-of-range-sum/), [493](https://leetcode.com/problems/reverse-pairs/) |
-| Binary Search | 3 | [33](https://leetcode.com/problems/search-in-rotated-sorted-array/), [1157](https://leetcode.com/problems/online-majority-element-in-subarray/), [2080](https://leetcode.com/problems/range-frequency-queries/) |
-| Dynamic Programming | 3 | [10](https://leetcode.com/problems/regular-expression-matching/), [787](https://leetcode.com/problems/cheapest-flights-within-k-stops/), [805](https://leetcode.com/problems/split-array-with-same-average/) |
 | Number Theory | 3 | [204](https://leetcode.com/problems/count-primes/), [866](https://leetcode.com/problems/prime-palindrome/), [952](https://leetcode.com/problems/largest-component-size-by-common-factor/) |
+| Sorting | 3 | [179](https://leetcode.com/problems/largest-number/), [2250](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/), [2280](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) |
 | Divide and Conquer | 2 | [327](https://leetcode.com/problems/count-of-range-sum/), [493](https://leetcode.com/problems/reverse-pairs/) |
 | Game Theory | 2 | [464](https://leetcode.com/problems/can-i-win/), [913](https://leetcode.com/problems/cat-and-mouse/) |
 | Heap and Priority Queue | 2 | [23](https://leetcode.com/problems/merge-k-sorted-lists/), [871](https://leetcode.com/problems/minimum-number-of-refueling-stops/) |
@@ -43,8 +44,8 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | Graph Algorithms | 1 | [207](https://leetcode.com/problems/course-schedule/) |
 | Hash Table | 1 | [336](https://leetcode.com/problems/palindrome-pairs/) |
 | Line Sweep | 1 | [1453](https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/) |
+| Mathematical Algorithms | 1 | [1093](https://leetcode.com/problems/statistics-from-a-large-sample/) |
 | Sliding Window | 1 | [1610](https://leetcode.com/problems/maximum-number-of-visible-points/) |
-| Sorting | 1 | [2280](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) |
 | Topological Sort | 1 | [913](https://leetcode.com/problems/cat-and-mouse/) |
 | Trees and Binary Search Trees | 1 | [98](https://leetcode.com/problems/validate-binary-search-tree/) |
 | Trie | 1 | [208](https://leetcode.com/problems/implement-trie-prefix-tree/) |
@@ -66,7 +67,7 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | 0098 | [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | [C++](./C++/0098-validate-binary-search-tree.cpp) |  | _O(n)_ | _O(h)_ | Medium |
 | 0134 | [Gas Station](https://leetcode.com/problems/gas-station/) | [C++](./C++/0134-gas-station.cpp) |  | _O(n)_ | _O(1)_ | Medium |
 | 0149 | [Max Points on a Line](https://leetcode.com/problems/max-points-on-a-line/) | [C++](./C++/0149-max-points-on-a-line.cpp) | [Python](./Python/0149-max-points-on-a-line.py) | _O(n^2)_ | _O(n)_ | Hard |
-| 0179 | [Largest Number](https://leetcode.com/problems/largest-number/) |  | [Python](./Python/0179-largest-number.py) | _O(n log n * k)_ | _O(n * k)_ | Medium |
+| 0179 | [Largest Number](https://leetcode.com/problems/largest-number/) | [C++](./C++/0179-largest-number.cpp) | [Python](./Python/0179-largest-number.py) | C++: _O(n log n * L), L = digits per number_<br>Python: _O(n log n * k)_ | C++: _O(n * L)_<br>Python: _O(n * k)_ | Medium |
 | 0204 | [Count Primes](https://leetcode.com/problems/count-primes/) | [C++](./C++/0204-count-primes.cpp) | [Python](./Python/0204-count-primes.py) | _O(n log log n)_ | _O(n)_ | Medium |
 | 0207 | [Course Schedule](https://leetcode.com/problems/course-schedule/) |  | [Python](./Python/0207-course-schedule.py) | _O(n + e)_ | _O(n + e)_ | Medium |
 | 0208 | [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) |  | [Python](./Python/0208-implement-trie-prefix-tree.py) | _O(L) per operation, L = word length_ | _O(T), T = total characters inserted_ | Medium |
@@ -85,6 +86,7 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | 0593 | [Valid Square](https://leetcode.com/problems/valid-square/) | [C++](./C++/0593-valid-square.cpp) |  | _O(1)_ | _O(1)_ | Medium |
 | 0685 | [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) | [C++](./C++/0685-redundant-connection-ii.cpp) |  | _O(n * alpha(n))_ | _O(n)_ | Hard |
 | 0686 | [Repeated String Match](https://leetcode.com/problems/repeated-string-match/) | [C++](./C++/0686-repeated-string-match.cpp) | [Python](./Python/0686-repeated-string-match.py) | C++: _O(|a| + |b|)_<br>Python: _O(n + m)_ | C++: _O(|b|)_<br>Python: _O(n + m)_ | Medium |
+| 0698 | [Partition to K Equal Sum Subsets](https://leetcode.com/problems/partition-to-k-equal-sum-subsets/) | [C++](./C++/0698-partition-to-k-equal-sum-subsets.cpp) |  | _O(n * 2^n)_ | _O(2^n)_ | Medium |
 | 0787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | [C++](./C++/0787-cheapest-flights-within-k-stops.cpp) | [Python](./Python/0787-cheapest-flights-within-k-stops.py) | C++: _O(k * (n + m))_<br>Python: _O(k * E)_ | _O(n)_ | Medium |
 | 0805 | [Split Array With Same Average](https://leetcode.com/problems/split-array-with-same-average/) | [C++](./C++/0805-split-array-with-same-average.cpp) | [Python](./Python/0805-split-array-with-same-average.py) | _O(n^2 * S / w)_ | _O(n * S / w)_ | Hard |
 | 0866 | [Prime Palindrome](https://leetcode.com/problems/prime-palindrome/) | [C++](./C++/0866-prime-palindrome.cpp) | [Python](./Python/0866-prime-palindrome.py) | C++: _O(sqrt(N) * N^(1/4)) where N is the answer_<br>Python: _O(n)_ | C++: _O(1)_<br>Python: _O(log n)_ | Medium |
@@ -92,14 +94,16 @@ Daily target: C++ 5 Medium + 7 Hard, Python 5 Medium + 7 Hard (24 solutions, at 
 | 0913 | [Cat and Mouse](https://leetcode.com/problems/cat-and-mouse/) | [C++](./C++/0913-cat-and-mouse.cpp) |  | _O(n^3)_ | _O(n^2)_ | Hard |
 | 0952 | [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) | [C++](./C++/0952-largest-component-size-by-common-factor.cpp) | [Python](./Python/0952-largest-component-size-by-common-factor.py) | C++: _O(M log log M + n log M * alpha(n)), M = max(nums)_<br>Python: _O(M log log M + n log M)_ | _O(M)_ | Hard |
 | 1044 | [Longest Duplicate Substring](https://leetcode.com/problems/longest-duplicate-substring/) | [C++](./C++/1044-longest-duplicate-substring.cpp) | [Python](./Python/1044-longest-duplicate-substring.py) | C++: _O(n log^2 n)_<br>Python: _O(n log n)_ | _O(n)_ | Hard |
+| 1093 | [Statistics from a Large Sample](https://leetcode.com/problems/statistics-from-a-large-sample/) | [C++](./C++/1093-statistics-from-a-large-sample.cpp) |  | _O(V), V = 256_ | _O(1)_ | Medium |
 | 1157 | [Online Majority Element In Subarray](https://leetcode.com/problems/online-majority-element-in-subarray/) |  | [Python](./Python/1157-online-majority-element-in-subarray.py) | _O(n + q log n)_ | _O(n)_ | Hard |
 | 1453 | [Maximum Number of Darts Inside of a Circular Dartboard](https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/) | [C++](./C++/1453-maximum-number-of-darts-inside-of-a-circular-dartboard.cpp) |  | _O(n^2 log n)_ | _O(n)_ | Hard |
-| 1494 | [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/) |  | [Python](./Python/1494-parallel-courses-ii.py) | _O(2^n * C(n, k))_ | _O(2^n)_ | Hard |
+| 1494 | [Parallel Courses II](https://leetcode.com/problems/parallel-courses-ii/) | [C++](./C++/1494-parallel-courses-ii.cpp) | [Python](./Python/1494-parallel-courses-ii.py) | C++: _O(3^n)_<br>Python: _O(2^n * C(n, k))_ | _O(2^n)_ | Hard |
 | 1610 | [Maximum Number of Visible Points](https://leetcode.com/problems/maximum-number-of-visible-points/) |  | [Python](./Python/1610-maximum-number-of-visible-points.py) | _O(n log n)_ | _O(n)_ | Hard |
 | 1655 | [Distribute Repeating Integers](https://leetcode.com/problems/distribute-repeating-integers/) |  | [Python](./Python/1655-distribute-repeating-integers.py) | _O(n + m * 3^m)_ | _O(2^m)_ | Hard |
-| 1786 | [Number of Restricted Paths From First to Last Node](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) |  | [Python](./Python/1786-number-of-restricted-paths-from-first-to-last-node.py) | _O(m log n)_ | _O(n + m)_ | Medium |
+| 1786 | [Number of Restricted Paths From First to Last Node](https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/) | [C++](./C++/1786-number-of-restricted-paths-from-first-to-last-node.cpp) | [Python](./Python/1786-number-of-restricted-paths-from-first-to-last-node.py) | C++: _O((n + m) log n)_<br>Python: _O(m log n)_ | _O(n + m)_ | Medium |
 | 2080 | [Range Frequency Queries](https://leetcode.com/problems/range-frequency-queries/) | [C++](./C++/2080-range-frequency-queries.cpp) |  | _O(n) to build, O(log n) per query_ | _O(n)_ | Medium |
 | 2203 | [Minimum Weighted Subgraph With the Required Paths](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/) | [C++](./C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp) | [Python](./Python/2203-minimum-weighted-subgraph-with-the-required-paths.py) | _O((n + m) log n)_ | _O(n + m)_ | Hard |
+| 2250 | [Count Number of Rectangles Containing Each Point](https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/) | [C++](./C++/2250-count-number-of-rectangles-containing-each-point.cpp) |  | _O((n + q * H) log n), H = 100_ | _O(n)_ | Medium |
 | 2280 | [Minimum Lines to Represent a Line Chart](https://leetcode.com/problems/minimum-lines-to-represent-a-line-chart/) |  | [Python](./Python/2280-minimum-lines-to-represent-a-line-chart.py) | _O(n log n)_ | _O(n)_ | Medium |
 | 3594 | [Minimum Time to Transport All Individuals](https://leetcode.com/problems/minimum-time-to-transport-all-individuals/) | [C++](./C++/3594-minimum-time-to-transport-all-individuals.cpp) | [Python](./Python/3594-minimum-time-to-transport-all-individuals.py) | C++: _O(m * (3^n + 2^n * n) * log(m * 2^n))_<br>Python: _O(m * 3^n * log(m * 2^n))_ | C++: _O(m * 2^n)_<br>Python: _O(m * 2^n + 3^n)_ | Hard |
 | 3928 | [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) | [C++](./C++/3928-minimum-cost-to-buy-apples-ii.cpp) |  | _O(n * (n + m) * log n)_ | _O(n + m)_ | Hard |

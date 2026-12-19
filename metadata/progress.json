@@ -93,6 +93,14 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:01:18-06:00"
       },
+      "179": {
+        "slug": "largest-number",
+        "difficulty": "Medium",
+        "topic": "Greedy, Sorting",
+        "file": "C++/0179-largest-number.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:10:47-06:00"
+      },
       "204": {
         "slug": "count-primes",
         "difficulty": "Medium",
@@ -221,6 +229,14 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:12:55-06:00"
       },
+      "698": {
+        "slug": "partition-to-k-equal-sum-subsets",
+        "difficulty": "Medium",
+        "topic": "Bitmask DP",
+        "file": "C++/0698-partition-to-k-equal-sum-subsets.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:11:52-06:00"
+      },
       "787": {
         "slug": "cheapest-flights-within-k-stops",
         "difficulty": "Medium",
@@ -269,6 +285,14 @@
         "date": "2026-12-19",
         "verified_at": "2026-12-19T01:07:44-06:00"
       },
+      "1093": {
+        "slug": "statistics-from-a-large-sample",
+        "difficulty": "Medium",
+        "topic": "Mathematical Algorithms",
+        "file": "C++/1093-statistics-from-a-large-sample.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:12:29-06:00"
+      },
       "1453": {
         "slug": "maximum-number-of-darts-inside-of-a-circular-dartboard",
         "difficulty": "Hard",
@@ -276,6 +300,22 @@
         "file": "C++/1453-maximum-number-of-darts-inside-of-a-circular-dartboard.cpp",
         "date": "2026-12-19",
         "verified_at": "2026-12-19T01:08:30-06:00"
+      },
+      "1494": {
+        "slug": "parallel-courses-ii",
+        "difficulty": "Hard",
+        "topic": "Bitmask DP",
+        "file": "C++/1494-parallel-courses-ii.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:09:34-06:00"
+      },
+      "1786": {
+        "slug": "number-of-restricted-paths-from-first-to-last-node",
+        "difficulty": "Medium",
+        "topic": "Shortest Path, Dynamic Programming",
+        "file": "C++/1786-number-of-restricted-paths-from-first-to-last-node.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:10:19-06:00"
       },
       "2080": {
         "slug": "range-frequency-queries",
@@ -292,6 +332,14 @@
         "file": "C++/2203-minimum-weighted-subgraph-with-the-required-paths.cpp",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:08:30-06:00"
+      },
+      "2250": {
+        "slug": "count-number-of-rectangles-containing-each-point",
+        "difficulty": "Medium",
+        "topic": "Binary Search, Sorting",
+        "file": "C++/2250-count-number-of-rectangles-containing-each-point.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:13:28-06:00"
       },
       "3594": {
         "slug": "minimum-time-to-transport-all-individuals",
@@ -350,6 +398,14 @@
         "file": "Python/0084-largest-rectangle-in-histogram.py",
         "date": "2026-12-15",
         "verified_at": "2026-12-15T21:54:09-06:00"
+      },
+      "134": {
+        "slug": "gas-station",
+        "difficulty": "Medium",
+        "topic": "Greedy",
+        "file": "Python/0134-gas-station.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:10:20-06:00"
       },
       "149": {
         "slug": "max-points-on-a-line",
@@ -463,6 +519,14 @@
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:43:37-06:00"
       },
+      "473": {
+        "slug": "matchsticks-to-square",
+        "difficulty": "Medium",
+        "topic": "Bitmask DP",
+        "file": "Python/0473-matchsticks-to-square.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:11:01-06:00"
+      },
       "493": {
         "slug": "reverse-pairs",
         "difficulty": "Hard",
@@ -470,6 +534,14 @@
         "file": "Python/0493-reverse-pairs.py",
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:37:55-06:00"
+      },
+      "593": {
+        "slug": "valid-square",
+        "difficulty": "Medium",
+        "topic": "Geometry",
+        "file": "Python/0593-valid-square.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:11:37-06:00"
       },
       "686": {
         "slug": "repeated-string-match",
@@ -511,6 +583,14 @@
         "date": "2026-12-19",
         "verified_at": "2026-12-19T01:05:51-06:00"
       },
+      "882": {
+        "slug": "reachable-nodes-in-subdivided-graph",
+        "difficulty": "Hard",
+        "topic": "Shortest Path, Heap and Priority Queue",
+        "file": "Python/0882-reachable-nodes-in-subdivided-graph.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:09:35-06:00"
+      },
       "952": {
         "slug": "largest-component-size-by-common-factor",
         "difficulty": "Hard",
@@ -534,6 +614,14 @@
         "file": "Python/1157-online-majority-element-in-subarray.py",
         "date": "2026-12-19",
         "verified_at": "2026-12-19T01:06:37-06:00"
+      },
+      "1201": {
+        "slug": "ugly-number-iii",
+        "difficulty": "Medium",
+        "topic": "Binary Search, Number Theory",
+        "file": "Python/1201-ugly-number-iii.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:12:30-06:00"
       },
       "1494": {
         "slug": "parallel-courses-ii",
@@ -566,6 +654,14 @@
         "file": "Python/1786-number-of-restricted-paths-from-first-to-last-node.py",
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:43:38-06:00"
+      },
+      "1976": {
+        "slug": "number-of-ways-to-arrive-at-destination",
+        "difficulty": "Medium",
+        "topic": "Shortest Path, Dynamic Programming",
+        "file": "Python/1976-number-of-ways-to-arrive-at-destination.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:13:29-06:00"
       },
       "2203": {
         "slug": "minimum-weighted-subgraph-with-the-required-paths",
@@ -1232,25 +1328,39 @@
       },
       "done": {
         "cpp": {
-          "Medium": [],
+          "Medium": [
+            1786,
+            179,
+            698,
+            1093,
+            2250
+          ],
           "Hard": [
             391,
             420,
             493,
             952,
             1044,
-            1453
+            1453,
+            1494
           ]
         },
         "python": {
-          "Medium": [],
+          "Medium": [
+            134,
+            473,
+            593,
+            1201,
+            1976
+          ],
           "Hard": [
             327,
             336,
             871,
             1157,
             1610,
-            1655
+            1655,
+            882
           ]
         }
       },
@@ -1314,6 +1424,66 @@
           "status": "passed",
           "at": "2026-12-19T01:08:31-06:00",
           "summary": "PASS  Python/1655-distribute-repeating-integers.py                   0.24s  Ran 4 tests in 0.163s OK"
+        },
+        "cpp:1494": {
+          "status": "passed",
+          "at": "2026-12-19T01:09:34-06:00",
+          "summary": "PASS  C++/1494-parallel-courses-ii.cpp                               6.59s  1494: 1511 checks, 0 failures"
+        },
+        "python:882": {
+          "status": "passed",
+          "at": "2026-12-19T01:09:35-06:00",
+          "summary": "PASS  Python/0882-reachable-nodes-in-subdivided-graph.py             0.21s  Ran 4 tests in 0.109s OK"
+        },
+        "cpp:1786": {
+          "status": "passed",
+          "at": "2026-12-19T01:10:19-06:00",
+          "summary": "PASS  C++/1786-number-of-restricted-paths-from-first-to-last-node.cpp   7.76s  1786: 2008 checks, 0 failures"
+        },
+        "python:134": {
+          "status": "passed",
+          "at": "2026-12-19T01:10:20-06:00",
+          "summary": "PASS  Python/0134-gas-station.py                                     0.34s  Ran 4 tests in 0.265s OK"
+        },
+        "cpp:179": {
+          "status": "passed",
+          "at": "2026-12-19T01:10:47-06:00",
+          "summary": "PASS  C++/0179-largest-number.cpp                                    5.60s  0179: 3010 checks, 0 failures"
+        },
+        "python:473": {
+          "status": "passed",
+          "at": "2026-12-19T01:11:01-06:00",
+          "summary": "PASS  Python/0473-matchsticks-to-square.py                           0.21s  Ran 4 tests in 0.123s OK"
+        },
+        "cpp:698": {
+          "status": "passed",
+          "at": "2026-12-19T01:11:52-06:00",
+          "summary": "PASS  C++/0698-partition-to-k-equal-sum-subsets.cpp                  4.75s  0698: 2011 checks, 0 failures"
+        },
+        "python:593": {
+          "status": "passed",
+          "at": "2026-12-19T01:11:37-06:00",
+          "summary": "PASS  Python/0593-valid-square.py                                    0.48s  Ran 4 tests in 0.405s OK"
+        },
+        "cpp:1093": {
+          "status": "passed",
+          "at": "2026-12-19T01:12:29-06:00",
+          "summary": "PASS  C++/1093-statistics-from-a-large-sample.cpp                    6.22s  1093: 2010 checks, 0 failures"
+        },
+        "python:1201": {
+          "status": "passed",
+          "at": "2026-12-19T01:12:30-06:00",
+          "summary": "PASS  Python/1201-ugly-number-iii.py                                 0.56s  Ran 4 tests in 0.454s OK"
+        },
+        "cpp:2250": {
+          "status": "passed",
+          "at": "2026-12-19T01:13:28-06:00",
+          "summary": "PASS  C++/2250-count-number-of-rectangles-containing-each-point.cpp   6.72s  2250: 2007 checks, 0 failures"
+        },
+        "python:1976": {
+          "status": "passed",
+          "at": "2026-12-19T01:13:29-06:00",
+          "summary": "PASS  Python/1976-number-of-ways-to-arrive-at-destination.py         0.25s  Ran 4 tests in 0.151s OK"
         }
       },
       "commits": [],
