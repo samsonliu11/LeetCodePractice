@@ -1292,9 +1292,9 @@
         }
       },
       "min_hard_share": 0.5833333333333334,
-      "status": "in_progress",
+      "status": "complete",
       "started_at": "2026-12-19T01:01:26-06:00",
-      "finished_at": null,
+      "finished_at": "2026-12-19T01:14:10-06:00",
       "plan": {
         "cpp": [
           391,
@@ -1486,7 +1486,12 @@
           "summary": "PASS  Python/1976-number-of-ways-to-arrive-at-destination.py         0.25s  Ran 4 tests in 0.151s OK"
         }
       },
-      "commits": [],
+      "commits": [
+        "00c02a5 feat(cpp): add 0 medium and 6 hard solutions",
+        "353c977 feat(python): add 0 medium and 6 hard solutions",
+        "b36875d feat(cpp): add 5 medium and 1 hard solutions",
+        "497be73 feat(python): add 5 medium and 1 hard solutions"
+      ],
       "push": "pending",
       "blockers": [
         "2026-12-19T01:03:28-06:00 python 3928 minimum-cost-to-buy-apples-ii: intended O(n*m log n) all-sources Dijkstra is too slow for a reliable Python max-constraint bound; replaced by 882, 3928 stays pending for a later day"
@@ -1499,17 +1504,17 @@
   },
   "git": {
     "branch": "main",
-    "head": "f0f1ecf",
+    "head": "497be73",
     "ahead": 0,
     "behind": 0,
     "dirty_files": [],
-    "checked_at": "2026-12-19T01:01:31-06:00"
+    "checked_at": "2026-12-19T01:13:51-06:00"
   },
   "schedule": {
-    "start": "05:52",
-    "cron": "52 5 * * *",
-    "chosen_at": "2026-12-17T19:44:10-06:00",
-    "for_day": "2026-12-18"
+    "start": "09:08",
+    "cron": "8 9 * * *",
+    "chosen_at": "2026-12-19T01:14:16-06:00",
+    "for_day": "2026-12-20"
   },
   "min_hard_share": 0.5833333333333334,
   "quota_schedule": [
