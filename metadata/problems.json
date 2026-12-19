@@ -214,7 +214,7 @@
         "greedy"
       ],
       "url": "https://leetcode.com/problems/gas-station/",
-      "verified_at": "2026-12-17T19:34:34-06:00"
+      "verified_at": "2026-12-19T01:02:43-06:00"
     },
     "149": {
       "id": 149,
@@ -260,7 +260,7 @@
         "sorting"
       ],
       "url": "https://leetcode.com/problems/largest-number/",
-      "verified_at": "2026-12-17T19:34:37-06:00"
+      "verified_at": "2026-12-19T01:02:39-06:00"
     },
     "204": {
       "id": 204,
@@ -464,7 +464,7 @@
         "treap"
       ],
       "url": "https://leetcode.com/problems/count-of-range-sum/",
-      "verified_at": "2026-12-17T19:34:32-06:00"
+      "verified_at": "2026-12-19T01:02:40-06:00"
     },
     "335": {
       "id": 335,
@@ -506,7 +506,7 @@
         "hash-function"
       ],
       "url": "https://leetcode.com/problems/palindrome-pairs/",
-      "verified_at": "2026-12-17T19:34:33-06:00"
+      "verified_at": "2026-12-19T01:02:41-06:00"
     },
     "391": {
       "id": 391,
@@ -529,7 +529,26 @@
         "sweep-line"
       ],
       "url": "https://leetcode.com/problems/perfect-rectangle/",
-      "verified_at": "2026-12-17T19:34:37-06:00"
+      "verified_at": "2026-12-19T01:02:37-06:00"
+    },
+    "420": {
+      "id": 420,
+      "title": "Strong Password Checker",
+      "slug": "strong-password-checker",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "String",
+        "Greedy",
+        "Heap (Priority Queue)"
+      ],
+      "tag_slugs": [
+        "string",
+        "greedy",
+        "heap-priority-queue"
+      ],
+      "url": "https://leetcode.com/problems/strong-password-checker/",
+      "verified_at": "2026-12-19T01:02:30-06:00"
     },
     "464": {
       "id": 464,
@@ -577,7 +596,7 @@
         "bitmask"
       ],
       "url": "https://leetcode.com/problems/matchsticks-to-square/",
-      "verified_at": "2026-12-17T19:34:34-06:00"
+      "verified_at": "2026-12-19T01:02:43-06:00"
     },
     "493": {
       "id": 493,
@@ -606,7 +625,7 @@
         "treap"
       ],
       "url": "https://leetcode.com/problems/reverse-pairs/",
-      "verified_at": "2026-12-17T19:34:36-06:00"
+      "verified_at": "2026-12-19T01:02:37-06:00"
     },
     "593": {
       "id": 593,
@@ -623,7 +642,7 @@
         "geometry"
       ],
       "url": "https://leetcode.com/problems/valid-square/",
-      "verified_at": "2026-12-16T09:00:20-06:00"
+      "verified_at": "2026-12-19T01:02:43-06:00"
     },
     "685": {
       "id": 685,
@@ -668,6 +687,31 @@
       ],
       "url": "https://leetcode.com/problems/repeated-string-match/",
       "verified_at": "2026-12-17T19:34:38-06:00"
+    },
+    "698": {
+      "id": 698,
+      "title": "Partition to K Equal Sum Subsets",
+      "slug": "partition-to-k-equal-sum-subsets",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking",
+        "Bit Manipulation",
+        "Memoization",
+        "Bitmask"
+      ],
+      "tag_slugs": [
+        "array",
+        "dynamic-programming",
+        "backtracking",
+        "bit-manipulation",
+        "memoization",
+        "bitmask"
+      ],
+      "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+      "verified_at": "2026-12-19T01:02:39-06:00"
     },
     "787": {
       "id": 787,
@@ -740,6 +784,48 @@
       "url": "https://leetcode.com/problems/prime-palindrome/",
       "verified_at": "2026-12-17T19:34:34-06:00"
     },
+    "871": {
+      "id": 871,
+      "title": "Minimum Number of Refueling Stops",
+      "slug": "minimum-number-of-refueling-stops",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy",
+        "Heap (Priority Queue)"
+      ],
+      "tag_slugs": [
+        "array",
+        "dynamic-programming",
+        "greedy",
+        "heap-priority-queue"
+      ],
+      "url": "https://leetcode.com/problems/minimum-number-of-refueling-stops/",
+      "verified_at": "2026-12-19T01:02:41-06:00"
+    },
+    "882": {
+      "id": 882,
+      "title": "Reachable Nodes In Subdivided Graph",
+      "slug": "reachable-nodes-in-subdivided-graph",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Graph Theory",
+        "Heap (Priority Queue)",
+        "Shortest Path",
+        "Dijkstra's Algorithm"
+      ],
+      "tag_slugs": [
+        "graph",
+        "heap-priority-queue",
+        "shortest-path",
+        "dijkstra"
+      ],
+      "url": "https://leetcode.com/problems/reachable-nodes-in-subdivided-graph/",
+      "verified_at": "2026-12-19T01:03:19-06:00"
+    },
     "913": {
       "id": 913,
       "title": "Cat and Mouse",
@@ -792,7 +878,7 @@
         "prime-factorization"
       ],
       "url": "https://leetcode.com/problems/largest-component-size-by-common-factor/",
-      "verified_at": "2026-12-16T09:00:23-06:00"
+      "verified_at": "2026-12-19T01:02:38-06:00"
     },
     "1044": {
       "id": 1044,
@@ -825,7 +911,101 @@
         "boyer-moore-string-search-algorithm"
       ],
       "url": "https://leetcode.com/problems/longest-duplicate-substring/",
-      "verified_at": "2026-12-17T19:34:36-06:00"
+      "verified_at": "2026-12-19T01:02:38-06:00"
+    },
+    "1093": {
+      "id": 1093,
+      "title": "Statistics from a Large Sample",
+      "slug": "statistics-from-a-large-sample",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Math",
+        "Probability and Statistics"
+      ],
+      "tag_slugs": [
+        "array",
+        "math",
+        "probability-and-statistics"
+      ],
+      "url": "https://leetcode.com/problems/statistics-from-a-large-sample/",
+      "verified_at": "2026-12-19T01:02:40-06:00"
+    },
+    "1157": {
+      "id": 1157,
+      "title": "Online Majority Element In Subarray",
+      "slug": "online-majority-element-in-subarray",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Design",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Sqrt Decomposition",
+        "Boyer\u2013Moore Majority Vote Algorithm"
+      ],
+      "tag_slugs": [
+        "array",
+        "binary-search",
+        "design",
+        "binary-indexed-tree",
+        "segment-tree",
+        "sqrt-decomposition",
+        "boyer-moore-majority-vote-algorithm"
+      ],
+      "url": "https://leetcode.com/problems/online-majority-element-in-subarray/",
+      "verified_at": "2026-12-19T01:02:41-06:00"
+    },
+    "1201": {
+      "id": 1201,
+      "title": "Ugly Number III",
+      "slug": "ugly-number-iii",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Math",
+        "Binary Search",
+        "Combinatorics",
+        "Number Theory",
+        "Least Common Multiple",
+        "Euclidean Algorithm",
+        "Greatest Common Divisor",
+        "Inclusion-Exclusion Principle"
+      ],
+      "tag_slugs": [
+        "math",
+        "binary-search",
+        "combinatorics",
+        "number-theory",
+        "least-common-multiple",
+        "euclidean-algorithm",
+        "greatest-common-divisor",
+        "inclusion-exclusion-principle"
+      ],
+      "url": "https://leetcode.com/problems/ugly-number-iii/",
+      "verified_at": "2026-12-19T01:02:44-06:00"
+    },
+    "1453": {
+      "id": 1453,
+      "title": "Maximum Number of Darts Inside of a Circular Dartboard",
+      "slug": "maximum-number-of-darts-inside-of-a-circular-dartboard",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Math",
+        "Geometry"
+      ],
+      "tag_slugs": [
+        "array",
+        "math",
+        "geometry"
+      ],
+      "url": "https://leetcode.com/problems/maximum-number-of-darts-inside-of-a-circular-dartboard/",
+      "verified_at": "2026-12-19T01:02:38-06:00"
     },
     "1494": {
       "id": 1494,
@@ -848,7 +1028,57 @@
         "directed-acyclic-graph"
       ],
       "url": "https://leetcode.com/problems/parallel-courses-ii/",
-      "verified_at": "2026-12-16T09:00:24-06:00"
+      "verified_at": "2026-12-19T01:02:39-06:00"
+    },
+    "1610": {
+      "id": 1610,
+      "title": "Maximum Number of Visible Points",
+      "slug": "maximum-number-of-visible-points",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Math",
+        "Geometry",
+        "Sliding Window",
+        "Sorting"
+      ],
+      "tag_slugs": [
+        "array",
+        "math",
+        "geometry",
+        "sliding-window",
+        "sorting"
+      ],
+      "url": "https://leetcode.com/problems/maximum-number-of-visible-points/",
+      "verified_at": "2026-12-19T01:02:42-06:00"
+    },
+    "1655": {
+      "id": 1655,
+      "title": "Distribute Repeating Integers",
+      "slug": "distribute-repeating-integers",
+      "difficulty": "Hard",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Dynamic Programming",
+        "Backtracking",
+        "Bit Manipulation",
+        "Counting",
+        "Bitmask"
+      ],
+      "tag_slugs": [
+        "array",
+        "hash-table",
+        "dynamic-programming",
+        "backtracking",
+        "bit-manipulation",
+        "counting",
+        "bitmask"
+      ],
+      "url": "https://leetcode.com/problems/distribute-repeating-integers/",
+      "verified_at": "2026-12-19T01:02:42-06:00"
     },
     "1786": {
       "id": 1786,
@@ -873,7 +1103,30 @@
         "dijkstra"
       ],
       "url": "https://leetcode.com/problems/number-of-restricted-paths-from-first-to-last-node/",
-      "verified_at": "2026-12-17T19:34:38-06:00"
+      "verified_at": "2026-12-19T01:02:39-06:00"
+    },
+    "1976": {
+      "id": 1976,
+      "title": "Number of Ways to Arrive at Destination",
+      "slug": "number-of-ways-to-arrive-at-destination",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Dynamic Programming",
+        "Graph Theory",
+        "Topological Sort",
+        "Shortest Path",
+        "Dijkstra's Algorithm"
+      ],
+      "tag_slugs": [
+        "dynamic-programming",
+        "graph",
+        "topological-sort",
+        "shortest-path",
+        "dijkstra"
+      ],
+      "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+      "verified_at": "2026-12-19T01:02:44-06:00"
     },
     "2080": {
       "id": 2080,
@@ -916,6 +1169,29 @@
       ],
       "url": "https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths/",
       "verified_at": "2026-12-17T19:34:36-06:00"
+    },
+    "2250": {
+      "id": 2250,
+      "title": "Count Number of Rectangles Containing Each Point",
+      "slug": "count-number-of-rectangles-containing-each-point",
+      "difficulty": "Medium",
+      "paid_only": false,
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Binary Search",
+        "Binary Indexed Tree",
+        "Sorting"
+      ],
+      "tag_slugs": [
+        "array",
+        "hash-table",
+        "binary-search",
+        "binary-indexed-tree",
+        "sorting"
+      ],
+      "url": "https://leetcode.com/problems/count-number-of-rectangles-containing-each-point/",
+      "verified_at": "2026-12-19T01:02:40-06:00"
     },
     "2280": {
       "id": 2280,
@@ -984,7 +1260,7 @@
         "shortest-path"
       ],
       "url": "https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/",
-      "verified_at": "2026-12-17T19:34:33-06:00"
+      "verified_at": "2026-12-19T01:02:43-06:00"
     }
   }
 }

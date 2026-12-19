@@ -157,6 +157,22 @@
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:40:42-06:00"
       },
+      "391": {
+        "slug": "perfect-rectangle",
+        "difficulty": "Hard",
+        "topic": "Computational Geometry",
+        "file": "C++/0391-perfect-rectangle.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:04:08-06:00"
+      },
+      "420": {
+        "slug": "strong-password-checker",
+        "difficulty": "Hard",
+        "topic": "Greedy",
+        "file": "C++/0420-strong-password-checker.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:05:11-06:00"
+      },
       "464": {
         "slug": "can-i-win",
         "difficulty": "Medium",
@@ -172,6 +188,14 @@
         "file": "C++/0473-matchsticks-to-square.cpp",
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:42:15-06:00"
+      },
+      "493": {
+        "slug": "reverse-pairs",
+        "difficulty": "Hard",
+        "topic": "Divide and Conquer, Fenwick Tree",
+        "file": "C++/0493-reverse-pairs.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:06:03-06:00"
       },
       "593": {
         "slug": "valid-square",
@@ -228,6 +252,30 @@
         "file": "C++/0913-cat-and-mouse.cpp",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:05:51-06:00"
+      },
+      "952": {
+        "slug": "largest-component-size-by-common-factor",
+        "difficulty": "Hard",
+        "topic": "Union Find, Number Theory",
+        "file": "C++/0952-largest-component-size-by-common-factor.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:06:56-06:00"
+      },
+      "1044": {
+        "slug": "longest-duplicate-substring",
+        "difficulty": "Hard",
+        "topic": "Advanced String Algorithms",
+        "file": "C++/1044-longest-duplicate-substring.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:07:44-06:00"
+      },
+      "1453": {
+        "slug": "maximum-number-of-darts-inside-of-a-circular-dartboard",
+        "difficulty": "Hard",
+        "topic": "Computational Geometry, Line Sweep",
+        "file": "C++/1453-maximum-number-of-darts-inside-of-a-circular-dartboard.cpp",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:08:30-06:00"
       },
       "2080": {
         "slug": "range-frequency-queries",
@@ -375,6 +423,14 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:02:38-06:00"
       },
+      "327": {
+        "slug": "count-of-range-sum",
+        "difficulty": "Hard",
+        "topic": "Fenwick Tree",
+        "file": "Python/0327-count-of-range-sum.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:04:09-06:00"
+      },
       "335": {
         "slug": "self-crossing",
         "difficulty": "Hard",
@@ -382,6 +438,14 @@
         "file": "Python/0335-self-crossing.py",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:03:38-06:00"
+      },
+      "336": {
+        "slug": "palindrome-pairs",
+        "difficulty": "Hard",
+        "topic": "Advanced String Algorithms, Hash Table",
+        "file": "Python/0336-palindrome-pairs.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:05:19-06:00"
       },
       "391": {
         "slug": "perfect-rectangle",
@@ -439,6 +503,14 @@
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:13:09-06:00"
       },
+      "871": {
+        "slug": "minimum-number-of-refueling-stops",
+        "difficulty": "Hard",
+        "topic": "Greedy, Heap and Priority Queue",
+        "file": "Python/0871-minimum-number-of-refueling-stops.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:05:51-06:00"
+      },
       "952": {
         "slug": "largest-component-size-by-common-factor",
         "difficulty": "Hard",
@@ -455,6 +527,14 @@
         "date": "2026-12-17",
         "verified_at": "2026-12-17T19:39:18-06:00"
       },
+      "1157": {
+        "slug": "online-majority-element-in-subarray",
+        "difficulty": "Hard",
+        "topic": "Segment Tree, Binary Search",
+        "file": "Python/1157-online-majority-element-in-subarray.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:06:37-06:00"
+      },
       "1494": {
         "slug": "parallel-courses-ii",
         "difficulty": "Hard",
@@ -462,6 +542,22 @@
         "file": "Python/1494-parallel-courses-ii.py",
         "date": "2026-12-16",
         "verified_at": "2026-12-16T09:08:02-06:00"
+      },
+      "1610": {
+        "slug": "maximum-number-of-visible-points",
+        "difficulty": "Hard",
+        "topic": "Computational Geometry, Sliding Window",
+        "file": "Python/1610-maximum-number-of-visible-points.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:07:45-06:00"
+      },
+      "1655": {
+        "slug": "distribute-repeating-integers",
+        "difficulty": "Hard",
+        "topic": "Bitmask DP",
+        "file": "Python/1655-distribute-repeating-integers.py",
+        "date": "2026-12-19",
+        "verified_at": "2026-12-19T01:08:31-06:00"
       },
       "1786": {
         "slug": "number-of-restricted-paths-from-first-to-last-node",
@@ -1087,15 +1183,157 @@
         "2026-12-17T19:32:09-06:00"
       ],
       "scheduled_start": "2026-12-17T19:32:09-06:00"
+    },
+    "2026-12-19": {
+      "quota": {
+        "cpp": {
+          "Medium": 5,
+          "Hard": 7
+        },
+        "python": {
+          "Medium": 5,
+          "Hard": 7
+        }
+      },
+      "min_hard_share": 0.5833333333333334,
+      "status": "in_progress",
+      "started_at": "2026-12-19T01:01:26-06:00",
+      "finished_at": null,
+      "plan": {
+        "cpp": [
+          391,
+          420,
+          493,
+          952,
+          1044,
+          1453,
+          1494,
+          1786,
+          179,
+          698,
+          1093,
+          2250
+        ],
+        "python": [
+          327,
+          336,
+          871,
+          1157,
+          1610,
+          1655,
+          3928,
+          134,
+          473,
+          593,
+          1201,
+          1976,
+          882
+        ]
+      },
+      "done": {
+        "cpp": {
+          "Medium": [],
+          "Hard": [
+            391,
+            420,
+            493,
+            952,
+            1044,
+            1453
+          ]
+        },
+        "python": {
+          "Medium": [],
+          "Hard": [
+            327,
+            336,
+            871,
+            1157,
+            1610,
+            1655
+          ]
+        }
+      },
+      "validation": {
+        "cpp:391": {
+          "status": "passed",
+          "at": "2026-12-19T01:04:08-06:00",
+          "summary": "PASS  C++/0391-perfect-rectangle.cpp                                10.51s  0391: 3010 checks, 0 failures"
+        },
+        "python:327": {
+          "status": "passed",
+          "at": "2026-12-19T01:04:09-06:00",
+          "summary": "PASS  Python/0327-count-of-range-sum.py                              0.65s  Ran 4 tests in 0.557s OK"
+        },
+        "cpp:420": {
+          "status": "passed",
+          "at": "2026-12-19T01:05:11-06:00",
+          "summary": "PASS  C++/0420-strong-password-checker.cpp                           8.47s  0420: 412 checks, 0 failures"
+        },
+        "python:336": {
+          "status": "passed",
+          "at": "2026-12-19T01:05:19-06:00",
+          "summary": "PASS  Python/0336-palindrome-pairs.py                                1.47s  Ran 4 tests in 1.398s OK"
+        },
+        "cpp:493": {
+          "status": "passed",
+          "at": "2026-12-19T01:06:03-06:00",
+          "summary": "PASS  C++/0493-reverse-pairs.cpp                                     4.45s  0493: 3010 checks, 0 failures"
+        },
+        "python:871": {
+          "status": "passed",
+          "at": "2026-12-19T01:05:51-06:00",
+          "summary": "PASS  Python/0871-minimum-number-of-refueling-stops.py               0.13s  Ran 4 tests in 0.061s OK"
+        },
+        "cpp:952": {
+          "status": "passed",
+          "at": "2026-12-19T01:06:56-06:00",
+          "summary": "PASS  C++/0952-largest-component-size-by-common-factor.cpp           5.06s  0952: 2010 checks, 0 failures"
+        },
+        "python:1157": {
+          "status": "passed",
+          "at": "2026-12-19T01:06:37-06:00",
+          "summary": "PASS  Python/1157-online-majority-element-in-subarray.py             0.23s  Ran 4 tests in 0.146s OK"
+        },
+        "cpp:1044": {
+          "status": "passed",
+          "at": "2026-12-19T01:07:44-06:00",
+          "summary": "PASS  C++/1044-longest-duplicate-substring.cpp                       5.25s  1044: 5967 checks, 0 failures"
+        },
+        "python:1610": {
+          "status": "passed",
+          "at": "2026-12-19T01:07:45-06:00",
+          "summary": "PASS  Python/1610-maximum-number-of-visible-points.py                0.69s  Ran 4 tests in 0.610s OK"
+        },
+        "cpp:1453": {
+          "status": "passed",
+          "at": "2026-12-19T01:08:30-06:00",
+          "summary": "PASS  C++/1453-maximum-number-of-darts-inside-of-a-circular-dartboard.cpp   6.33s  1453: 1510 checks, 0 failures"
+        },
+        "python:1655": {
+          "status": "passed",
+          "at": "2026-12-19T01:08:31-06:00",
+          "summary": "PASS  Python/1655-distribute-repeating-integers.py                   0.24s  Ran 4 tests in 0.163s OK"
+        }
+      },
+      "commits": [],
+      "push": "pending",
+      "blockers": [
+        "2026-12-19T01:03:28-06:00 python 3928 minimum-cost-to-buy-apples-ii: intended O(n*m log n) all-sources Dijkstra is too slow for a reliable Python max-constraint bound; replaced by 882, 3928 stays pending for a later day"
+      ],
+      "runs": [
+        "2026-12-19T01:01:26-06:00"
+      ],
+      "scheduled_start": "2026-12-19T01:01:26-06:00"
     }
   },
   "git": {
     "branch": "main",
-    "head": "7ed6a80",
+    "head": "f0f1ecf",
     "ahead": 0,
     "behind": 0,
     "dirty_files": [],
-    "checked_at": "2026-12-17T19:43:53-06:00"
+    "checked_at": "2026-12-19T01:01:31-06:00"
   },
   "schedule": {
     "start": "05:52",
