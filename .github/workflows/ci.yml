@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Validate solutions
+        env:
+          CXX: g++
+        run: |
+          # ASan's shadow mapping fails under the runner kernel's default ASLR entropy.
+          sudo sysctl -w vm.mmap_rnd_bits=28
+          python3 scripts/validate.py
