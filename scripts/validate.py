@@ -7,19 +7,30 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import BoundedSemaphore
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 CXX = os.environ.get("CXX", "c++")
-FLAGS = ["-std=c++17", "-Wall", "-Wextra", "-Werror"]
+FLAGS = ["-std=c++17", "-Wall", "-Wextra", "-Werror", "-pthread"]
 SANITIZE = ["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
+TSAN = ["-O1", "-g", "-fsanitize=thread"]
+# Bounds concurrent subprocesses across all solutions and build variants.
+SLOTS = BoundedSemaphore(min(8, os.cpu_count() or 1))
 
 
 def run(*cmd, **env) -> None:
-    proc = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True,
-                          timeout=300, env={**os.environ, **env})
+    with SLOTS:
+        proc = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True,
+                              timeout=300, env={**os.environ, **env})
     if proc.returncode:
         raise RuntimeError((proc.stdout + proc.stderr).strip())
+
+
+def build_and_run(test: Path, suffix: str, flags: list) -> None:
+    binary = BUILD / (test.stem + suffix)
+    run(CXX, *FLAGS, *flags, test, "-o", binary)
+    run(binary)
 
 
 def check(path: Path) -> str:
@@ -35,9 +46,9 @@ def check(path: Path) -> str:
 
     marker = "//" if cpp else "#"
     lines = path.read_text().splitlines()
-    for line, key in zip(lines[:2] + [""] * 2, ("Time", "Space")):
-        if not line.startswith(f"{marker} {key}: O("):
-            raise RuntimeError(f"header must start with '{marker} Time: O(...)' and '{marker} Space: O(...)'")
+    for line, key in zip(lines[:3] + [""] * 3, ("Time: O(", "Space: O(", "Topic: ")):
+        if not line.startswith(f"{marker} {key}"):
+            raise RuntimeError(f"header line must start with '{marker} {key}'")
 
     tests = sorted((ROOT / "tests" / ("cpp" if cpp else "python")).glob(f"test_{numbered[1]}_*{path.suffix}"))
     if not tests:
@@ -45,9 +56,11 @@ def check(path: Path) -> str:
     for test in tests:
         if cpp:
             BUILD.mkdir(exist_ok=True)
-            for name, flags in ((test.stem, ["-O2"]), (test.stem + ".asan", SANITIZE)):
-                run(CXX, *FLAGS, *flags, test, "-o", BUILD / name)
-                run(BUILD / name)
+            variants = [("", ["-O2"]), (".asan", SANITIZE)]
+            if '#include "concurrency.h"' in test.read_text():
+                variants.append((".tsan", TSAN))
+            with ThreadPoolExecutor() as pool:
+                list(pool.map(lambda variant: build_and_run(test, *variant), variants))
         else:
             run(sys.executable, "-m", "unittest", test.stem, PYTHONPATH=str(test.parent))
     return "tested"
@@ -70,7 +83,7 @@ def main() -> int:
     if not files:
         print("no matching solutions")
         return 1
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=len(files)) as pool:
         return 0 if all(list(pool.map(report, files))) else 1
 
 
