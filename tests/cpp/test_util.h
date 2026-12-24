@@ -13,6 +13,7 @@ inline int failures = 0;
 inline string show(bool value) { return value ? "true" : "false"; }
 inline string show(int value) { return to_string(value); }
 inline string show(long long value) { return to_string(value); }
+inline string show(size_t value) { return to_string(value); }
 inline string show(const string& value) { return "\"" + value + "\""; }
 
 template <typename T>
@@ -51,6 +52,24 @@ inline mt19937& rng() {
 
 inline int rand_int(int lo, int hi) {
     return uniform_int_distribution<int>(lo, hi)(rng());
+}
+
+inline vector<int> rand_ints(int size, int lo, int hi) {
+    vector<int> values(size);
+    for (int& value : values) value = rand_int(lo, hi);
+    return values;
+}
+
+inline vector<vector<int>> rand_grid(int rows, int cols, int lo, int hi) {
+    vector<vector<int>> grid(rows);
+    for (auto& row : grid) row = rand_ints(cols, lo, hi);
+    return grid;
+}
+
+inline string rand_string(int size, const string& alphabet) {
+    string text(size, ' ');
+    for (char& c : text) c = alphabet[rand_int(0, static_cast<int>(alphabet.size()) - 1)];
+    return text;
 }
 
 inline ListNode* make_list(const vector<int>& values) {
@@ -113,6 +132,19 @@ inline void free_tree(TreeNode* root) {
     }
 }
 
+// Attaches each new node to a uniformly random empty child slot.
+inline TreeNode* rand_tree(int size, int lo, int hi) {
+    TreeNode* root = nullptr;
+    vector<TreeNode**> slots{&root};
+    for (int i = 0; i < size; ++i) {
+        swap(slots[rand_int(0, static_cast<int>(slots.size()) - 1)], slots.back());
+        TreeNode* node = *slots.back() = new TreeNode(rand_int(lo, hi));
+        slots.back() = &node->left;
+        slots.push_back(&node->right);
+    }
+    return root;
+}
+
 template <typename F>
 double elapsed_ms(F&& body) {
     // Process CPU time, so parallel validation jobs do not inflate the measurement.
@@ -133,7 +165,13 @@ inline constexpr bool sanitized = false;
 
 #define CHECK(expr) ::test::record(static_cast<bool>(expr), #expr, __FILE__, __LINE__)
 // Time bounds hold for the optimized build; sanitizer builds run several times slower.
-#define CHECK_FAST(ms, limit) CHECK(::test::sanitized || (ms) < (limit))
+// The workload always runs, even when its duration is not judged.
+#define CHECK_FAST(ms, limit)                                       \
+    do {                                                            \
+        const double check_ms_ = (ms);                              \
+        ::test::record(::test::sanitized || check_ms_ < (limit),    \
+                       #ms " < " #limit, __FILE__, __LINE__);       \
+    } while (0)
 #define CHECK_EQ(actual, expected)                                                            \
     do {                                                                                      \
         const auto& check_actual_ = (actual);                                                 \
