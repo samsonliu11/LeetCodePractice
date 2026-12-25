@@ -2,11 +2,26 @@
 
 #include "../../C++/0065-valid-number.cpp"
 
-#include <regex>
-
+// Table-driven automaton; columns are digit, sign, dot, exponent and -1 rejects.
 static bool brute(const string& s) {
-    static const regex number("[+-]?(\\d+|\\d+\\.|\\d+\\.\\d+|\\.\\d+)([eE][+-]?\\d+)?");
-    return regex_match(s, number);
+    static const int next[8][4] = {
+        {2, 1, 3, -1},    // start
+        {2, -1, 3, -1},   // sign
+        {2, -1, 4, 5},    // integer digits
+        {4, -1, -1, -1},  // dot without integer digits
+        {4, -1, -1, 5},   // dot after digits, or fraction digits
+        {7, 6, -1, -1},   // exponent mark
+        {7, -1, -1, -1},  // exponent sign
+        {7, -1, -1, -1},  // exponent digits
+    };
+    int state = 0;
+    for (const char c : s) {
+        const size_t kind = string("0123456789+-.eE").find(c);
+        if (kind == string::npos) return false;
+        state = next[state][kind < 10 ? 0 : kind < 12 ? 1 : kind == 12 ? 2 : 3];
+        if (state < 0) return false;
+    }
+    return state == 2 || state == 4 || state == 7;
 }
 
 int main() {
