@@ -8,7 +8,6 @@ public:
         // ending[i][f]: valid sequences of length i that end with face f.
         vector<array<long long, 6>> ending(n + 1);
         vector<long long> total(n + 1);
-        ending[0].fill(0);
         total[0] = 1;
         for (int i = 1; i <= n; ++i) {
             for (int f = 0; f < 6; ++f) {
