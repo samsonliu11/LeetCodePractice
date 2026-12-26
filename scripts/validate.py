@@ -3,6 +3,7 @@
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -12,9 +13,12 @@ from threading import BoundedSemaphore
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 CXX = os.environ.get("CXX", "c++")
+NODE = os.environ.get("NODE", "node")
+TSC = ROOT / "node_modules" / ".bin" / "tsc"
 FLAGS = ["-std=c++17", "-Wall", "-Wextra", "-Werror", "-pthread"]
 SANITIZE = ["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
 TSAN = ["-O1", "-g", "-fsanitize=thread"]
+TESTS = {".cpp": "cpp", ".py": "python", ".ts": "typescript"}
 # Bounds concurrent subprocesses across all solutions and build variants.
 SLOTS = BoundedSemaphore(min(8, os.cpu_count() or 1))
 
@@ -33,6 +37,23 @@ def build_and_run(test: Path, suffix: str, flags: list) -> None:
     run(binary)
 
 
+def run_typescript(solution: Path, test: Path) -> None:
+    # Submissions declare global names, so each one is compiled alone with its exports appended.
+    source = solution.read_text()
+    if re.search(r"@ts-|[:<|&]\s*any\b|\bas any\b|^\s*(import|export)\b", source, re.M):
+        raise RuntimeError("solutions must be self-contained and fully typed")
+    names = re.findall(r"^(?:function\*?|class) (\w+)", source, re.M)
+    work = BUILD / "typescript" / test.stem
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    (work / "solution.ts").write_text(f"{source}\nexport {{ {', '.join(names)} }};\n")
+    for file in (test, test.parent / "helpers.ts", test.parent / "leetcode.d.ts"):
+        shutil.copy(file, work)
+    (work / "tsconfig.json").write_text('{"extends": "../../../tsconfig.json", "include": ["*.ts"]}')
+    run(NODE, TSC, "-p", work, "--singleThreaded")
+    run(NODE, work / f"{test.stem}.js")
+
+
 def check(path: Path) -> str:
     cpp = path.suffix == ".cpp"
     numbered = re.match(r"(\d{4})-[a-z0-9-]+\.", path.name)
@@ -44,13 +65,13 @@ def check(path: Path) -> str:
             compile(path.read_text(), str(path), "exec")
         return "compiled"
 
-    marker = "//" if cpp else "#"
+    marker = "#" if path.suffix == ".py" else "//"
     lines = path.read_text().splitlines()
     for line, key in zip(lines[:3] + [""] * 3, ("Time: O(", "Space: O(", "Topic: ")):
         if not line.startswith(f"{marker} {key}"):
             raise RuntimeError(f"header line must start with '{marker} {key}'")
 
-    tests = sorted((ROOT / "tests" / ("cpp" if cpp else "python")).glob(f"test_{numbered[1]}_*{path.suffix}"))
+    tests = sorted((ROOT / "tests" / TESTS[path.suffix]).glob(f"test_{numbered[1]}_*{path.suffix}"))
     if not tests:
         raise RuntimeError("no test file")
     for test in tests:
@@ -61,6 +82,8 @@ def check(path: Path) -> str:
                 variants.append((".tsan", TSAN))
             with ThreadPoolExecutor() as pool:
                 list(pool.map(lambda variant: build_and_run(test, *variant), variants))
+        elif path.suffix == ".ts":
+            run_typescript(path, test)
         else:
             run(sys.executable, "-m", "unittest", test.stem, PYTHONPATH=str(test.parent))
     return "tested"
@@ -79,6 +102,7 @@ def report(path: Path) -> bool:
 def main() -> int:
     ids = {f"{int(arg):04d}" for arg in sys.argv[1:]}
     files = sorted((ROOT / "C++").glob("*.cpp")) + sorted((ROOT / "Python").glob("*.py"))
+    files += sorted((ROOT / "TypeScript").glob("*.ts"))
     files = [f for f in files if not ids or f.name[:4] in ids]
     if not files:
         print("no matching solutions")

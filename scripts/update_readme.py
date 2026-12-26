@@ -14,8 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 PROBLEMS = ROOT / "metadata" / "problems.json"
 REPO = "samsonliu11/LeetCodePractice"
-NAME_RE = re.compile(r"^(\d{4})-([a-z0-9-]+)\.(cpp|py)$")
-LANGS = {"cpp": ("C++", "//", "C++"), "python": ("Python", "#", "Python")}
+NAME_RE = re.compile(r"^(\d{4})-([a-z0-9-]+)\.(cpp|py|ts)$")
+LANGS = {
+    "cpp": ("C++", "//", "C++"),
+    "python": ("Python", "#", "Python"),
+    "typescript": ("TypeScript", "//", "TypeScript"),
+}
 
 
 def parse_header(path: Path, marker: str) -> dict[str, str]:
@@ -76,19 +80,19 @@ def render(entries: dict[int, dict]) -> str:
         f"(https://github.com/{REPO}/actions/workflows/ci.yml)",
         "![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)",
         "![Python 3](https://img.shields.io/badge/Python-3-blue.svg)",
+        "![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)",
         f"![Problems](https://img.shields.io/badge/problems-{len(entries)}-orange.svg)",
         "",
-        "C++17 and Python 3 solutions to LeetCode Medium and Hard problems. Every solution states its",
-        "time and space complexity and is checked locally against the official examples and edge cases,",
-        "with randomized differential tests against a brute-force reference where applicable.",
+        "C++17, Python 3 and TypeScript solutions to LeetCode Medium and Hard problems. Every solution",
+        "states its time and space complexity and is checked locally against the official examples and edge",
+        "cases, with randomized differential tests against a brute-force reference where applicable.",
         "",
         "## Statistics",
         "",
         "| | Medium | Hard | Total | Hard share |",
         "|---|---:|---:|---:|---:|",
         row("Unique problems", "unique"),
-        row("C++ solutions", "cpp"),
-        row("Python solutions", "python"),
+        *(row(f"{label} solutions", lang) for lang, (_, _, label) in LANGS.items()),
         "",
         "## Categories",
         "",
@@ -106,8 +110,8 @@ def render(entries: dict[int, dict]) -> str:
         "",
         "## Solutions",
         "",
-        "| # | Title | C++ | Python | Time | Space | Difficulty |",
-        "|---|---|---|---|---|---|---|",
+        f"| # | Title | {' | '.join(label for _, _, label in LANGS.values())} | Time | Space | Difficulty |",
+        "|---" * (5 + len(LANGS)) + "|",
     ]
     for problem_id, entry in entries.items():
         meta, solutions = entry["meta"], entry["solutions"]
@@ -117,7 +121,7 @@ def render(entries: dict[int, dict]) -> str:
         ]
         lines.append(
             f"| {problem_id:04d} | [{meta['title']}](https://leetcode.com/problems/{meta['slug']}/) | "
-            f"{cells[0]} | {cells[1]} | {complexity(solutions, 'Time')} | "
+            f"{' | '.join(cells)} | {complexity(solutions, 'Time')} | "
             f"{complexity(solutions, 'Space')} | {meta['difficulty']} |"
         )
 
@@ -151,6 +155,7 @@ def render(entries: dict[int, dict]) -> str:
         "```",
         "C++/        XXXX-problem-slug.cpp   submission-ready C++17 solutions",
         "Python/     XXXX-problem-slug.py    submission-ready Python 3 solutions",
+        "TypeScript/ XXXX-problem-slug.ts    submission-ready TypeScript solutions",
         "tests/      per-solution tests (examples, edge cases, randomized differential checks)",
         "metadata/   official problem titles, slugs, and difficulties",
         "scripts/    validation and README generation",
@@ -159,6 +164,7 @@ def render(entries: dict[int, dict]) -> str:
         "## Validation",
         "",
         "```bash",
+        "npm ci                               # TypeScript compiler, needs the Node.js version in package.json",
         "python3 scripts/validate.py          # all solutions, including sanitizer builds",
         "python3 scripts/validate.py 4 23     # selected problems",
         "python3 scripts/update_readme.py     # regenerate this file",
@@ -166,6 +172,7 @@ def render(entries: dict[int, dict]) -> str:
         "",
         "C++ is compiled with `-std=c++17 -O2 -Wall -Wextra`; any warning fails validation.",
         "Tests also run under ASan and UBSan, plus ThreadSanitizer for concurrency problems.",
+        "TypeScript is compiled in strict mode and tested with the Node.js test runner.",
         "Passing local validation does not imply an official LeetCode verdict.",
         "",
         "The numbered solutions, tests, scripts, and CI workflow were written with AI assistance.",

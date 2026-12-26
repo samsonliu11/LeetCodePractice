@@ -13,6 +13,14 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "26.12.1"
+          cache: npm
+      - name: Install TypeScript
+        run: npm ci
+      - name: Check README
+        run: python3 scripts/update_readme.py --check
       - name: Validate solutions
         env:
           CXX: g++
