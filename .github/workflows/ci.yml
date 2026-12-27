@@ -17,6 +17,10 @@ jobs:
         with:
           node-version: "26.12.1"
           cache: npm
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache: false
       - name: Install TypeScript
         run: npm ci
       - name: Check README

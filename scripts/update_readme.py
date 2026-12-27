@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 PROBLEMS = ROOT / "metadata" / "problems.json"
 REPO = "samsonliu11/LeetCodePractice"
-NAME_RE = re.compile(r"^(\d{4})-([a-z0-9-]+)\.(cpp|py|ts)$")
+NAME_RE = re.compile(r"^(\d{4})-([a-z0-9-]+)\.(cpp|py|ts|go)$")
 LANGS = {
     "cpp": ("C++", "//", "C++"),
     "python": ("Python", "#", "Python"),
     "typescript": ("TypeScript", "//", "TypeScript"),
+    "go": ("Go", "//", "Go"),
 }
 
 
@@ -81,9 +82,10 @@ def render(entries: dict[int, dict]) -> str:
         "![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)",
         "![Python 3](https://img.shields.io/badge/Python-3-blue.svg)",
         "![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)",
+        "![Go](https://img.shields.io/badge/Go-1.27-blue.svg)",
         f"![Problems](https://img.shields.io/badge/problems-{len(entries)}-orange.svg)",
         "",
-        "C++17, Python 3 and TypeScript solutions to LeetCode Medium and Hard problems. Every solution",
+        "C++17, Python 3, TypeScript and Go solutions to LeetCode Medium and Hard problems. Every solution",
         "states its time and space complexity and is checked locally against the official examples and edge",
         "cases, with randomized differential tests against a brute-force reference where applicable.",
         "",
@@ -156,6 +158,7 @@ def render(entries: dict[int, dict]) -> str:
         "C++/        XXXX-problem-slug.cpp   submission-ready C++17 solutions",
         "Python/     XXXX-problem-slug.py    submission-ready Python 3 solutions",
         "TypeScript/ XXXX-problem-slug.ts    submission-ready TypeScript solutions",
+        "Go/         XXXX-problem-slug.go    submission-ready Go solutions",
         "tests/      per-solution tests (examples, edge cases, randomized differential checks)",
         "metadata/   official problem titles, slugs, and difficulties",
         "scripts/    validation and README generation",
@@ -173,6 +176,7 @@ def render(entries: dict[int, dict]) -> str:
         "C++ is compiled with `-std=c++17 -O2 -Wall -Wextra`; any warning fails validation.",
         "Tests also run under ASan and UBSan, plus ThreadSanitizer for concurrency problems.",
         "TypeScript is compiled in strict mode and tested with the Node.js test runner.",
+        "Go is checked with `gofmt` and `go vet`, and each solution is tested as its own package with Go 1.27.",
         "Passing local validation does not imply an official LeetCode verdict.",
         "",
         "The numbered solutions, tests, scripts, and CI workflow were written with AI assistance.",

@@ -14,21 +14,25 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 CXX = os.environ.get("CXX", "c++")
 NODE = os.environ.get("NODE", "node")
+GO = os.environ.get("GO", "go")
 TSC = ROOT / "node_modules" / ".bin" / "tsc"
 FLAGS = ["-std=c++17", "-Wall", "-Wextra", "-Werror", "-pthread"]
 SANITIZE = ["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]
 TSAN = ["-O1", "-g", "-fsanitize=thread"]
-TESTS = {".cpp": "cpp", ".py": "python", ".ts": "typescript"}
+# The pinned compiler is used as installed, offline, with bounded internal parallelism.
+GO_ENV = {"GOTOOLCHAIN": "local", "GOPROXY": "off", "GOWORK": "off", "GOFLAGS": "", "GOMAXPROCS": "2"}
+TESTS = {".cpp": "cpp", ".py": "python", ".ts": "typescript", ".go": "go"}
 # Bounds concurrent subprocesses across all solutions and build variants.
 SLOTS = BoundedSemaphore(min(8, os.cpu_count() or 1))
 
 
-def run(*cmd, **env) -> None:
+def run(*cmd, **env) -> str:
     with SLOTS:
         proc = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True,
                               timeout=300, env={**os.environ, **env})
     if proc.returncode:
         raise RuntimeError((proc.stdout + proc.stderr).strip())
+    return proc.stdout
 
 
 def build_and_run(test: Path, suffix: str, flags: list) -> None:
@@ -52,6 +56,23 @@ def run_typescript(solution: Path, test: Path) -> None:
     (work / "tsconfig.json").write_text('{"extends": "../../../tsconfig.json", "include": ["*.ts"]}')
     run(NODE, TSC, "-p", work, "--singleThreaded")
     run(NODE, work / f"{test.stem}.js")
+
+
+def run_go(solution: Path, test: Path) -> None:
+    # Submissions omit the package clause and reuse names, so each one is an isolated package.
+    source = solution.read_text()
+    if re.search(r"^package\b|^func main\(|\"(unsafe|reflect|C)\"", source, re.M):
+        raise RuntimeError("solutions must be plain submission bodies")
+    work = BUILD / "go" / test.stem
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    (work / "solution.go").write_text(f"package solution\n\n{source}")
+    for file in (test, test.parent / "helpers_test.go", test.parent / "leetcode_test.go", test.parent / "go.mod"):
+        shutil.copy(file, work)
+    unformatted = run(GO + "fmt", "-l", work)
+    if unformatted:
+        raise RuntimeError(f"gofmt: {unformatted.strip()}")
+    run(GO, "-C", work, "test", "-vet=all", "-count=1", "-p=2", "-timeout=240s", ".", **GO_ENV)
 
 
 def check(path: Path) -> str:
@@ -84,6 +105,8 @@ def check(path: Path) -> str:
                 list(pool.map(lambda variant: build_and_run(test, *variant), variants))
         elif path.suffix == ".ts":
             run_typescript(path, test)
+        elif path.suffix == ".go":
+            run_go(path, test)
         else:
             run(sys.executable, "-m", "unittest", test.stem, PYTHONPATH=str(test.parent))
     return "tested"
@@ -102,7 +125,7 @@ def report(path: Path) -> bool:
 def main() -> int:
     ids = {f"{int(arg):04d}" for arg in sys.argv[1:]}
     files = sorted((ROOT / "C++").glob("*.cpp")) + sorted((ROOT / "Python").glob("*.py"))
-    files += sorted((ROOT / "TypeScript").glob("*.ts"))
+    files += sorted((ROOT / "TypeScript").glob("*.ts")) + sorted((ROOT / "Go").glob("*.go"))
     files = [f for f in files if not ids or f.name[:4] in ids]
     if not files:
         print("no matching solutions")
