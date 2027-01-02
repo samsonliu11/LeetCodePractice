@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 416 | 416 | 100.0% |
+| Go solutions | 0 | 417 | 417 | 100.0% |
 
 ## Categories
 
@@ -938,7 +938,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3981 | [Count Distinct Ways to Form Target from Two Strings](https://leetcode.com/problems/count-distinct-ways-to-form-target-from-two-strings/) |  | [Python](./Python/3981-count-distinct-ways-to-form-target-from-two-strings.py) |  |  | _O(n * m * l) for target length l_ | _O(n * m)_ | Hard |
 | 3985 | [Palindromic Subarray Sum](https://leetcode.com/problems/palindromic-subarray-sum/) | [C++](./C++/3985-palindromic-subarray-sum.cpp) |  |  |  | _O(n)_ | _O(n)_ | Hard |
 | 3989 | [Maximum Consistent Columns in a Grid](https://leetcode.com/problems/maximum-consistent-columns-in-a-grid/) | [C++](./C++/3989-maximum-consistent-columns-in-a-grid.cpp) |  |  |  | _O(m * n^2)_ | _O(n)_ | Hard |
-| 3995 | [Minimum Cost to Convert String III](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) | [C++](./C++/3995-minimum-cost-to-convert-string-iii.cpp) |  |  |  | _O(n * r * l / w) for r rules of length l and word size w, plus O(n * r)_ | _O(a * n / w) for alphabet size a_ | Hard |
+| 3995 | [Minimum Cost to Convert String III](https://leetcode.com/problems/minimum-cost-to-convert-string-iii/) | [C++](./C++/3995-minimum-cost-to-convert-string-iii.cpp) |  |  | [Go](./Go/3995-minimum-cost-to-convert-string-iii.go) | C++: _O(n * r * l / w) for r rules of length l and word size w, plus O(n * r)_<br>Go: _O(n * R), where R is the total length of the rules_ | C++: _O(a * n / w) for alphabet size a_<br>Go: _O(n)_ | Hard |
 | 3999 | [Minimum Number of String Groups Through Transformations](https://leetcode.com/problems/minimum-number-of-string-groups-through-transformations/) |  | [Python](./Python/3999-minimum-number-of-string-groups-through-transformations.py) |  |  | _O(c) for total word length c_ | _O(c)_ | Hard |
 | 4003 | [Minimum Cost Path with Alternating Directions III](https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/) | [C++](./C++/4003-minimum-cost-path-with-alternating-directions-iii.cpp) |  |  | [Go](./Go/4003-minimum-cost-path-with-alternating-directions-iii.go) | C++: _O(m * n * log(m * n))_<br>Go: _O(mn log(mn))_ | C++: _O(m * n)_<br>Go: _O(mn)_ | Hard |
 | 4007 | [Widest Possible Fence](https://leetcode.com/problems/widest-possible-fence/) |  | [Python](./Python/4007-widest-possible-fence.py) |  |  | _O(n^2)_ | _O(n^2)_ | Hard |
