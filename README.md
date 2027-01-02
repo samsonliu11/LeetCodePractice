@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 419 | 419 | 100.0% |
+| Go solutions | 0 | 420 | 420 | 100.0% |
 
 ## Categories
 
@@ -745,7 +745,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3177 | [Find the Maximum Length of a Good Subsequence II](https://leetcode.com/problems/find-the-maximum-length-of-a-good-subsequence-ii/) |  | [Python](./Python/3177-find-the-maximum-length-of-a-good-subsequence-ii.py) |  |  | _O(n * k)_ | _O(n * k)_ | Hard |
 | 3181 | [Maximum Total Reward Using Operations II](https://leetcode.com/problems/maximum-total-reward-using-operations-ii/) | [C++](./C++/3181-maximum-total-reward-using-operations-ii.cpp) |  |  | [Go](./Go/3181-maximum-total-reward-using-operations-ii.go) | C++: _O(d * m / w) for d distinct values up to m and word size w_<br>Go: _O(n log n + d * V / w), where d is the number of distinct values and w = 64_ | C++: _O(m / w)_<br>Go: _O(n + V / w)_ | Hard |
 | 3187 | [Peaks in Array](https://leetcode.com/problems/peaks-in-array/) | [C++](./C++/3187-peaks-in-array.cpp) |  |  | [Go](./Go/3187-peaks-in-array.go) | C++: _O(n + q log n)_<br>Go: _O((n + q) log n)_ | _O(n)_ | Hard |
-| 3193 | [Count the Number of Inversions](https://leetcode.com/problems/count-the-number-of-inversions/) |  | [Python](./Python/3193-count-the-number-of-inversions.py) |  |  | _O(n * c) for the largest count c_ | _O(c)_ | Hard |
+| 3193 | [Count the Number of Inversions](https://leetcode.com/problems/count-the-number-of-inversions/) |  | [Python](./Python/3193-count-the-number-of-inversions.py) |  | [Go](./Go/3193-count-the-number-of-inversions.go) | Python: _O(n * c) for the largest count c_<br>Go: _O(n * C), where C is the inversion count required of the whole permutation_ | Python: _O(c)_<br>Go: _O(n + C)_ | Hard |
 | 3197 | [Find the Minimum Area to Cover All Ones II](https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-ii/) | [C++](./C++/3197-find-the-minimum-area-to-cover-all-ones-ii.cpp) |  |  | [Go](./Go/3197-find-the-minimum-area-to-cover-all-ones-ii.go) | C++: _O((m + n)^2 * m * n)_<br>Go: _O(mn * (m + n)^2)_ | C++: _O(1)_<br>Go: _O(mn)_ | Hard |
 | 3203 | [Find Minimum Diameter After Merging Two Trees](https://leetcode.com/problems/find-minimum-diameter-after-merging-two-trees/) |  | [Python](./Python/3203-find-minimum-diameter-after-merging-two-trees.py) |  | [Go](./Go/3203-find-minimum-diameter-after-merging-two-trees.go) | _O(n + m)_ | _O(n + m)_ | Hard |
 | 3209 | [Number of Subarrays With AND Value of K](https://leetcode.com/problems/number-of-subarrays-with-and-value-of-k/) | [C++](./C++/3209-number-of-subarrays-with-and-value-of-k.cpp) |  |  |  | _O(n log v) for values up to v_ | _O(log v)_ | Hard |
