@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 417 | 417 | 100.0% |
+| Go solutions | 0 | 418 | 418 | 100.0% |
 
 ## Categories
 
@@ -956,7 +956,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 4059 | [Lexicographically Largest Power Array](https://leetcode.com/problems/lexicographically-largest-power-array/) | [C++](./C++/4059-lexicographically-largest-power-array.cpp) |  |  |  | _O(15 n)_ | _O(n)_ | Hard |
 | 4064 | [Longest Subarray Divisible by K with At Most One Negation II](https://leetcode.com/problems/longest-subarray-divisible-by-k-with-at-most-one-negation-ii/) | [C++](./C++/4064-longest-subarray-divisible-by-k-with-at-most-one-negation-ii.cpp) |  |  |  | _O(n * k)_ | _O(n + k)_ | Hard |
 | 4073 | [Count Good Strings](https://leetcode.com/problems/count-good-strings/) | [C++](./C++/4073-count-good-strings.cpp) |  |  |  | _O(log n)_ | _O(1)_ | Hard |
-| 4077 | [Minimize Inversions in a Prefix Tree](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) | [C++](./C++/4077-minimize-inversions-in-a-prefix-tree.cpp) |  |  |  | _O(n * l * a + n * 2^a * a) for word length l and alphabet size a_ | _O(n + 2^a)_ | Hard |
+| 4077 | [Minimize Inversions in a Prefix Tree](https://leetcode.com/problems/minimize-inversions-in-a-prefix-tree/) | [C++](./C++/4077-minimize-inversions-in-a-prefix-tree.cpp) |  |  | [Go](./Go/4077-minimize-inversions-in-a-prefix-tree.go) | C++: _O(n * l * a + n * 2^a * a) for word length l and alphabet size a_<br>Go: _O(A * S + B * A^2 * 2^A), where S is the total word length, A the alphabet size and B the number of nodes above two or more words_ | C++: _O(n + 2^a)_<br>Go: _O(n + 2^A)_ | Hard |
 | 4081 | [Prime Subset Selection II](https://leetcode.com/problems/prime-subset-selection-ii/) |  | [Python](./Python/4081-prime-subset-selection-ii.py) |  |  | _O(p * s) for p primes up to n_ | _O(p * s)_ | Hard |
 | 4086 | [Minimum Interval Selection to Cover Target Intervals](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/) | [C++](./C++/4086-minimum-interval-selection-to-cover-target-intervals.cpp) |  |  | [Go](./Go/4086-minimum-interval-selection-to-cover-target-intervals.go) | C++: _O(n + t log t + c) for coordinate range c_<br>Go: _O(a + t + V), where V bounds the coordinates_ | C++: _O(c)_<br>Go: _O(V)_ | Hard |
 | 4091 | [Count Magical Substring Pairs II](https://leetcode.com/problems/count-magical-substring-pairs-ii/) |  | [Python](./Python/4091-count-magical-substring-pairs-ii.py) |  |  | _O(a * n) for alphabet size a_ | _O(a * n)_ | Hard |
