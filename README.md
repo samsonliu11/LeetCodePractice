@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 405 | 405 | 100.0% |
+| Go solutions | 0 | 406 | 406 | 100.0% |
 
 ## Categories
 
@@ -837,7 +837,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3538 | [Merge Operations for Minimum Travel Time](https://leetcode.com/problems/merge-operations-for-minimum-travel-time/) | [C++](./C++/3538-merge-operations-for-minimum-travel-time.cpp) |  |  |  | _O(n * k^3)_ | _O(n * k^2)_ | Hard |
 | 3539 | [Find Sum of Array Product of Magical Sequences](https://leetcode.com/problems/find-sum-of-array-product-of-magical-sequences/) |  | [Python](./Python/3539-find-sum-of-array-product-of-magical-sequences.py) |  | [Go](./Go/3539-find-sum-of-array-product-of-magical-sequences.go) | Python: _O(n * m^3 * k) for n numbers, with small constants_<br>Go: _O(n * m^3 * k)_ | _O(m^2 * k)_ | Hard |
 | 3544 | [Subtree Inversion Sum](https://leetcode.com/problems/subtree-inversion-sum/) |  | [Python](./Python/3544-subtree-inversion-sum.py) |  | [Go](./Go/3544-subtree-inversion-sum.go) | Python: _O(n)_<br>Go: _O(nk)_ | Python: _O(n)_<br>Go: _O(nk)_ | Hard |
-| 3547 | [Maximum Sum of Edge Values in a Graph](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) | [C++](./C++/3547-maximum-sum-of-edge-values-in-a-graph.cpp) |  |  |  | _O(n)_ | _O(1)_ | Hard |
+| 3547 | [Maximum Sum of Edge Values in a Graph](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) | [C++](./C++/3547-maximum-sum-of-edge-values-in-a-graph.cpp) |  |  | [Go](./Go/3547-maximum-sum-of-edge-values-in-a-graph.go) | C++: _O(n)_<br>Go: _O(1)_ | _O(1)_ | Hard |
 | 3548 | [Equal Sum Grid Partition II](https://leetcode.com/problems/equal-sum-grid-partition-ii/) |  | [Python](./Python/3548-equal-sum-grid-partition-ii.py) |  | [Go](./Go/3548-equal-sum-grid-partition-ii.go) | Python: _O(m * n)_<br>Go: _O(mn + v), v = 10^5_ | Python: _O(m * n)_<br>Go: _O(mn + v)_ | Hard |
 | 3553 | [Minimum Weighted Subgraph With the Required Paths II](https://leetcode.com/problems/minimum-weighted-subgraph-with-the-required-paths-ii/) | [C++](./C++/3553-minimum-weighted-subgraph-with-the-required-paths-ii.cpp) |  |  | [Go](./Go/3553-minimum-weighted-subgraph-with-the-required-paths-ii.go) | _O(n log n + q)_ | _O(n log n)_ | Hard |
 | 3559 | [Number of Ways to Assign Edge Weights II](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-ii/) |  | [Python](./Python/3559-number-of-ways-to-assign-edge-weights-ii.py) |  | [Go](./Go/3559-number-of-ways-to-assign-edge-weights-ii.go) | Python: _O(n log n + q)_<br>Go: _O((n + q) log n), q = queries.length_ | Python: _O(n log n)_<br>Go: _O(n)_ | Hard |
