@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 411 | 411 | 100.0% |
+| Go solutions | 0 | 412 | 412 | 100.0% |
 
 ## Categories
 
@@ -646,7 +646,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 2551 | [Put Marbles in Bags](https://leetcode.com/problems/put-marbles-in-bags/) | [C++](./C++/2551-put-marbles-in-bags.cpp) |  |  | [Go](./Go/2551-put-marbles-in-bags.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 2552 | [Count Increasing Quadruplets](https://leetcode.com/problems/count-increasing-quadruplets/) |  | [Python](./Python/2552-count-increasing-quadruplets.py) |  |  | _O(n^2)_ | _O(n)_ | Hard |
 | 2561 | [Rearranging Fruits](https://leetcode.com/problems/rearranging-fruits/) | [C++](./C++/2561-rearranging-fruits.cpp) |  |  | [Go](./Go/2561-rearranging-fruits.go) | _O(n log n)_ | _O(n)_ | Hard |
-| 2565 | [Subsequence With the Minimum Score](https://leetcode.com/problems/subsequence-with-the-minimum-score/) | [C++](./C++/2565-subsequence-with-the-minimum-score.cpp) |  |  |  | _O(n + m)_ | _O(m)_ | Hard |
+| 2565 | [Subsequence With the Minimum Score](https://leetcode.com/problems/subsequence-with-the-minimum-score/) | [C++](./C++/2565-subsequence-with-the-minimum-score.cpp) |  |  | [Go](./Go/2565-subsequence-with-the-minimum-score.go) | _O(n + m)_ | _O(m)_ | Hard |
 | 2569 | [Handling Sum Queries After Update](https://leetcode.com/problems/handling-sum-queries-after-update/) |  | [Python](./Python/2569-handling-sum-queries-after-update.py) |  | [Go](./Go/2569-handling-sum-queries-after-update.go) | Python: _O(n + q * n / w) for q queries and word size w_<br>Go: _O(n + q log n)_ | _O(n)_ | Hard |
 | 2573 | [Find the String with LCP](https://leetcode.com/problems/find-the-string-with-lcp/) |  | [Python](./Python/2573-find-the-string-with-lcp.py) |  | [Go](./Go/2573-find-the-string-with-lcp.go) | _O(n^2)_ | _O(n)_ | Hard |
 | 2577 | [Minimum Time to Visit a Cell In a Grid](https://leetcode.com/problems/minimum-time-to-visit-a-cell-in-a-grid/) |  | [Python](./Python/2577-minimum-time-to-visit-a-cell-in-a-grid.py) |  | [Go](./Go/2577-minimum-time-to-visit-a-cell-in-a-grid.go) | Python: _O(mn log(mn))_<br>Go: _O(mn * log(mn))_ | _O(mn)_ | Hard |
