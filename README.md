@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 413 | 413 | 100.0% |
+| Go solutions | 0 | 414 | 414 | 100.0% |
 
 ## Categories
 
@@ -707,7 +707,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 2972 | [Count the Number of Incremovable Subarrays II](https://leetcode.com/problems/count-the-number-of-incremovable-subarrays-ii/) |  | [Python](./Python/2972-count-the-number-of-incremovable-subarrays-ii.py) |  | [Go](./Go/2972-count-the-number-of-incremovable-subarrays-ii.go) | _O(n)_ | _O(1)_ | Hard |
 | 2973 | [Find Number of Coins to Place in Tree Nodes](https://leetcode.com/problems/find-number-of-coins-to-place-in-tree-nodes/) |  | [Python](./Python/2973-find-number-of-coins-to-place-in-tree-nodes.py) |  | [Go](./Go/2973-find-number-of-coins-to-place-in-tree-nodes.go) | Python: _O(n log n)_<br>Go: _O(n)_ | _O(n)_ | Hard |
 | 2977 | [Minimum Cost to Convert String II](https://leetcode.com/problems/minimum-cost-to-convert-string-ii/) |  | [Python](./Python/2977-minimum-cost-to-convert-string-ii.py) |  | [Go](./Go/2977-minimum-cost-to-convert-string-ii.go) | Python: _O(m^3 + n * l * w) for m distinct strings, l distinct lengths and n = |source|_<br>Go: _O(c^3 + total + n * l), c = distinct strings, l = longest original_ | Python: _O(m^2 + n)_<br>Go: _O(c^2 + total + n), total = length of all rules_ | Hard |
-| 2983 | [Palindrome Rearrangement Queries](https://leetcode.com/problems/palindrome-rearrangement-queries/) | [C++](./C++/2983-palindrome-rearrangement-queries.cpp) |  |  |  | _O(a * (n + q)) for alphabet size a_ | _O(a * n)_ | Hard |
+| 2983 | [Palindrome Rearrangement Queries](https://leetcode.com/problems/palindrome-rearrangement-queries/) | [C++](./C++/2983-palindrome-rearrangement-queries.cpp) |  |  | [Go](./Go/2983-palindrome-rearrangement-queries.go) | C++: _O(a * (n + q)) for alphabet size a_<br>Go: _O(A * (n + q)), where A is the alphabet size_ | C++: _O(a * n)_<br>Go: _O(A * n)_ | Hard |
 | 2999 | [Count the Number of Powerful Integers](https://leetcode.com/problems/count-the-number-of-powerful-integers/) |  | [Python](./Python/2999-count-the-number-of-powerful-integers.py) |  | [Go](./Go/2999-count-the-number-of-powerful-integers.go) | Python: _O(log finish)_<br>Go: _O(log(finish))_ | Python: _O(log finish)_<br>Go: _O(log(finish))_ | Hard |
 | 3003 | [Maximize the Number of Partitions After Operations](https://leetcode.com/problems/maximize-the-number-of-partitions-after-operations/) |  | [Python](./Python/3003-maximize-the-number-of-partitions-after-operations.py) |  | [Go](./Go/3003-maximize-the-number-of-partitions-after-operations.go) | Python: _O(a * n) for alphabet size a_<br>Go: _O(n)_ | _O(n)_ | Hard |
 | 3008 | [Find Beautiful Indices in the Given Array II](https://leetcode.com/problems/find-beautiful-indices-in-the-given-array-ii/) | [C++](./C++/3008-find-beautiful-indices-in-the-given-array-ii.cpp) |  |  | [Go](./Go/3008-find-beautiful-indices-in-the-given-array-ii.go) | C++: _O(n + |a| + |b|)_<br>Go: _O(|s| + |a| + |b|)_ | C++: _O(n + |a| + |b|)_<br>Go: _O(|s| + |a| + |b|)_ | Hard |
