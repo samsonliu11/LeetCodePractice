@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 412 | 412 | 100.0% |
+| Go solutions | 0 | 413 | 413 | 100.0% |
 
 ## Categories
 
@@ -671,7 +671,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 2742 | [Painting the Walls](https://leetcode.com/problems/painting-the-walls/) | [C++](./C++/2742-painting-the-walls.cpp) |  |  | [Go](./Go/2742-painting-the-walls.go) | _O(n^2)_ | _O(n)_ | Hard |
 | 2751 | [Robot Collisions](https://leetcode.com/problems/robot-collisions/) | [C++](./C++/2751-robot-collisions.cpp) |  |  | [Go](./Go/2751-robot-collisions.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 2763 | [Sum of Imbalance Numbers of All Subarrays](https://leetcode.com/problems/sum-of-imbalance-numbers-of-all-subarrays/) |  | [Python](./Python/2763-sum-of-imbalance-numbers-of-all-subarrays.py) |  | [Go](./Go/2763-sum-of-imbalance-numbers-of-all-subarrays.go) | _O(n)_ | _O(n)_ | Hard |
-| 2781 | [Length of the Longest Valid Substring](https://leetcode.com/problems/length-of-the-longest-valid-substring/) | [C++](./C++/2781-length-of-the-longest-valid-substring.cpp) |  |  |  | _O(f * m + n * m^2) expected for f patterns of length up to m_ | _O(f * m)_ | Hard |
+| 2781 | [Length of the Longest Valid Substring](https://leetcode.com/problems/length-of-the-longest-valid-substring/) | [C++](./C++/2781-length-of-the-longest-valid-substring.cpp) |  |  | [Go](./Go/2781-length-of-the-longest-valid-substring.go) | C++: _O(f * m + n * m^2) expected for f patterns of length up to m_<br>Go: _O((n + f) * L) expected, where f is the number of forbidden strings and L their length_ | C++: _O(f * m)_<br>Go: _O(f)_ | Hard |
 | 2790 | [Maximum Number of Groups With Increasing Length](https://leetcode.com/problems/maximum-number-of-groups-with-increasing-length/) |  | [Python](./Python/2790-maximum-number-of-groups-with-increasing-length.py) |  | [Go](./Go/2790-maximum-number-of-groups-with-increasing-length.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 2791 | [Count Paths That Can Form a Palindrome in a Tree](https://leetcode.com/problems/count-paths-that-can-form-a-palindrome-in-a-tree/) | [C++](./C++/2791-count-paths-that-can-form-a-palindrome-in-a-tree.cpp) |  |  | [Go](./Go/2791-count-paths-that-can-form-a-palindrome-in-a-tree.go) | C++: _O(26 * n)_<br>Go: _O(n * c), where c = 26 is the alphabet size_ | _O(n)_ | Hard |
 | 2801 | [Count Stepping Numbers in Range](https://leetcode.com/problems/count-stepping-numbers-in-range/) | [C++](./C++/2801-count-stepping-numbers-in-range.cpp) |  |  | [Go](./Go/2801-count-stepping-numbers-in-range.go) | C++: _O(l) for the number of digits l_<br>Go: _O(n * d), n = high.length, d = 10_ | C++: _O(1)_<br>Go: _O(n * d)_ | Hard |
