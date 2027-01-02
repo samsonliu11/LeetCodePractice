@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 410 | 410 | 100.0% |
+| Go solutions | 0 | 411 | 411 | 100.0% |
 
 ## Categories
 
@@ -585,7 +585,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 2258 | [Escape the Spreading Fire](https://leetcode.com/problems/escape-the-spreading-fire/) | [C++](./C++/2258-escape-the-spreading-fire.cpp) |  |  | [Go](./Go/2258-escape-the-spreading-fire.go) | _O(mn)_ | _O(mn)_ | Hard |
 | 2262 | [Total Appeal of A String](https://leetcode.com/problems/total-appeal-of-a-string/) |  | [Python](./Python/2262-total-appeal-of-a-string.py) |  | [Go](./Go/2262-total-appeal-of-a-string.go) | _O(n)_ | Python: _O(a) for alphabet size a_<br>Go: _O(1)_ | Hard |
 | 2267 | [ Check if There Is a Valid Parentheses String Path](https://leetcode.com/problems/check-if-there-is-a-valid-parentheses-string-path/) | [C++](./C++/2267-check-if-there-is-a-valid-parentheses-string-path.cpp) |  |  | [Go](./Go/2267-check-if-there-is-a-valid-parentheses-string-path.go) | C++: _O(m * n * (m + n) / w) for word size w_<br>Go: _O(mn)_ | C++: _O(n * (m + n) / w)_<br>Go: _O(n)_ | Hard |
-| 2272 | [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/) | [C++](./C++/2272-substring-with-largest-variance.cpp) |  |  |  | _O(a * n) for alphabet size a_ | _O(a^2)_ | Hard |
+| 2272 | [Substring With Largest Variance](https://leetcode.com/problems/substring-with-largest-variance/) | [C++](./C++/2272-substring-with-largest-variance.cpp) |  |  | [Go](./Go/2272-substring-with-largest-variance.go) | C++: _O(a * n) for alphabet size a_<br>Go: _O(A * n), where A is the alphabet size_ | C++: _O(a^2)_<br>Go: _O(A^2)_ | Hard |
 | 2276 | [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/) |  | [Python](./Python/2276-count-integers-in-intervals.py) | [TypeScript](./TypeScript/2276-count-integers-in-intervals.ts) |  | Python: _O(log n) search plus an O(n) block move per add, O(1) per count_<br>TypeScript: _O(log C) per insertion for coordinates up to C, O(1) per count_ | Python: _O(n)_<br>TypeScript: _O(n log C)_ | Hard |
 | 2281 | [Sum of Total Strength of Wizards](https://leetcode.com/problems/sum-of-total-strength-of-wizards/) |  | [Python](./Python/2281-sum-of-total-strength-of-wizards.py) | [TypeScript](./TypeScript/2281-sum-of-total-strength-of-wizards.ts) |  | _O(n)_ | _O(n)_ | Hard |
 | 2286 | [Booking Concert Tickets in Groups](https://leetcode.com/problems/booking-concert-tickets-in-groups/) |  | [Python](./Python/2286-booking-concert-tickets-in-groups.py) | [TypeScript](./TypeScript/2286-booking-concert-tickets-in-groups.ts) |  | Python: _O(n) construction, O(log n) per gather, O(log n) amortized per filled row in scatter_<br>TypeScript: _O((n + q) log n)_ | _O(n)_ | Hard |
