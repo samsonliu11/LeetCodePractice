@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 424 | 424 | 100.0% |
+| Go solutions | 0 | 425 | 425 | 100.0% |
 
 ## Categories
 
@@ -921,7 +921,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3906 | [Count Good Integers on a Grid Path](https://leetcode.com/problems/count-good-integers-on-a-grid-path/) |  | [Python](./Python/3906-count-good-integers-on-a-grid-path.py) |  |  | _O(16 * 10^2)_ | _O(10)_ | Hard |
 | 3910 | [Count Connected Subgraphs with Even Node Sum](https://leetcode.com/problems/count-connected-subgraphs-with-even-node-sum/) | [C++](./C++/3910-count-connected-subgraphs-with-even-node-sum.cpp) |  |  | [Go](./Go/3910-count-connected-subgraphs-with-even-node-sum.go) | C++: _O(2^n * n)_<br>Go: _O(2^n * n + m)_ | C++: _O(2^n)_<br>Go: _O(n)_ | Hard |
 | 3911 | [K-th Smallest Remaining Even Integer in Subarray Queries](https://leetcode.com/problems/k-th-smallest-remaining-even-integer-in-subarray-queries/) |  | [Python](./Python/3911-k-th-smallest-remaining-even-integer-in-subarray-queries.py) |  |  | _O(n + q log n)_ | _O(n)_ | Hard |
-| 3915 | [Maximum Sum of Alternating Subsequence With Distance at Least K](https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/) | [C++](./C++/3915-maximum-sum-of-alternating-subsequence-with-distance-at-least-k.cpp) |  |  |  | _O(n log v) for values up to v_ | _O(n + v)_ | Hard |
+| 3915 | [Maximum Sum of Alternating Subsequence With Distance at Least K](https://leetcode.com/problems/maximum-sum-of-alternating-subsequence-with-distance-at-least-k/) | [C++](./C++/3915-maximum-sum-of-alternating-subsequence-with-distance-at-least-k.cpp) |  |  | [Go](./Go/3915-maximum-sum-of-alternating-subsequence-with-distance-at-least-k.go) | C++: _O(n log v) for values up to v_<br>Go: _O(n log V), where V is the largest value_ | C++: _O(n + v)_<br>Go: _O(n + V)_ | Hard |
 | 3920 | [Maximize Fixed Points After Deletions](https://leetcode.com/problems/maximize-fixed-points-after-deletions/) |  | [Python](./Python/3920-maximize-fixed-points-after-deletions.py) |  |  | _O(n log n)_ | _O(n)_ | Hard |
 | 3924 | [Minimum Threshold Path With Limited Heavy Edges](https://leetcode.com/problems/minimum-threshold-path-with-limited-heavy-edges/) |  | [Python](./Python/3924-minimum-threshold-path-with-limited-heavy-edges.py) |  | [Go](./Go/3924-minimum-threshold-path-with-limited-heavy-edges.go) | Python: _O((n + e) log e)_<br>Go: _O((n + m) log m), m = edges.length_ | Python: _O(n + e)_<br>Go: _O(n + m)_ | Hard |
 | 3928 | [Minimum Cost to Buy Apples II](https://leetcode.com/problems/minimum-cost-to-buy-apples-ii/) | [C++](./C++/3928-minimum-cost-to-buy-apples-ii.cpp) |  |  | [Go](./Go/3928-minimum-cost-to-buy-apples-ii.go) | C++: _O(n * (n + r) log n) for r roads_<br>Go: _O(n * (n + m) log (n + m))_ | C++: _O(n + r)_<br>Go: _O(n + m)_ | Hard |
