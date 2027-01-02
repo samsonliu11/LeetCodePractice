@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 408 | 408 | 100.0% |
+| Go solutions | 0 | 409 | 409 | 100.0% |
 
 ## Categories
 
@@ -960,7 +960,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 4086 | [Minimum Interval Selection to Cover Target Intervals](https://leetcode.com/problems/minimum-interval-selection-to-cover-target-intervals/) | [C++](./C++/4086-minimum-interval-selection-to-cover-target-intervals.cpp) |  |  | [Go](./Go/4086-minimum-interval-selection-to-cover-target-intervals.go) | C++: _O(n + t log t + c) for coordinate range c_<br>Go: _O(a + t + V), where V bounds the coordinates_ | C++: _O(c)_<br>Go: _O(V)_ | Hard |
 | 4091 | [Count Magical Substring Pairs II](https://leetcode.com/problems/count-magical-substring-pairs-ii/) |  | [Python](./Python/4091-count-magical-substring-pairs-ii.py) |  |  | _O(a * n) for alphabet size a_ | _O(a * n)_ | Hard |
 | 4095 | [Count Frequency Staircase Subarrays II](https://leetcode.com/problems/count-frequency-staircase-subarrays-ii/) |  | [Python](./Python/4095-count-frequency-staircase-subarrays-ii.py) |  |  | _O(n * sqrt(n))_ | _O(n)_ | Hard |
-| 4100 | [Minimum Cost Path With Even XOR Parity](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) |  | [Python](./Python/4100-minimum-cost-path-with-even-xor-parity.py) |  |  | _O(n)_ | _O(n)_ | Hard |
+| 4100 | [Minimum Cost Path With Even XOR Parity](https://leetcode.com/problems/minimum-cost-path-with-even-xor-parity/) |  | [Python](./Python/4100-minimum-cost-path-with-even-xor-parity.py) |  | [Go](./Go/4100-minimum-cost-path-with-even-xor-parity.go) | _O(n)_ | _O(n)_ | Hard |
 | 4105 | [Repeated String Match II](https://leetcode.com/problems/repeated-string-match-ii/) | [C++](./C++/4105-repeated-string-match-ii.cpp) |  |  |  | _O(p * min(y * q, lcm(p, q))) for lengths p = |a|, q = |b|_ | _O(1)_ | Hard |
 | 4109 | [Count Valid Suffix Sorts II](https://leetcode.com/problems/count-valid-suffix-sorts-ii/) |  | [Python](./Python/4109-count-valid-suffix-sorts-ii.py) |  |  | _O(n + m)_ | _O(n + m)_ | Hard |
 | 4114 | [Count Consistent Subarrays II](https://leetcode.com/problems/count-consistent-subarrays-ii/) | [C++](./C++/4114-count-consistent-subarrays-ii.cpp) |  |  |  | _O(n log v * log n) for values up to v_ | _O(n)_ | Hard |
