@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 409 | 409 | 100.0% |
+| Go solutions | 0 | 410 | 410 | 100.0% |
 
 ## Categories
 
@@ -417,7 +417,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 1402 | [Reducing Dishes](https://leetcode.com/problems/reducing-dishes/) |  | [Python](./Python/1402-reducing-dishes.py) |  | [Go](./Go/1402-reducing-dishes.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 1406 | [Stone Game III](https://leetcode.com/problems/stone-game-iii/) | [C++](./C++/1406-stone-game-iii.cpp) |  |  |  | _O(n)_ | _O(1)_ | Hard |
 | 1411 | [Number of Ways to Paint N × 3 Grid](https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/) | [C++](./C++/1411-number-of-ways-to-paint-n-3-grid.cpp) |  |  | [Go](./Go/1411-number-of-ways-to-paint-n-3-grid.go) | _O(n)_ | _O(1)_ | Hard |
-| 1416 | [Restore The Array](https://leetcode.com/problems/restore-the-array/) |  | [Python](./Python/1416-restore-the-array.py) |  |  | _O(n * d) for d digits in k_ | _O(d)_ | Hard |
+| 1416 | [Restore The Array](https://leetcode.com/problems/restore-the-array/) |  | [Python](./Python/1416-restore-the-array.py) |  | [Go](./Go/1416-restore-the-array.go) | Python: _O(n * d) for d digits in k_<br>Go: _O(n * log k)_ | Python: _O(d)_<br>Go: _O(n)_ | Hard |
 | 1420 | [Build Array Where You Can Find The Maximum Exactly K Comparisons](https://leetcode.com/problems/build-array-where-you-can-find-the-maximum-exactly-k-comparisons/) | [C++](./C++/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons.cpp) |  | [TypeScript](./TypeScript/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons.ts) |  | _O(n * m * k)_ | _O(m * k)_ | Hard |
 | 1425 | [Constrained Subsequence Sum](https://leetcode.com/problems/constrained-subsequence-sum/) | [C++](./C++/1425-constrained-subsequence-sum.cpp) |  |  | [Go](./Go/1425-constrained-subsequence-sum.go) | _O(n)_ | _O(k)_ | Hard |
 | 1434 | [Number of Ways to Wear Different Hats to Each Other](https://leetcode.com/problems/number-of-ways-to-wear-different-hats-to-each-other/) |  | [Python](./Python/1434-number-of-ways-to-wear-different-hats-to-each-other.py) | [TypeScript](./TypeScript/1434-number-of-ways-to-wear-different-hats-to-each-other.ts) |  | Python: _O(h * 2^n * n) for h hats and n people_<br>TypeScript: _O(H * n * 2^n) for H hat types_ | _O(2^n)_ | Hard |
