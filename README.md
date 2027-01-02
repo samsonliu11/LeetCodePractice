@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 414 | 414 | 100.0% |
+| Go solutions | 0 | 415 | 415 | 100.0% |
 
 ## Categories
 
@@ -815,7 +815,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3463 | [Check If Digits Are Equal in String After Operations II](https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-ii/) |  | [Python](./Python/3463-check-if-digits-are-equal-in-string-after-operations-ii.py) |  | [Go](./Go/3463-check-if-digits-are-equal-in-string-after-operations-ii.go) | Python: _O(n)_<br>Go: _O(n log n)_ | Python: _O(n)_<br>Go: _O(1)_ | Hard |
 | 3464 | [Maximize the Distance Between Points on a Square](https://leetcode.com/problems/maximize-the-distance-between-points-on-a-square/) | [C++](./C++/3464-maximize-the-distance-between-points-on-a-square.cpp) |  |  | [Go](./Go/3464-maximize-the-distance-between-points-on-a-square.go) | C++: _O(n * k * log s) for side s_<br>Go: _O(n log n + nk log s), s = side_ | _O(n)_ | Hard |
 | 3470 | [Permutations IV](https://leetcode.com/problems/permutations-iv/) | [C++](./C++/3470-permutations-iv.cpp) |  |  |  | _O(n^2)_ | _O(n)_ | Hard |
-| 3474 | [Lexicographically Smallest Generated String](https://leetcode.com/problems/lexicographically-smallest-generated-string/) | [C++](./C++/3474-lexicographically-smallest-generated-string.cpp) |  |  |  | _O(n * m)_ | _O(n + m)_ | Hard |
+| 3474 | [Lexicographically Smallest Generated String](https://leetcode.com/problems/lexicographically-smallest-generated-string/) | [C++](./C++/3474-lexicographically-smallest-generated-string.cpp) |  |  | [Go](./Go/3474-lexicographically-smallest-generated-string.go) | _O(n * m)_ | _O(n + m)_ | Hard |
 | 3480 | [Maximize Subarrays After Removing One Conflicting Pair](https://leetcode.com/problems/maximize-subarrays-after-removing-one-conflicting-pair/) | [C++](./C++/3480-maximize-subarrays-after-removing-one-conflicting-pair.cpp) |  |  | [Go](./Go/3480-maximize-subarrays-after-removing-one-conflicting-pair.go) | C++: _O(n + m) for m pairs_<br>Go: _O(n + m), m = conflictingPairs.length_ | C++: _O(n + m)_<br>Go: _O(n)_ | Hard |
 | 3485 | [Longest Common Prefix of K Strings After Removal](https://leetcode.com/problems/longest-common-prefix-of-k-strings-after-removal/) |  | [Python](./Python/3485-longest-common-prefix-of-k-strings-after-removal.py) |  | [Go](./Go/3485-longest-common-prefix-of-k-strings-after-removal.go) | Python: _O(c) for total word length c_<br>Go: _O(N log n), where N is the total length of the n words_ | Python: _O(c)_<br>Go: _O(n)_ | Hard |
 | 3486 | [Longest Special Path II](https://leetcode.com/problems/longest-special-path-ii/) |  | [Python](./Python/3486-longest-special-path-ii.py) |  | [Go](./Go/3486-longest-special-path-ii.go) | Python: _O(n)_<br>Go: _O(n + V), where V is the largest value_ | Python: _O(n + v) for values up to v_<br>Go: _O(n + V)_ | Hard |
