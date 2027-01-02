@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 422 | 422 | 100.0% |
+| Go solutions | 0 | 423 | 423 | 100.0% |
 
 ## Categories
 
@@ -835,7 +835,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3530 | [Maximum Profit from Valid Topological Order in DAG](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) |  | [Python](./Python/3530-maximum-profit-from-valid-topological-order-in-dag.py) |  | [Go](./Go/3530-maximum-profit-from-valid-topological-order-in-dag.go) | Python: _O(n^4 + i * n) for i order ideals of the reduced precedence graph_<br>Go: _O(n * 2^n)_ | Python: _O(i)_<br>Go: _O(2^n)_ | Hard |
 | 3533 | [Concatenated Divisibility](https://leetcode.com/problems/concatenated-divisibility/) | [C++](./C++/3533-concatenated-divisibility.cpp) |  |  |  | _O(2^n * n * k)_ | _O(2^n)_ | Hard |
 | 3534 | [Path Existence Queries in a Graph II](https://leetcode.com/problems/path-existence-queries-in-a-graph-ii/) |  | [Python](./Python/3534-path-existence-queries-in-a-graph-ii.py) |  | [Go](./Go/3534-path-existence-queries-in-a-graph-ii.go) | _O((n + q) log n)_ | Python: _O(n log n + q)_<br>Go: _O(n log n)_ | Hard |
-| 3538 | [Merge Operations for Minimum Travel Time](https://leetcode.com/problems/merge-operations-for-minimum-travel-time/) | [C++](./C++/3538-merge-operations-for-minimum-travel-time.cpp) |  |  |  | _O(n * k^3)_ | _O(n * k^2)_ | Hard |
+| 3538 | [Merge Operations for Minimum Travel Time](https://leetcode.com/problems/merge-operations-for-minimum-travel-time/) | [C++](./C++/3538-merge-operations-for-minimum-travel-time.cpp) |  |  | [Go](./Go/3538-merge-operations-for-minimum-travel-time.go) | _O(n * k^3)_ | _O(n * k^2)_ | Hard |
 | 3539 | [Find Sum of Array Product of Magical Sequences](https://leetcode.com/problems/find-sum-of-array-product-of-magical-sequences/) |  | [Python](./Python/3539-find-sum-of-array-product-of-magical-sequences.py) |  | [Go](./Go/3539-find-sum-of-array-product-of-magical-sequences.go) | Python: _O(n * m^3 * k) for n numbers, with small constants_<br>Go: _O(n * m^3 * k)_ | _O(m^2 * k)_ | Hard |
 | 3544 | [Subtree Inversion Sum](https://leetcode.com/problems/subtree-inversion-sum/) |  | [Python](./Python/3544-subtree-inversion-sum.py) |  | [Go](./Go/3544-subtree-inversion-sum.go) | Python: _O(n)_<br>Go: _O(nk)_ | Python: _O(n)_<br>Go: _O(nk)_ | Hard |
 | 3547 | [Maximum Sum of Edge Values in a Graph](https://leetcode.com/problems/maximum-sum-of-edge-values-in-a-graph/) | [C++](./C++/3547-maximum-sum-of-edge-values-in-a-graph.cpp) |  |  | [Go](./Go/3547-maximum-sum-of-edge-values-in-a-graph.go) | C++: _O(n)_<br>Go: _O(1)_ | _O(1)_ | Hard |
