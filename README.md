@@ -19,7 +19,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | C++ solutions | 16 | 384 | 400 | 96.0% |
 | Python solutions | 19 | 381 | 400 | 95.2% |
 | TypeScript solutions | 0 | 200 | 200 | 100.0% |
-| Go solutions | 0 | 421 | 421 | 100.0% |
+| Go solutions | 0 | 422 | 422 | 100.0% |
 
 ## Categories
 
@@ -798,7 +798,7 @@ cases, with randomized differential tests against a brute-force reference where 
 | 3395 | [Subsequences with a Unique Middle Mode I](https://leetcode.com/problems/subsequences-with-a-unique-middle-mode-i/) |  | [Python](./Python/3395-subsequences-with-a-unique-middle-mode-i.py) |  |  | _O(n)_ | _O(v) for v distinct values_ | Hard |
 | 3399 | [Smallest Substring With Identical Characters II](https://leetcode.com/problems/smallest-substring-with-identical-characters-ii/) |  | [Python](./Python/3399-smallest-substring-with-identical-characters-ii.py) |  | [Go](./Go/3399-smallest-substring-with-identical-characters-ii.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 3405 | [Count the Number of Arrays with K Matching Adjacent Elements](https://leetcode.com/problems/count-the-number-of-arrays-with-k-matching-adjacent-elements/) | [C++](./C++/3405-count-the-number-of-arrays-with-k-matching-adjacent-elements.cpp) |  |  |  | _O(min(k, n - k) + log n)_ | _O(1)_ | Hard |
-| 3410 | [Maximize Subarray Sum After Removing All Occurrences of One Element](https://leetcode.com/problems/maximize-subarray-sum-after-removing-all-occurrences-of-one-element/) | [C++](./C++/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element.cpp) |  |  |  | _O(n) expected_ | _O(n)_ | Hard |
+| 3410 | [Maximize Subarray Sum After Removing All Occurrences of One Element](https://leetcode.com/problems/maximize-subarray-sum-after-removing-all-occurrences-of-one-element/) | [C++](./C++/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element.cpp) |  |  | [Go](./Go/3410-maximize-subarray-sum-after-removing-all-occurrences-of-one-element.go) | _O(n) expected_ | _O(n)_ | Hard |
 | 3414 | [Maximum Score of Non-overlapping Intervals](https://leetcode.com/problems/maximum-score-of-non-overlapping-intervals/) |  | [Python](./Python/3414-maximum-score-of-non-overlapping-intervals.py) |  | [Go](./Go/3414-maximum-score-of-non-overlapping-intervals.go) | _O(n log n)_ | _O(n)_ | Hard |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) |  | [Python](./Python/3420-count-non-decreasing-subarrays-after-k-operations.py) |  | [Go](./Go/3420-count-non-decreasing-subarrays-after-k-operations.go) | _O(n)_ | _O(n)_ | Hard |
 | 3425 | [Longest Special Path](https://leetcode.com/problems/longest-special-path/) | [C++](./C++/3425-longest-special-path.cpp) |  |  | [Go](./Go/3425-longest-special-path.go) | C++: _O(n + v) for values up to v_<br>Go: _O(n + V), where V is the largest value_ | C++: _O(n + v)_<br>Go: _O(n + V)_ | Hard |
